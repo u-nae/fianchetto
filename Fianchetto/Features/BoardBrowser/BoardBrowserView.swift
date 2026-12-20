@@ -288,7 +288,9 @@ private struct ConfigurationTreeView: View {
             ContentUnavailableView {
                 Label { Text("구성이 비어 있습니다") } icon: { ChessboardIllustration() }
             }
-                .dropDestination(for: TreeDropItem.self) { items, _ in
+                // 반환 타입을 적어 다른 놓기 자리와 같은 API(성공 여부를 Bool로 돌려주는 쪽)를 고른다.
+                // 적지 않으면 macOS 26의 DropSession 쪽(Void)으로 풀려 결과를 버린다(0038).
+                .dropDestination(for: TreeDropItem.self) { items, _ -> Bool in
                     accept(items, on: nil)
                 }
         case .loaded where model.viewMode == .icons:

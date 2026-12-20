@@ -242,7 +242,7 @@ Fianchetto는 실제 파일을 이동하지 않고, 흩어진 로컬 파일·폴
 
 ## 8. 비기능 요구와 기술 기준
 
-세부 기술 선택은 [TECH_STACK.md](./TECH_STACK.md)를 따른다. Swift 6 language mode, SwiftUI, 필요한 AppKit 연동, Observation, SwiftData, Codable, App Sandbox와 app-scoped bookmarks가 기본이다. 최소 macOS 15, 초기 arm64, 외부 패키지 0개로 시작한다.
+세부 기술 선택은 [TECH_STACK.md](./TECH_STACK.md)를 따른다. Swift 6 language mode, SwiftUI, 필요한 AppKit 연동, Observation, SwiftData, Codable, App Sandbox와 app-scoped bookmarks가 기본이다. 최소 macOS 26([0038](decisions/0038-deployment-target-macos-26.md)), 초기 arm64, 외부 패키지 0개로 시작한다.
 
 ### 경량화
 
@@ -283,7 +283,7 @@ Release 빌드에서 시작 시간, 유휴 CPU·메모리, revision 저장 지�
 | A15 | 내보내기 왕복 | 이력·체크포인트·첨부와 내부 관계가 새 프로젝트에서 보존된다. 필요한 대상만 재연결하도록 한다. |
 | A16 | 손상된 가져오기 | 부분 생성 없이 오류를 표시하고 기존 데이터와 원본 자료를 유지한다. |
 | A17 | 성능·오프라인 | 정해진 데이터 규모에서 주요 지연·자원 수치를 보고한다. 네트워크 없이 조회·비교·복원이 가능하다. |
-| A18 | 호환성·스키마 | macOS 15 배포 타깃으로 빌드하고 실제 최소 OS 검증 여부를 명시한다. 스키마 변경 후 기존 데이터를 유지한다. |
+| A18 | 호환성·스키마 | macOS 26 배포 타깃으로 빌드하고 실제 최소 OS 검증 여부를 명시한다. 스키마 변경 후 기존 데이터를 유지한다. |
 
 ## 10. 구현 순서와 인계 지침
 
@@ -316,7 +316,7 @@ Release 앱으로 대표 시나리오와 A01~A18을 검증한다. Instruments �
 - 코드 구조·기본 레이아웃·표준 API 사용은 이 문서 안에서 자율적으로 결정한다.
 - 데이터 이력은 SwiftData가 자동 제공한다고 가정하지 않는다. 실제 앱의 불변식과 저장 정책을 구현한다.
 - 파일 내용 버전 관리, 화면 상시 기록, 외부 앱 복원으로 범위를 확대하지 않는다.
-- 빌드 성공과 실제 sandbox 접근 검증을 구분한다. macOS 15 검증을 못 했으면 미검증으로 보고한다.
+- 빌드 성공과 실제 sandbox 접근 검증을 구분한다. 최소 OS(macOS 26) 검증을 못 했으면 미검증으로 보고한다.
 - 결과물은 앱 소스·표준 Xcode 프로젝트·실행 방법·검증 결과다. 프로토타입 화면만으로 완료 처리하지 않는다.
 - 학습용 설명은 실제 구현을 이해하는 데 필요한 수준으로 제공한다.
 

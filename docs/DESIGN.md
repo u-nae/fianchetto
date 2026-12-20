@@ -15,8 +15,9 @@
    테마는 앱 아이콘·강조 색·Bishop 심볼·빈 화면처럼 정해진 곳에 모은다.
 4. **색만으로 구분하지 않는다(CLAUDE.md UI·문구).** 상태·과거/현재·오류는 항상 기호(SF Symbol)와 문구를 함께 쓴다.
    체스판의 흑백 대비를 상태 구분 수단으로 쓰지 않는다.
-5. **macOS 15에서 동작해야 한다.** deployment target이 macOS 15.0이다. 더 새로운 OS 전용 API·재질(예: Liquid Glass 전용
-   modifier)은 `if #available`로 감싸고, macOS 15에서의 모습을 기준으로 설계한다. 개발 기기(macOS 27) 화면만 보고 확정하지 않는다.
+5. **macOS 26에서 동작해야 한다.** deployment target이 macOS 26.0이다(0038). macOS 26 API·재질(Liquid Glass 포함)은 분기 없이 쓸 수
+   있고, 27 전용 API만 `if #available`로 감싼다. 쓸 수 있다는 것과 쓰기로 하는 것은 다르다. 커스텀 유리 효과 도입은 원칙 1에 비추어
+   따로 결정한다. 최소 OS 모습은 검증용 가상 머신(macOS 26)에서 확인하고, 개발 기기(macOS 27) 화면만 보고 확정하지 않는다.
 
 ## 2. 테마를 표현하는 곳과 하지 않는 곳
 
@@ -78,7 +79,7 @@ Asset Catalog(`Fianchetto/Assets.xcassets`)의 Color Set으로 정의한다. 코
   `#323232`처럼 더 밝은 배경 위에서는 3:1과 흰 글자 4.5:1을 동시에 만족하는 색이 없다(`#9D6634`는 2.68). 이 경우 흰 글자
   대비를 우선한다.
 - 고대비에서 `ThemeSurface`는 시스템 배경 값으로 돌아가고, 나머지는 대비를 높인다.
-- 고대비 값과 macOS 15에서의 실제 모습은 실기에서 Accessibility Inspector로 다시 잰다(W27).
+- 고대비 값은 Accessibility Inspector로 다시 잰다(W27).
 
 ### 3.3 대비·변형 기준
 
@@ -148,10 +149,10 @@ Asset Catalog(`Fianchetto/Assets.xcassets`)의 Color Set으로 정의한다. 코
   양쪽에서 뒤바뀐다. 아이콘 안에 글자를 넣지 않는다. 색은 `AccentColor`·`ThemeSurface` 라이트 값과 같다.
 - 자산: Asset Catalog의 `AppIcon` 세트(16–512pt, @1x/@2x). 앱 target 빌드 설정은 `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`이다.
   PNG는 `scripts/design/generate-app-icon.swift`가 만든다. 모양을 고칠 때는 PNG를 직접 고치지 않고 스크립트를 고쳐 다시 만든다.
-- 모양: macOS 격자를 따른다(1024 캔버스, 본체 824, 여백 100, 모서리 반경 185, 아래쪽 그림자). macOS 15는 이 그림을 그대로 쓴다.
-  개발 기기(macOS 27)는 같은 그림에 시스템 유리 효과와 모양 처리를 입혀 보여 준다.
-- Icon Composer(`.icon`)는 아직 쓰지 않는다. 새 OS에서 밝기·색조 변형(다크·틴트 아이콘)이 필요해지면 같은 모티프로 `.icon`을 만들고,
-  macOS 15용으로는 이 `AppIcon` 세트를 유지한다.
+- 모양: macOS 격자를 따른다(1024 캔버스, 본체 824, 여백 100, 모서리 반경 185, 아래쪽 그림자).
+  macOS 26 이상은 같은 그림에 시스템 유리 효과와 모양 처리를 입혀 보여 준다.
+- Icon Composer(`.icon`)는 아직 쓰지 않는다. 새 OS에서 밝기·색조 변형(다크·틴트 아이콘)이 필요해지면 같은 모티프로 `.icon`을 만든다.
+  최소 OS가 26이 되어(0038) 이전 형식 `AppIcon` 세트를 함께 둘 이유는 없어졌다. 전환은 별도 디자인 결정으로 한다.
 
 ## 7. 상태 표현 (W15, 0010 확정)
 
@@ -253,7 +254,7 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
   target에 자동 포함된다. pbxproj의 파일 목록은 고치지 않는다.
 - 빌드 설정(앱 target Debug·Release 모두): 강조 색을 쓰면 `ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor`,
   아이콘을 쓰면 `ASSETCATALOG_COMPILER_APPICON_NAME = <아이콘 이름>`. pbxproj를 직접 고치거나 Xcode에서 설정한다.
-  `scripts/check-build-settings.sh`가 검사하는 값(Swift 6, strict concurrency, macOS 15.0, arm64)은 건드리지 않는다.
+  `scripts/check-build-settings.sh`가 검사하는 값(Swift 6, strict concurrency, macOS 26.0, arm64)은 건드리지 않는다.
 - 공용 스타일 코드: `Fianchetto/Features/Shared/`에 둔다(예: `Theme.swift`의 간격 상수, 빈 화면 공용 View, ViewModifier).
   Domain·Services·Persistence에 색·글자 코드를 넣지 않는다(CLAUDE.md 의존 방향).
 - View 파일에서는 스타일 부분만 바꾼다. 화면 상태 모델(`BoardBrowserModel`)·서비스·저장소는 디자인 작업에서 고치지 않는다.
@@ -268,7 +269,7 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
 3. 검증: `scripts/verify.sh` 전체 통과(경고 0개 포함). 보고할 때 빌드 성공·테스트 통과·실제 화면 확인을 구분한다.
 4. 화면 캡처: **앱 창만** 캡처한다(`screencapture -l <windowID>` 또는 Xcode Preview 내보내기). 전체 화면 캡처는 다른 앱의 개인
    정보가 찍히므로 하지 않는다. 캡처에 실제 사용자 파일 이름이 보이면 테스트용 Board로 다시 찍는다.
-5. macOS 15 확인: 개발 기기에서만 본 결과를 macOS 15 결과로 보고하지 않는다. 15 전용 확인이 필요한 항목은 W27 목록에 넣는다.
+5. 최소 OS 확인: 개발 기기(macOS 27)에서만 본 결과를 macOS 26 결과로 보고하지 않는다. 최소 OS 모습은 검증용 가상 머신(macOS 26)에서 캡처해 확인한다.
 
 ## 14. 도구
 

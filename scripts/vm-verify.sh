@@ -71,4 +71,4 @@ if ((status != 0)); then
   echo "FAIL: 가상 머신 검증 실패" >&2
   exit "$status"
 fi
-echo "OK: 가상 머신 검증 통과 (가상 머신 macOS 기준. macOS 15 실기 실행은 미검증)"
+echo "OK: 가상 머신 검증 통과 (가상 머신 macOS 26 기준. 최소 OS와 같은 주 버전이다, 0038)"

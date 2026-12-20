@@ -6,11 +6,11 @@
 
 <p align="center">
   <strong>흩어진 파일·폴더·웹 링크를 옮기지 않고 한 Board에 모으고, 구성의 변화를 기억하는 macOS 앱</strong><br>
-  <em>macOS 15+ · Swift 6 · SwiftUI · SwiftData</em>
+  <em>macOS 26+ · Swift 6 · SwiftUI · SwiftData</em>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-macOS%2015.0%2B-blue.svg" alt="Platform" />
+  <img src="https://img.shields.io/badge/Platform-macOS%2026.0%2B-blue.svg" alt="Platform" />
   <img src="https://img.shields.io/badge/Swift-6.0-orange.svg" alt="Swift Version" />
   <img src="https://img.shields.io/badge/Architecture-Apple%20Silicon-success.svg" alt="Architecture" />
   <img src="https://img.shields.io/badge/Dependencies-0-lightgrey.svg" alt="No external dependencies" />
@@ -220,7 +220,7 @@ open Fianchetto.xcodeproj        # Xcode에서 scheme "Fianchetto" 선택 후 �
 | F12 | Board 내보내기·가져오기 | 예정(W24·W25) |
 
 작업 항목에는 아이콘 보기(W28)와 Bishop 용도 아이콘(W29)이 더해졌습니다. 마지막으로 Release 성능 측정(W26)과
-실사용·macOS 15 호환성 검증(W27)을 합니다. 작업 항목 전체는 [docs/work-items.yaml](docs/work-items.yaml)에 있습니다.
+실사용·최소 OS(macOS 26) 호환성 검증(W27)을 합니다. 작업 항목 전체는 [docs/work-items.yaml](docs/work-items.yaml)에 있습니다.
 
 ---
 
@@ -240,10 +240,10 @@ open Fianchetto.xcodeproj        # Xcode에서 scheme "Fianchetto" 선택 후 �
 
 ### 요구 사항
 
-- macOS 15.0 이상, Apple Silicon(arm64)
+- macOS 26.0 이상, Apple Silicon(arm64)
 - 빌드: Xcode(Swift 6 지원 버전)
 
-현재는 개발 기기(macOS 27)에서만 확인했습니다. macOS 15 실기 확인은 W27에서 합니다.
+개발 기기(macOS 27)와 검증용 가상 머신(macOS 26)에서 확인합니다. Release 앱의 실사용 확인은 W27에서 합니다.
 
 ### 명령줄 검증
 
