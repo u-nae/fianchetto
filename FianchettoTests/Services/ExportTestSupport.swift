@@ -238,38 +238,42 @@ struct ExportHarness {
 
     /// 저장소의 모든 행을 글자로 옮긴 것. 지금까지 저장된 파일을 복사해 새 연결로 읽는다.
     func storeRows() throws -> [String] {
-        let copy = directory.appending(path: "rows-\(copies.next())/Fianchetto.store")
-        try copyStoreFiles(from: storeURL, to: copy)
-        return try withStore(at: copy) { adapter in
-            let context = adapter.context
-            var rows: [String] = []
-            for model in try context.fetch(FetchDescriptor<SchemaV1.ProjectModel>()) {
-                rows.append("P \(model.id) \(model.createdAt.timeIntervalSinceReferenceDate) \(model.currentRevisionID) "
-                    + "\(String(describing: model.archivedAt)) \(String(describing: model.originKind)) "
-                    + "\(String(describing: model.originProjectID)) \(String(describing: model.originRevisionID))")
-            }
-            for model in try context.fetch(FetchDescriptor<SchemaV1.RevisionModel>()) {
-                rows.append("R \(model.id) \(model.projectID) \(model.sequence) \(model.recordedAt.timeIntervalSinceReferenceDate) \(model.cause) "
-                    + "\(String(describing: model.restoredFromRevisionID)) \(model.projectName) \(model.snapshotSchemaVersion) "
-                    + model.snapshotData.base64EncodedString())
-            }
-            for model in try context.fetch(FetchDescriptor<SchemaV1.ResourceReferenceModel>()) {
-                rows.append("F \(model.id) \(model.kind) \(model.initialPath) \(model.bookmarkData.base64EncodedString()) "
-                    + String(describing: model.lastResolvedPath))
-            }
-            for model in try context.fetch(FetchDescriptor<SchemaV1.CheckpointModel>()) {
-                rows.append("C \(model.id) \(model.revisionID) \(model.title) \(model.progressNote) \(model.nextSteps) "
-                    + "\(model.createdAt.timeIntervalSinceReferenceDate)")
-                for attachment in model.attachments {
-                    rows.append("A \(attachment.id) \(model.id) \(attachment.relativePath) \(attachment.mediaType) "
-                        + "\(attachment.byteCount) \(attachment.order)")
-                }
-            }
-            return rows.sorted()
-        }
+        try allStoreRows(of: storeURL, copiedTo: directory.appending(path: "rows-\(copies.next())/Fianchetto.store"))
     }
 
     private let copies = Counter()
+}
+
+/// 저장소의 모든 행을 글자로 옮긴 것. 지금까지 저장된 파일을 copy로 복사해 새 연결로 읽는다.
+func allStoreRows(of storeURL: URL, copiedTo copy: URL) throws -> [String] {
+    try copyStoreFiles(from: storeURL, to: copy)
+    return try withStore(at: copy) { adapter in
+        let context = adapter.context
+        var rows: [String] = []
+        for model in try context.fetch(FetchDescriptor<SchemaV1.ProjectModel>()) {
+            rows.append("P \(model.id) \(model.createdAt.timeIntervalSinceReferenceDate) \(model.currentRevisionID) "
+                + "\(String(describing: model.archivedAt)) \(String(describing: model.originKind)) "
+                + "\(String(describing: model.originProjectID)) \(String(describing: model.originRevisionID))")
+        }
+        for model in try context.fetch(FetchDescriptor<SchemaV1.RevisionModel>()) {
+            rows.append("R \(model.id) \(model.projectID) \(model.sequence) \(model.recordedAt.timeIntervalSinceReferenceDate) \(model.cause) "
+                + "\(String(describing: model.restoredFromRevisionID)) \(model.projectName) \(model.snapshotSchemaVersion) "
+                + model.snapshotData.base64EncodedString())
+        }
+        for model in try context.fetch(FetchDescriptor<SchemaV1.ResourceReferenceModel>()) {
+            rows.append("F \(model.id) \(model.kind) \(model.initialPath) \(model.bookmarkData.base64EncodedString()) "
+                + String(describing: model.lastResolvedPath))
+        }
+        for model in try context.fetch(FetchDescriptor<SchemaV1.CheckpointModel>()) {
+            rows.append("C \(model.id) \(model.revisionID) \(model.title) \(model.progressNote) \(model.nextSteps) "
+                + "\(model.createdAt.timeIntervalSinceReferenceDate)")
+            for attachment in model.attachments {
+                rows.append("A \(attachment.id) \(model.id) \(attachment.relativePath) \(attachment.mediaType) "
+                    + "\(attachment.byteCount) \(attachment.order)")
+            }
+        }
+        return rows.sorted()
+    }
 }
 
 extension BoardExportOutcome {

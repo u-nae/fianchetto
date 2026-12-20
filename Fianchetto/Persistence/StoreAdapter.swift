@@ -62,6 +62,16 @@ struct StoreAdapter {
         ))
     }
 
+    /// 가져온 revision(W25): 구성 기록 바이트와 버전 칸을 다시 만들지 않고 그대로 넣는다. 순번은 검증된 계획이 정한다.
+    func insertRawRevision(_ revision: BoardImportPlan.Revision, projectID: UUID) throws(StoreWriteError) {
+        guard try revisionModel(revision.id) == nil else { throw .duplicateRevision(revision.id) }
+        context.insert(SchemaV1.RevisionModel(
+            id: revision.id, projectID: projectID, sequence: revision.sequence, recordedAt: revision.recordedAt,
+            cause: revision.causeText, restoredFromRevisionID: revision.restoredFromRevisionID, projectName: revision.projectName,
+            snapshotSchemaVersion: revision.snapshotSchemaVersion, snapshotData: revision.snapshotData
+        ))
+    }
+
     func insert(_ reference: ResourceReferenceRecord) throws(StoreWriteError) {
         guard try referenceModel(reference.id) == nil else { throw .duplicateReference(reference.id) }
         context.insert(SchemaV1.ResourceReferenceModel(
