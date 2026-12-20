@@ -80,6 +80,12 @@ enum CheckpointResult<Skip: Sendable>: Sendable {
     case skipped(Skip)
 }
 
+/// 내보내기 원본 읽기의 단계. 테스트가 단계별 읽기 실패를 재현하는 데 쓴다.
+enum ExportReadStage: Sendable {
+    case project
+    case records
+}
+
 enum ProjectStoreError: Error, Equatable, Sendable {
     case saveFailed
     case storeUnavailable
@@ -92,13 +98,62 @@ actor ProjectStore {
     /// 모든 변경을 저장 단위에 올린 뒤 저장 직전에 부르는 실패 지점(테스트 주입용).
     private var beforeSave: @Sendable () throws -> Void = {}
 
-    init(container: ModelContainer, beforeSave: @escaping @Sendable () throws -> Void = {}) {
+    /// 내보내기 원본을 읽는 단계 직전에 부르는 실패 지점(테스트 주입용).
+    private var beforeExportRead: @Sendable (ExportReadStage) throws -> Void = { _ in }
+
+    init(
+        container: ModelContainer,
+        beforeSave: @escaping @Sendable () throws -> Void = {},
+        beforeExportRead: @escaping @Sendable (ExportReadStage) throws -> Void = { _ in }
+    ) {
         modelContainer = container
         modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(container))
         self.beforeSave = beforeSave
+        self.beforeExportRead = beforeExportRead
     }
 
     private var adapter: StoreAdapter { StoreAdapter(context: modelContext) }
+
+    // MARK: 내보내기(W24)
+
+    /// Board 하나의 내보내기 원본을 한 번에 읽는다. 조회일 뿐이라 아무것도 바꾸지 않는다.
+    /// 해석할 수 없는 레코드는 값으로 알리고, 읽기 자체가 실패하면 storeUnavailable을 던진다.
+    func exportSource(projectID: UUID) throws(StoreReadError) -> BoardExportRead {
+        try passExportRead(.project)
+        let project: ProjectRecord
+        do {
+            guard let found = try adapter.project(projectID) else { return .projectNotFound }
+            project = found
+        } catch {
+            if case .damagedRecord = error { return .projectDamaged }
+            throw error
+        }
+        try passExportRead(.records)
+        do {
+            let revisions = try adapter.exportRevisions(projectID: projectID)
+            var referenceIDs: Set<UUID> = []
+            for revision in revisions {
+                guard let snapshot = try? SnapshotCodec.decode(revision.snapshotData) else { return .recordsUnreadable }
+                referenceIDs.formUnion(snapshot.nodes.compactMap(\.referenceID))
+            }
+            return .found(BoardExportSource(
+                project: project, revisions: revisions,
+                references: try adapter.references(referenceIDs),
+                checkpoints: try adapter.checkpoints(revisionIDs: Set(revisions.map(\.id)))
+            ))
+        } catch {
+            if case .damagedRecord = error { return .recordsUnreadable }
+            throw error
+        }
+    }
+
+    private func passExportRead(_ stage: ExportReadStage) throws(StoreReadError) {
+        do {
+            try beforeExportRead(stage)
+        } catch {
+            throw .storeUnavailable
+        }
+    }
 
     // MARK: 커밋
 

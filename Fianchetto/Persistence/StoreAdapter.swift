@@ -215,6 +215,41 @@ struct StoreAdapter {
         )).map(Self.record)
     }
 
+    // MARK: 내보내기(W24)
+
+    /// Board의 모든 revision을 순번 순서로, 저장된 칸과 구성 기록 바이트 그대로. 원인을 해석할 수 없으면 damagedRecord다.
+    func exportRevisions(projectID: UUID) throws(StoreReadError) -> [BoardExportSource.StoredRevision] {
+        let models = try read(FetchDescriptor<SchemaV1.RevisionModel>(
+            predicate: #Predicate { $0.projectID == projectID }, sortBy: [SortDescriptor(\.sequence)]
+        ))
+        var revisions: [BoardExportSource.StoredRevision] = []
+        revisions.reserveCapacity(models.count)
+        for model in models {
+            guard Self.decode(model.cause, source: model.restoredFromRevisionID) != nil else { throw .damagedRecord(model.id) }
+            revisions.append(.init(
+                id: model.id, sequence: model.sequence, recordedAt: model.recordedAt, causeText: model.cause,
+                restoredFromRevisionID: model.restoredFromRevisionID, projectName: model.projectName,
+                snapshotSchemaVersion: model.snapshotSchemaVersion, snapshotData: model.snapshotData
+            ))
+        }
+        return revisions
+    }
+
+    /// 주어진 ID의 참조 가운데 저장소에 있는 것. 종류를 해석할 수 없으면 damagedRecord다.
+    func references(_ ids: Set<UUID>) throws(StoreReadError) -> [ResourceReferenceRecord] {
+        guard !ids.isEmpty else { return [] }
+        let wanted = Array(ids)
+        return try read(FetchDescriptor<SchemaV1.ResourceReferenceModel>(predicate: #Predicate { wanted.contains($0.id) }))
+            .map(Self.record)
+    }
+
+    /// 연결 revision이 주어진 revision 가운데 하나인 체크포인트. 체크포인트(소수)를 읽어 고른다.
+    func checkpoints(revisionIDs: Set<UUID>) throws(StoreReadError) -> [CheckpointRecord] {
+        try read(FetchDescriptor<SchemaV1.CheckpointModel>(sortBy: [SortDescriptor(\.createdAt)]))
+            .filter { revisionIDs.contains($0.revisionID) }
+            .map(Self.record)
+    }
+
     // MARK: 조회 도우미
 
     private func projectModel(_ id: UUID) throws(StoreWriteError) -> SchemaV1.ProjectModel? {
