@@ -868,7 +868,8 @@ final class BoardBrowserModel {
     }
 
     func addBishops() async {
-        guard let boardID = selectedBoardID, openedStore != nil else { return }
+        // 체크포인트 저장 시트가 열려 있거나 내보내는 동안에는 선택 창을 띄우지 않는다(W22, W24).
+        guard !isBlockedBySheetFlow, let boardID = selectedBoardID, openedStore != nil else { return }
         guard !selectedBoardIsArchived else {
             linkNotice = LinkNotice(kind: .archived, request: nil)
             return

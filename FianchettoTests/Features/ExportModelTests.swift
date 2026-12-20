@@ -283,6 +283,10 @@ struct ExportModelTests {
             #expect(o.model.nodeForm == nil && o.model.rename == nil)
             await o.model.archiveSelected()
             await o.model.unarchiveSelected()
+            // 메뉴가 꺼져 있어도 동작 자체가 선택 창을 띄우거나 기록하지 않는다.
+            o.harness.picker.results = [[directory.appending(path: "targets/backend")]]
+            await o.model.addBishops()
+            #expect(o.harness.picker.calls == 0)
 
             var during: (Commands, Kept)?
             o.picker.results = [nil]
