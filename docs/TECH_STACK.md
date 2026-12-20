@@ -137,8 +137,7 @@ Security-Scoped Bookmark는 파일 백업도, 다른 Mac에서 사용할 수 있
 - SwiftData store와 이미지는 샌드박스 내부 Application Support 아래 저장
 - 설정만 UserDefaults에 저장하고, 구성 이력은 넣지 않음
 - 이미지는 JSON에 base64로 넣지 않고 별도 파일로 저장
-- 내보내기는 schema version이 있는 JSON과 선택적인 첨부 이미지 묶음. 묶음 형식 버전 1(폴더 안의 `manifest.json`과 `attachments/`)과
-  내보내기를 거부하는 경우는 [0039](decisions/0039-export-bundle-format-and-refusals.md)가 기준이다
+- 내보내기는 schema version이 있는 JSON과 선택적인 첨부 이미지 묶음
 - 내보내기에는 경로 정보가 포함될 수 있음을 사용자에게 설명
 - import는 경로를 복구하고 필요한 대상 접근은 사용자에게 다시 요청
 - 실행 중 DB 파일 복사 대신 앱 데이터 모델 기반 export를 기본 백업 경로로 사용
