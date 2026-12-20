@@ -114,6 +114,21 @@ final class PickerScript {
     }
 }
 
+/// 내보내기 위치 선택 창 대역(W24). 결과를 차례로 돌려준다. nil은 취소다. 창이 떠 있는 동안 볼 것은 onPick에서 본다.
+@MainActor
+final class ExportPickerScript {
+    var results: [URL?] = []
+    var calls = 0
+    var onPick: (() async -> Void)?
+
+    func pick() async -> URL? {
+        let index = calls
+        calls += 1
+        await onPick?()
+        return index < results.count ? results[index] : nil
+    }
+}
+
 /// 비교 대상 revision 읽기를 테스트가 멈췄다 풀 수 있게 한다(W19). sleep 없이 순서를 정한다.
 final class LoadGate: Sendable {
     private let state = Mutex((held: Set<UUID>(), waiting: [UUID: CheckedContinuation<Void, Never>](), arrived: [UUID: [CheckedContinuation<Void, Never>]]()))
@@ -184,6 +199,10 @@ struct BrowserHarness {
     /// 내보내기(W24): 실패를 주입할 수 있는 파일 시스템, 쓰기 직전에 멈추는 문, 고정 시각.
     let exportFiles = FaultingExportFileSystem()
     let exportGate = LoadGate()
+    let exportPicker = ExportPickerScript()
+    /// 내보내기 테스트가 고르는 위치. 비어 있는 폴더다.
+    var exportDestination: URL { directory.appending(path: "받는 곳", directoryHint: .isDirectory) }
+    func exportEntries() throws -> [String] { try FileManager.default.contentsOfDirectory(atPath: exportDestination.path).sorted() }
     nonisolated static let exportGateID = fixedID(77_001)
     nonisolated static let exportedAt = Date(timeIntervalSinceReferenceDate: 820_000_000.25)
     let model: BoardBrowserModel
@@ -208,6 +227,8 @@ struct BrowserHarness {
         self.launcher = launcher
         let actions = self.actions, picker = self.picker, bookmarks = self.bookmarks
         let exportFiles = self.exportFiles, exportGate = self.exportGate, exportIDs = TestIDs(startingAt: 60001)
+        let exportPicker = self.exportPicker
+        try? FileManager.default.createDirectory(at: directory.appending(path: "받는 곳"), withIntermediateDirectories: true)
         let openStore: @Sendable (URL) throws(StoreOpenError) -> OpenedStore = { url throws(StoreOpenError) in
             if let category = script.next() { throw StoreOpenError(category: category, url: url) }
             let store = ProjectStore(container: try StoreOpener.open(at: url), beforeSave: { try fault.check() })
@@ -245,6 +266,7 @@ struct BrowserHarness {
             quit: { actions.quits += 1 },
             pickTargets: { picker.pick() },
             pickReplacement: { picker.pickReplacement($0) },
+            pickExportDestination: { await exportPicker.pick() },
             now: { historyClock.now },
             calendar: { historyClock.calendar },
             locale: Locale(identifier: "ko_KR"),

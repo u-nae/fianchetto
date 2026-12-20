@@ -35,6 +35,8 @@ final class BoardBrowserModel {
         var pickTargets: () -> [URL]?
         /// 연결 대상 변경 선택 창(종류에 맞는 것 하나). 취소하면 nil.
         var pickReplacement: (LinkedTarget.Kind) -> URL?
+        /// 내보낼 위치(폴더)를 고르는 창(W24). 취소하면 nil. 창이 닫힐 때까지 기다린다.
+        var pickExportDestination: @MainActor () async -> URL? = { nil }
         /// 이력 날짜 구역의 '오늘'과 날짜로 찾기의 처음 값.
         var now: () -> Date = { Date() }
         /// 시스템 시간대가 들어 있는 달력. 바뀐 시간대를 따르도록 부를 때마다 읽는다.
@@ -167,6 +169,41 @@ final class BoardBrowserModel {
         var isSaving = false
     }
 
+    /// 내보내기 시트(W24, DESIGN 16.7). 시트를 연 때부터 닫을 때까지가 내보내기 진행 구간이고, 위치 선택 창이 떠 있는 동안도 포함한다.
+    struct ExportDraft: Equatable {
+        enum Phase: Equatable {
+            /// 안내와 '위치 선택…'을 보여 준다. 실패한 뒤에도 여기로 돌아온다.
+            case confirming
+            /// 위치 선택 창이 떠 있다. 시트는 내려가 있다(파일 선택 창을 시트 위에 띄우지 않는다).
+            case choosingLocation
+            case exporting
+            case done(folderName: String, bundle: URL)
+        }
+
+        enum Message: Equatable {
+            case unreadableRecord
+            case attachmentUnavailable
+            case writeFailed
+            case failed
+
+            /// 실패 결과에 맞는 안내. 성공은 nil.
+            init?(_ outcome: BoardExportOutcome) {
+                switch outcome {
+                case .exported: return nil
+                case .rejectedUnreadableRecord: self = .unreadableRecord
+                case .rejectedAttachmentUnavailable: self = .attachmentUnavailable
+                case .failedWrite: self = .writeFailed
+                case .failedRead, .rejectedProjectNotFound: self = .failed
+                }
+            }
+        }
+
+        let boardID: UUID
+        let boardName: String
+        var phase: Phase = .confirming
+        var message: Message?
+    }
+
     /// 체크포인트 저장 시트의 입력(W22). nil이면 시트가 닫혀 있다. revision은 시트를 열 때 고정한다.
     struct CheckpointDraft: Equatable {
         var boardID: UUID
@@ -204,6 +241,8 @@ final class BoardBrowserModel {
     var creation: Creation?
     var duplication: Duplication?
     var checkpointDraft: CheckpointDraft?
+    /// 내보내기 시트의 상태(W24). nil이면 내보내기 진행 구간이 아니다.
+    private(set) var exportDraft: ExportDraft?
     /// Board 이름 변경 입력. Board 만들기 입력과 같은 모양이다.
     var rename: Creation?
     var nodeForm: NodeForm?
@@ -566,7 +605,7 @@ final class BoardBrowserModel {
 
     // MARK: Board 만들기
 
-    var canCreateBoard: Bool { phase == .ready && checkpointDraft == nil }
+    var canCreateBoard: Bool { phase == .ready && !isBlockedBySheetFlow }
 
     var canConfirmCreate: Bool { creation.map { !$0.isSaving } ?? false }
 
@@ -612,7 +651,7 @@ final class BoardBrowserModel {
 
     /// 과거 구성을 보는 동안에도 편집 동작은 모두 거짓이다(W18, DESIGN 16.4).
     private var canEditSelectedBoard: Bool {
-        selectedBoardID != nil && openedStore != nil && !selectedBoardIsArchived && !isViewingPast && !isComparing && checkpointDraft == nil
+        selectedBoardID != nil && openedStore != nil && !selectedBoardIsArchived && !isViewingPast && !isComparing && !isBlockedBySheetFlow
     }
 
     /// Bishop 추가·Wing 추가·웹 링크 추가.
@@ -636,8 +675,8 @@ final class BoardBrowserModel {
     }
 
     private func editableBoard() -> UUID? {
-        // 체크포인트 저장 시트가 열린 동안에는 구성 편집을 시작하지 않는다(W22, PRD §6-G).
-        guard let boardID = selectedBoardID, openedStore != nil, !isViewingPast, !isComparing, checkpointDraft == nil else { return nil }
+        // 체크포인트 저장 시트가 열려 있거나 내보내는 동안에는 구성 편집을 시작하지 않는다(W22, W24, PRD §6-G).
+        guard let boardID = selectedBoardID, openedStore != nil, !isViewingPast, !isComparing, !isBlockedBySheetFlow else { return nil }
         guard !selectedBoardIsArchived else {
             linkNotice = LinkNotice(kind: .archived, request: nil)
             return nil
@@ -737,11 +776,12 @@ final class BoardBrowserModel {
         selectedBoardIsArchived ? String(localized: "보관된 Board · 읽기 전용") : nil
     }
 
-    var canArchiveSelected: Bool { selectedBoardID != nil && !selectedBoardIsArchived && checkpointDraft == nil }
-    var canUnarchiveSelected: Bool { selectedBoardID != nil && selectedBoardIsArchived && checkpointDraft == nil }
+    var canArchiveSelected: Bool { selectedBoardID != nil && !selectedBoardIsArchived && !isBlockedBySheetFlow }
+    var canUnarchiveSelected: Bool { selectedBoardID != nil && selectedBoardIsArchived && !isBlockedBySheetFlow }
 
     func beginRename() {
-        guard let boardID = selectedBoardID, let board = board(boardID) else { return }
+        // 체크포인트 저장 시트가 열려 있거나 내보내는 동안에는 시작하지 않는다(W22, W24).
+        guard !isBlockedBySheetFlow, let boardID = selectedBoardID, let board = board(boardID) else { return }
         guard board.archivedAt == nil else {
             linkNotice = LinkNotice(kind: .archived, request: nil)
             return
@@ -840,7 +880,7 @@ final class BoardBrowserModel {
 
     /// 놓은 곳이 최상위(nil)나 그룹이고, 보관되지 않은 Board가 선택돼 있을 때만 받는다.
     func canAcceptDrop(on nodeID: UUID?) -> Bool {
-        guard selectedBoardID != nil, !selectedBoardIsArchived, !isViewingPast, !isComparing, checkpointDraft == nil,
+        guard selectedBoardID != nil, !selectedBoardIsArchived, !isViewingPast, !isComparing, !isBlockedBySheetFlow,
               case let .loaded(snapshot) = shown else { return false }
         guard let nodeID else { return true }
         return snapshot.nodes.first { $0.id == nodeID }?.kind == .group
@@ -955,7 +995,7 @@ final class BoardBrowserModel {
     /// 앱 안에서 끌어온 항목을 받을 수 있는지: 보관되지 않은 Board의 현재 구성에 있는 항목이고,
     /// 놓은 곳이 빈 곳(nil)이거나 연결 폴더가 아닌 이 Board의 항목이어야 한다(PRD §6-C).
     func canAcceptNodeDrop(_ nodeID: UUID, on targetID: UUID?) -> Bool {
-        guard selectedBoardID != nil, !selectedBoardIsArchived, !isViewingPast, !isComparing, checkpointDraft == nil,
+        guard selectedBoardID != nil, !selectedBoardIsArchived, !isViewingPast, !isComparing, !isBlockedBySheetFlow,
               case let .loaded(snapshot) = shown,
               snapshot.nodes.contains(where: { $0.id == nodeID })
         else { return false }
@@ -1388,7 +1428,7 @@ final class BoardBrowserModel {
     }
 
     var canReselectSelected: Bool {
-        !isComparing && checkpointDraft == nil && (selectedNode.map { $0.kind == .file || $0.kind == .folder } ?? false)
+        !isComparing && !isBlockedBySheetFlow && (selectedNode.map { $0.kind == .file || $0.kind == .folder } ?? false)
     }
 
     /// 다시 선택: 같은 대상이면 접근을 복구하고, 아니면 연결 대상 변경 확인 창을 연다.
@@ -1582,7 +1622,8 @@ final class BoardBrowserModel {
     /// 띠 '복원…'과 파일 메뉴 '이 구성으로 복원…'이 켜지는 조건: 과거 구성을 보고 있고, 비교 중이 아니고, 보관되지 않았고,
     /// 현재 구성과 고른 revision의 목록 정보가 있고, 시트가 아직 열려 있지 않다. 참이면 beginRestore()가 반드시 시트를 연다.
     var canRestoreShown: Bool {
-        guard restorePreview == nil, duplication == nil, isViewingPast, !isComparing, !selectedBoardIsArchived, openedStore != nil,
+        guard restorePreview == nil, duplication == nil, !isBlockedBySheetFlow, isViewingPast, !isComparing, !selectedBoardIsArchived,
+              openedStore != nil,
               history.selectedSummary != nil, history.selectedSnapshot != nil,
               case .loaded = current else { return false }
         return true
@@ -1660,7 +1701,7 @@ final class BoardBrowserModel {
     /// 만들기·복원 시트가 닫혀 있고, 고른 revision의 목록 정보와 스냅샷이 있다. 보관된 Board에서도 켜진다(PRD §6-C, 0009).
     /// 참이면 beginDuplicate()가 반드시 시트를 연다.
     var canDuplicateShown: Bool {
-        guard duplication == nil, restorePreview == nil, isViewingPast, !isComparing, openedStore != nil,
+        guard duplication == nil, restorePreview == nil, !isBlockedBySheetFlow, isViewingPast, !isComparing, openedStore != nil,
               history.selectedSummary != nil, history.selectedSnapshot != nil else { return false }
         return true
     }
@@ -1733,8 +1774,12 @@ final class BoardBrowserModel {
     /// 어느 시트든 열려 있다. 체크포인트 저장 시트는 다른 시트 위에 열지 않는다.
     private var hasOpenSheet: Bool {
         creation != nil || rename != nil || nodeForm != nil || moveDialog != nil || removal != nil || replacement != nil
-            || restorePreview != nil || duplication != nil || checkpointDraft != nil
+            || restorePreview != nil || duplication != nil || checkpointDraft != nil || exportDraft != nil
     }
+
+    /// 체크포인트 저장 시트가 열려 있거나 내보내기 진행 구간이다. 이 동안 구성 편집·Board 상태 변경·다른 시트 명령을 시작하지 않는다
+    /// (W22, W24). 열기·Finder에서 보기·상태 새로고침·보기 전환은 그대로다.
+    private var isBlockedBySheetFlow: Bool { checkpointDraft != nil || exportDraft != nil }
 
     /// 파일 메뉴 '체크포인트 저장…'과 툴바 깃발이 켜지는 조건: Board를 골랐고 저장소가 열렸고 현재 구성을 읽었고, 보관·과거 보기·비교 중이 아니고,
     /// 어느 시트도 열려 있지 않다(PRD §6-G 현재 구성에서 저장, 0009). 참이면 beginCheckpoint()가 읽기에 성공하는 한 반드시 시트를 연다.
@@ -1846,6 +1891,73 @@ final class BoardBrowserModel {
         history.isCheckpointCollapsed ? String(localized: "체크포인트 펴기") : String(localized: "체크포인트 접기")
     }
 
+    // MARK: Board 내보내기(W24)
+
+    /// 파일 메뉴 'Board 내보내기…'가 켜지는 조건: Board를 골랐고 저장소가 열렸고 어느 시트도(내보내기 포함) 열려 있지 않다.
+    /// 내보내기는 조회라 과거 구성·비교 중·보관된 Board·현재 구성을 읽지 못한 Board에서도 켜진다.
+    var canExportBoard: Bool { selectedBoardID != nil && openedStore != nil && !hasOpenSheet }
+
+    /// 시트가 화면에 올라와 있다. 위치 선택 창이 떠 있는 동안에는 내려가 있다.
+    var isExportSheetPresented: Bool {
+        guard let draft = exportDraft else { return false }
+        return draft.phase != .choosingLocation
+    }
+
+    /// '위치 선택…'이 켜진다: 확인 단계다(실패한 뒤 포함).
+    var canChooseExportLocation: Bool { exportDraft?.phase == .confirming }
+    /// '취소'가 켜진다: 확인 단계다.
+    var canCancelExport: Bool { exportDraft?.phase == .confirming }
+
+    func beginExport() {
+        guard canExportBoard, let boardID = selectedBoardID, let board = board(boardID) else { return }
+        exportDraft = ExportDraft(boardID: boardID, boardName: board.name)
+    }
+
+    func cancelExport() {
+        guard canCancelExport else { return }
+        exportDraft = nil
+    }
+
+    /// 시트를 내리고 위치 선택 창을 띄운다. 취소하면 같은 시트로 돌아오고, 고르면 내보낸다.
+    /// 성공한 뒤에만 완료 단계로 가고, 실패하면 문구와 함께 확인 단계로 돌아와 다시 시도할 수 있다.
+    func chooseExportLocation() async {
+        guard canChooseExportLocation, let draft = exportDraft else { return }
+        exportDraft?.phase = .choosingLocation
+        exportDraft?.message = nil
+        let destination = await dependencies.pickExportDestination()
+        // 선택 창이 떠 있는 동안 Board나 저장소가 바뀌었으면 쓰지 않는다.
+        guard let open = exportDraft, open.boardID == draft.boardID, open.phase == .choosingLocation else { return }
+        guard selectedBoardID == draft.boardID, let service = openedStore?.export else {
+            exportDraft = nil
+            return
+        }
+        guard let destination else {
+            exportDraft?.phase = .confirming
+            return
+        }
+        exportDraft?.phase = .exporting
+        let outcome = await service.export(projectID: draft.boardID, to: destination)
+        // 그 사이 시트가 닫혔으면(Board 전환 등) 화면에 쓰지 않는다.
+        guard let open = exportDraft, open.boardID == draft.boardID, open.phase == .exporting else { return }
+        if case let .exported(bundle) = outcome {
+            exportDraft?.phase = .done(folderName: bundle.lastPathComponent, bundle: bundle)
+        } else {
+            exportDraft?.phase = .confirming
+            exportDraft?.message = ExportDraft.Message(outcome)
+        }
+    }
+
+    func revealExportedBundle() {
+        guard case let .done(_, bundle) = exportDraft?.phase else { return }
+        dependencies.revealInFinder(bundle)
+    }
+
+    /// 완료 단계의 '완료'. 다른 단계에서는 아무것도 하지 않는다.
+    func finishExport() {
+        guard case .done = exportDraft?.phase else { return }
+        exportDraft = nil
+    }
+
     // MARK: 제거
 
     /// 첫 버전에는 Undo가 없으므로 종류와 상관없이 확인 창을 연다.
@@ -1923,7 +2035,7 @@ final class BoardBrowserModel {
     }
 
     var canReplaceSelectedTarget: Bool {
-        guard !isViewingPast, !isComparing, checkpointDraft == nil, case let .loaded(snapshot) = shown, let id = selectedNodeID,
+        guard !isViewingPast, !isComparing, !isBlockedBySheetFlow, case let .loaded(snapshot) = shown, let id = selectedNodeID,
               let node = snapshot.nodes.first(where: { $0.id == id })
         else { return false }
         return node.kind == .file || node.kind == .folder
@@ -2056,6 +2168,7 @@ final class BoardBrowserModel {
         restorePreview = nil
         duplication = nil
         checkpointDraft = nil
+        exportDraft = nil
         history.reset(boardID: boardID)
         iconPath = []
         hasIconLocation = false
