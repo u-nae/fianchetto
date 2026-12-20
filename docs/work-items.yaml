@@ -593,7 +593,7 @@ items:
     test_strategy: >-
       Domain 검증·재매핑 단위 테스트(경계: 빈 이력, 첨부 0개, ../ 경로, 미지원 버전, 순환 트리).
       W24 출력으로 왕복 테스트해 이력·체크포인트·첨부·관계 보존. 손상 묶음별로 저장소 레코드 수 불변.
-    status: in-progress
+    status: done
     priority: medium
     dependencies: [W24, W15]
     source_refs:
