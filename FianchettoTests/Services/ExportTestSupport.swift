@@ -71,10 +71,10 @@ final class FaultingExportFileSystem: ExportFileSystem {
 
 /// 저장소 읽기 단계의 실패 지점.
 final class ExportReadFault: Sendable {
-    private let failing = Mutex(ExportReadStage?.none)
-    func fail(_ stage: ExportReadStage) { failing.withLock { $0 = stage } }
+    private let failing = Mutex(Set<ExportReadStage>())
+    func fail(_ stage: ExportReadStage) { failing.withLock { _ = $0.insert(stage) } }
     func check(_ stage: ExportReadStage) throws {
-        if failing.withLock({ $0 == stage }) { throw InjectedSaveFailure() }
+        if failing.withLock({ $0.contains(stage) }) { throw InjectedSaveFailure() }
     }
 }
 
