@@ -1,0 +1,123 @@
+schema_version: "1.0"
+task_id: W25
+decision_id: import_request_outcome
+execution_format: table-v1
+# 가져오기 요청 하나(묶음 폴더를 고른 뒤)에 대한 서비스의 판정. 위에서 아래로 처음 맞는 규칙(FIRST).
+# 순서: manifest 읽기와 형식 확인 → 기록 검증(관계·구성 규칙) → 첨부 확인 → 앱 저장소에 쓰기(첨부 복사, 한 저장 단위 커밋).
+# 검증과 확인을 모두 마친 뒤에만 앱 저장소와 첨부 저장 폴더에 쓴다(PRD §6-I '가져오기 전에 검증하여 전체 가져오기를 중단').
+# 가져오기는 저장소에서 아무것도 읽지 않는다(새 ID만 쓴다). 그래서 저장소 읽기 입력이 없다.
+hit_policy: FIRST
+ordered_rules: true
+inputs:
+  - name: manifest
+    type: string
+    # 고른 폴더 바로 아래의 manifest.json을 읽고 묶음 형식을 확인한 결과. 아래 순서로 처음 해당하는 값이다.
+    # missing: manifest.json이라는 이름의 일반 파일이 없다(없음, 폴더, 심볼릭 링크).
+    # read_failed: 파일은 있지만 읽는 호출이 실패했다.
+    # malformed(1): 내용을 JSON으로 해석할 수 없다.
+    # not_a_bundle: JSON이지만 최상위가 객체가 아니거나 format 값이 "fianchetto.board-export"가 아니다(다른 프로그램의 manifest.json).
+    # malformed(2): format은 맞지만 formatVersion이 1 이상의 정수가 아니다.
+    # unsupported_version: formatVersion이 2 이상의 정수이거나, formatVersion이 1이고 어느 revision의 snapshotSchemaVersion 칸이
+    #   3 이상의 정수다(이 앱이 읽는 구성 기록 버전은 1과 2다, 0021·0039).
+    # malformed(3): formatVersion 1의 모양을 어긴다. 필수 칸이 없거나 값의 형식이 다르다(UUID 문자열이 아님, 시각이 숫자가 아님,
+    #   목록이 아님, 순번·크기가 정수가 아님, 출처(origin)가 있는데 종류가 duplicate·import가 아니거나 두 ID 중 하나가 없음, 0005).
+    # readable: formatVersion 1의 모양으로 읽혔다. 형식이 정하지 않은 칸(모르는 칸)이 있어도 readable이다(0039).
+    allowed_values: [readable, missing, read_failed, not_a_bundle, unsupported_version, malformed]
+    blank_means: any
+  - name: records
+    type: string
+    # 읽힌 manifest 안의 관계와 구성 규칙을 계산으로 확인한 결과(디스크·저장소를 읽지 않는다).
+    # invalid(하나라도 있으면): revision이 0개, 겹치는 revision ID·순번, 1보다 작은 순번, 묶음의 revision이 아닌 ID를 가리키는 현재
+    # revision 포인터·복원 출처·체크포인트의 연결 revision, 해석할 수 없는 원인 문자열, 원인이 복원인데 복원 출처가 없거나 복원이 아닌데
+    # 복원 출처가 있는 revision, 해석할 수 없는 구성 기록, revision의 이름 칸·버전 칸이 구성 기록 안의 값과 다름, 구성 규칙(W02 트리 규칙과
+    # Node 모양 규칙, Wing·웹 링크의 용도 포함) 위반이 어느 revision에든 있음, 같은 원본 Node ID가 revision에 따라 종류가 다름,
+    # Node가 가리키는 참조가 references에 없음, 겹치는 참조 ID, 해석할 수 없는 참조 종류, 겹치는 체크포인트 ID·첨부 ID,
+    # 한 체크포인트 안에서 겹치는 첨부 순서 값.
+    # valid: 위의 어느 경우도 아니다.
+    allowed_values: [valid, invalid]
+    blank_means: any
+  - name: attachments
+    type: string
+    # available: 첨부가 없거나, 모든 첨부가 묶음 폴더의 attachments 폴더 바로 아래 일반 파일이고 크기가 기록과 같고 형식이 PNG/JPEG다.
+    # unavailable(하나라도 있으면): 파일 없음, 크기 불일치, 묶음의 attachments 폴더 밖을 가리키는 경로(.. 포함·절대 경로·하위 폴더),
+    #   심볼릭 링크, 일반 파일이 아님, mediaType이 image/png·image/jpeg가 아님, 확장자가 mediaType과 다름(png ↔ image/png, jpg ↔ image/jpeg).
+    # check_failed: 파일이 있는지·크기가 얼마인지 확인하는 호출이 실패해 상태를 알 수 없다.
+    allowed_values: [available, unavailable, check_failed]
+    blank_means: any
+  - name: commit
+    type: string
+    # saved: 첨부를 첨부 저장 폴더로 복사하고 새 Board의 모든 레코드를 한 저장 단위로 커밋했다.
+    # attachment_read_failed: 확인은 통과했지만 복사할 때 묶음의 첨부 파일을 읽지 못했다.
+    # attachment_write_failed: 첨부 저장 폴더에 쓰지 못했다.
+    # save_failed: 저장소 커밋이 실패했다.
+    # saved가 아니면 저장소에 새 레코드가 없고, 복사한 첨부 파일은 지운다.
+    allowed_values: [saved, attachment_read_failed, attachment_write_failed, save_failed]
+    blank_means: any
+outputs:
+  - name: outcome
+    type: string
+    # rejected_not_a_bundle: 고른 폴더가 내보낸 묶음이 아니다. rejected_unsupported_version: 이 앱이 읽지 못하는 새 형식이다.
+    # rejected_damaged_bundle: 묶음의 내용이 형식이나 규칙을 어긴다. rejected_attachment_unavailable: 가져올 수 없는 첨부가 있다.
+    # failed_read: 고른 폴더를 읽지 못했다(다시 시도할 수 있다). failed_save: 앱 저장소에 쓰지 못했다(다시 시도할 수 있다).
+    # imported: 새 Board 하나가 생겼다. imported가 아닌 모든 결과에서 저장소의 레코드와 기존 Board, 묶음 폴더, 연결 대상은 그대로다.
+    allowed_values: [rejected_not_a_bundle, rejected_unsupported_version, rejected_damaged_bundle, rejected_attachment_unavailable, failed_read, failed_save, imported]
+rules:
+  - rule_id: R1
+    when: {manifest: missing}
+    then: {outcome: rejected_not_a_bundle}
+  - rule_id: R2
+    when: {manifest: not_a_bundle}
+    then: {outcome: rejected_not_a_bundle}
+  - rule_id: R3
+    when: {manifest: read_failed}
+    then: {outcome: failed_read}
+  - rule_id: R4
+    when: {manifest: unsupported_version}
+    then: {outcome: rejected_unsupported_version}
+  - rule_id: R5
+    when: {manifest: malformed}
+    then: {outcome: rejected_damaged_bundle}
+  - rule_id: R6
+    when: {records: invalid}
+    then: {outcome: rejected_damaged_bundle}
+  - rule_id: R7
+    when: {attachments: check_failed}
+    then: {outcome: failed_read}
+  - rule_id: R8
+    when: {attachments: unavailable}
+    then: {outcome: rejected_attachment_unavailable}
+  - rule_id: R9
+    when: {commit: attachment_read_failed}
+    then: {outcome: failed_read}
+  - rule_id: R10
+    when: {commit: attachment_write_failed}
+    then: {outcome: failed_save}
+  - rule_id: R11
+    when: {commit: save_failed}
+    then: {outcome: failed_save}
+  - rule_id: R12
+    when: {commit: saved}
+    then: {outcome: imported}
+default_rule: null
+gap_analysis:
+  - >-
+    입력 6 × 2 × 3 × 4 = 144 조합. manifest가 readable이 아닌 120 조합은 R1~R5가 값마다 24 조합씩 가져간다. readable 24 조합 중 records
+    invalid 12 조합은 R6. 남은 valid 12 조합 중 attachments check_failed 4 조합은 R7, unavailable 4 조합은 R8. 남은 available 4 조합은
+    commit 값마다 1 조합씩 R9~R12. 빈 칸이 있는지는 check-decision이 계산한다.
+overlap_analysis:
+  - >-
+    R1~R5는 manifest 값이 서로 달라 겹치지 않고, R6~R12와 겹치는 행에서는 FIRST로 R1~R5가 이긴다. manifest를 읽지 못하면 기록·첨부·저장을
+    판정할 수 없다.
+  - >-
+    R6은 R7~R12와 겹치는 행에서 이긴다. 관계와 구성 규칙이 맞아야 첨부 목록을 믿고 확인할 수 있다.
+  - >-
+    R7·R8은 attachments 값이 서로 달라 겹치지 않고, R9~R12와 겹치는 행에서는 R7·R8이 이긴다. 검증과 확인을 모두 마친 뒤에만 앱 저장소와
+    첨부 저장 폴더에 쓰므로 거부된 요청은 쓰기를 시작하지 않는다(PRD §6-I).
+  - >-
+    R9~R12는 commit 값이 서로 달라 겹치지 않는다.
+source_locators:
+  - docs/PRD.md#i-내보내기가져오기
+  - docs/PRD.md#7-기록-정책과-저장-안정성
+  - docs/decisions/0005-provenance-and-archive-fields.md
+  - docs/decisions/0021-bishop-purpose.md
+  - docs/decisions/0039-export-bundle-format-and-refusals.md
