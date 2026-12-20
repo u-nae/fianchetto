@@ -464,7 +464,7 @@ final class BoardBrowserUITests: XCTestCase {
     }
 
     // [W24-file-menu-placement] [W24-file-menu-opens-sheet] [W24-sheet-keyboard-accessibility] [W24-success-state-and-reveal]
-    // 파일 메뉴 'Board 내보내기…'는 '보관 해제' 뒤 구분선 다음에 홀로 있는 마지막 항목이고, 누르면 Board 이름을 부제로 한 시트가 열린다.
+    // 파일 메뉴 'Board 내보내기…'는 '보관 해제' 뒤 구분선 다음에 홀로 있는 마지막 앱 항목이고(뒤는 시스템의 닫기 항목), 누르면 Board 이름을 부제로 한 시트가 열린다.
     // Esc는 취소, Return은 '위치 선택…'이다. 위치 선택 창은 시트가 내려간 뒤에 뜨고, 폴더를 고르면 완료 단계가 묶음 폴더 이름을 보여 준다.
     @MainActor
     func test_W24_exportBoard() throws {
@@ -498,7 +498,9 @@ final class BoardBrowserUITests: XCTestCase {
         }
         XCTAssertLessThan(unarchive, export, "\(titles)")
         XCTAssertEqual(titles[(unarchive + 1)..<export].filter { !$0.isEmpty }, [], "'보관 해제'와 사이에 다른 항목: \(titles)")
-        XCTAssertEqual(titles[(export + 1)...].filter { !$0.isEmpty }, [], "'Board 내보내기…' 뒤에 다른 항목: \(titles)")
+        // 뒤에는 시스템이 붙이는 창 닫기 항목만 온다. 앱 항목으로는 마지막이다.
+        let systemItems: Set<String> = ["닫기", "모두 닫기"]
+        XCTAssertEqual(titles[(export + 1)...].filter { !$0.isEmpty && !systemItems.contains($0) }, [], "'Board 내보내기…' 뒤에 앱 항목: \(titles)")
         if titles.contains("") {
             XCTAssertEqual(titles[(unarchive + 1)..<export].count, 1, "구분선 하나: \(titles)")
         }
