@@ -72,13 +72,16 @@ struct ExportSourceTests {
     ) async throws -> BoardExportRead {
         let seedURL = directory.appending(path: "seed/Fianchetto.store")
         try FileManager.default.createDirectory(at: seedURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try withStore(at: seedURL) { store in
+        let url = directory.appending(path: "open/Fianchetto.store")
+        // 씨앗 연결은 복사가 끝날 때까지 열어 둔다(닫히는 도중의 사본은 행이 빠질 수 있다).
+        let seedContainer = try StoreOpener.open(at: seedURL)
+        try withExtendedLifetime(seedContainer) {
+            let store = StoreAdapter(context: ModelContext(seedContainer))
             try seed(store)
             try mutate(store.context)
             try store.context.save()
+            try copyStoreFiles(from: seedURL, to: url)
         }
-        let url = directory.appending(path: "open/Fianchetto.store")
-        try copyStoreFiles(from: seedURL, to: url)
         let store = ProjectStore(container: try StoreOpener.open(at: url), beforeExportRead: { try stages.check($0) })
         return try await store.exportSource(projectID: projectID)
     }

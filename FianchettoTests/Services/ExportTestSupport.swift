@@ -196,13 +196,17 @@ struct ExportHarness {
         let seedURL = directory.appending(path: "seed/Fianchetto.store")
         try FileManager.default.createDirectory(at: seedURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         let attachments = attachmentsDirectory
-        try withStore(at: seedURL) { adapter in
+        // 씨앗 연결은 복사가 끝날 때까지 열어 둔다. 닫히는 도중에 복사하면 보조 파일이 정리되는 중이라 행이 빠진 사본이 될 수 있다.
+        let seedContainer = try StoreOpener.open(at: seedURL)
+        let opened = storeURL
+        try withExtendedLifetime(seedContainer) {
+            let adapter = StoreAdapter(context: ModelContext(seedContainer))
             try ExportSeed.insert(into: adapter)
             try adapter.save()
             try prepare(ExportSeedContext(store: adapter, attachmentsDirectory: attachments))
             try adapter.context.save()
+            try copyStoreFiles(from: seedURL, to: opened)
         }
-        try copyStoreFiles(from: seedURL, to: storeURL)
         let readFault = self.readFault
         store = ProjectStore(container: try StoreOpener.open(at: storeURL), beforeExportRead: { try readFault.check($0) })
         let ids = TestIDs(startingAt: 50001)
