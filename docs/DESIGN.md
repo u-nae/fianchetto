@@ -211,7 +211,8 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
   `checkpoint-sheet-title`·`checkpoint-title-field`·`checkpoint-memo-field`·`checkpoint-next-field`·`checkpoint-cancel`·`checkpoint-save`·
   `checkpoint-save-error`·`checkpoint-row-<제목>`·`checkpoint-panel`·`checkpoint-panel-toggle`·`checkpoint-toolbar`(W22),
   `export-sheet-title`·`export-sheet-subtitle`·`export-cancel`·`export-choose-location`·`export-error`·`export-done-title`·
-  `export-reveal`·`export-done`(W24).
+  `export-reveal`·`export-done`(W24). `import-sheet-title`·`import-progress`·`import-error`·`import-close`·
+  `import-choose-another`·`import-done-title`·`import-done-name`·`import-reconnect-note`·`import-done`(W25).
   행의 `accessibilityElement(children: .ignore)`와 `accessibilityLabel`, 선택 행의 `.isSelected` trait도 유지한다.
   새 화면의 제안 식별자는 구현되면 이 목록으로 옮긴다.
 - 메뉴 항목 제목과 단축키를 바꾸지 않는다. 바꾸려면 `BoardBrowserUITests`·`NativeCommandUITests`의 메뉴 검사도 같은 변경에서 고친다.
@@ -240,8 +241,9 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
 - **툴바:** 구성 열에 'Bishop 추가'와 'Wing 추가'를 두고, 'Wing 추가' 바로 오른쪽(구성 열 툴바의 끝)에 '체크포인트 저장'(`flag`, 도움말 '체크포인트 저장', W22)을 둔다. 현재 구성에 쓰는 명령이라 추가 버튼과 한 묶음으로 둔다. 메뉴와 같은 명령이고 같은 조건에서 꺼진다.
 - **파일 메뉴 '체크포인트 저장…'(W22, 0037):** 단축키 없음. '상태 새로고침' 뒤 구분선 다음에 단독 그룹으로 두고, '이 구성으로 복원…' 그룹 앞에 놓는다.
   현재 구성 명령이라 과거 구성 명령과 섞지 않는다. ⌘S는 습관적으로 누를 때마다 시트가 떠서 쓰지 않는다.
-- **파일 메뉴 'Board 내보내기…'(W24, 0039):** 단축키 없음. '보관 해제' 뒤 구분선 다음에 단독 그룹으로 두며 파일 메뉴 앱 항목의 마지막이다(뒤에는 시스템의 '닫기'·'모두 닫기'가 붙는다).
+- **파일 메뉴 'Board 내보내기…'(W24, 0039):** 단축키 없음. '보관 해제' 뒤 구분선 다음 그룹의 첫 항목이다.
   Board 전체를 다루는 조회 명령이라 구성 편집·Board 상태 명령과 섞지 않는다. Board를 골랐고 다른 시트가 없으면 켜진다(16.7).
+- **파일 메뉴 'Board 가져오기…'(W25, 0040):** 단축키 없음. 'Board 내보내기…' 바로 다음에 구분선 없이 두며 파일 메뉴 앱 항목의 마지막이다(뒤에는 시스템의 '닫기'·'모두 닫기'가 붙는다). Board를 고르지 않아도 켜진다(16.8).
 - **보기 메뉴 순서:** 아이콘으로 보기·목록으로 보기 → (구분선) → 들어가기·상위 Wing으로·뒤로 → (구분선) → 사이드바 가리기/보기(⌃⌘S) →
   인스펙터 보기/가리기(⌥⌘I) → 이력 보기(⌘Y) → 현재 구성으로 돌아가기 → 현재와 비교 → 비교 닫기.
   앞뒤에 시스템 항목('탭 막대 보기'·'모든 탭 보기', '전체 화면 시작')이 붙는다. 탭 항목은 창이 `WindowGroup`이라 생기며, 단일 창 전환(점검 7번) 때 다시 본다.
@@ -439,6 +441,30 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
   명령이 꺼진다: 구성 편집, Bishop·Wing·웹 링크 추가, 연결 대상 변경, '다시 선택…', 체크포인트 저장, 이 구성으로 복원·새 Board 만들기,
   Board 이름 변경·보관·보관 해제, Board 만들기(⌘N), 'Board 내보내기…'. 열기·Finder에서 보기·상태 새로고침·보기 메뉴는 그대로다.
 - 묶음 폴더 이름과 안의 형식은 0039가 기준이다. 화면에는 폴더 이름만 보이고 형식 용어를 쓰지 않는다.
+
+### 16.8 가져오기 시트 (W25, 0040)
+- 진입: 파일 메뉴 'Board 가져오기…'(단축키 없음, 11.1). 툴바 버튼은 두지 않는다. Board 목록이 보이고 시트·확인 창·선택 창이 하나도 없으면 켜진다.
+  새 Board를 만드는 명령이라 Board를 고르지 않았거나 과거 구성·비교 중·보관된 Board를 보고 있어도 켜진다.
+- 누르면 시트 없이 폴더 선택 창이 먼저 뜬다(폴더만, 확인 버튼 '가져오기'). 취소하면 시트도 안내도 없이 끝난다.
+  파일 선택 창을 시트 위에 띄우지 않는다(16.7과 같은 까닭). 실패 뒤 '다른 폴더 선택…'도 시트를 내린 뒤 선택 창을 띄우고, 취소하면 같은 안내로 돌아온다.
+- 시트: 폭 480, 내보내기 시트와 같은 구성. 폴더를 고른 뒤에 열리고 세 단계를 같은 시트에서 보인다.
+  - 진행: 제목 'Board 가져오기'(`.headline`), 작은 진행 표시(접근성 이름 '가져오는 중'). 버튼 '닫기'·'다른 폴더 선택…'은 꺼져 있고 Esc로 닫히지 않는다.
+  - 실패: 제목 아래에 `exclamationmark.triangle`과 문구 한 줄(`.callout`, 기호와 글자를 한 요소로 읽는다).
+    버튼은 '닫기'(Esc)와 기본 버튼 '다른 폴더 선택…'(Return). 문구는 여섯 가지다:
+    '고른 폴더는 Fianchetto에서 내보낸 폴더가 아닙니다.', '이 버전의 Fianchetto에서 열 수 없는 형식입니다.',
+    '내보낸 내용이 손상되어 가져오지 못했습니다.', '첨부 이미지가 없거나 손상되어 가져오지 못했습니다.',
+    '고른 폴더를 읽지 못했습니다. 다시 시도하세요.', '가져온 내용을 저장하지 못했습니다. 다시 시도하세요.'
+  - 완료: `checkmark.circle`과 '가져왔습니다'(`.headline`, 한 요소), Board 이름(`.callout`, `.secondary`, 세 줄까지),
+    현재 구성에 Bishop이 있으면 "연결한 파일과 폴더 N개는 '다시 선택…'으로 다시 연결해야 열 수 있습니다."(없으면 숨긴다),
+    기본 버튼 '완료' 하나. Return과 Esc 모두 '완료'다. 완료는 저장이 끝난 뒤에만 보이고, 그때 새 Board가 목록에서 선택되어 있다.
+- 실패와 완료를 색으로 구분하지 않는다. 기호와 문구로 알린다.
+- 진행 구간(메뉴를 고른 때부터 시트를 닫을 때까지, 선택 창이 떠 있는 동안 포함)에는 16.7의 내보내기 진행 구간과 같은 명령이 꺼지고,
+  'Board 내보내기…'와 'Board 가져오기…'도 꺼진다. 열기·Finder에서 보기·상태 새로고침·보기 메뉴는 그대로다.
+- 가져온 Bishop은 접근 정보가 없어 7장의 '권한 필요'(자물쇠 기호와 문구)로 보인다. '다시 선택…'은 확인 창 없이 접근 정보만 채우고 이력에 남기지 않는다.
+  과거 화면과 보관된 Board에서도 채울 수 있다(0040). 채운 뒤의 '다시 선택…'은 기존 규칙(같은 대상만 복구, 다르면 연결 대상 변경 확인)을 따른다.
+- 이력 탭에서 가져오기 기록의 행은 `square.and.arrow.down`과 '가져오기'로 보인다.
+- 식별자: `import-sheet-title`, `import-progress`, `import-error`, `import-close`, `import-choose-another`, `import-done-title`,
+  `import-done-name`, `import-reconnect-note`, `import-done`.
 
 ## 17. 아이콘 보기 (W28, 0020·0022)
 
