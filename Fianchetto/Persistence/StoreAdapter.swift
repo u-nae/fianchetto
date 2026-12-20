@@ -337,26 +337,10 @@ struct StoreAdapter {
         )
     }
 
-    private static func encode(_ cause: RevisionCause) -> (String, UUID?) {
-        switch cause {
-        case .created: ("created", nil)
-        case let .edited(kind): (kind.rawValue, nil)
-        case let .restored(source): ("restored", source)
-        case .duplicated: ("duplicated", nil)
-        case .imported: ("imported", nil)
-        }
-    }
+    private static func encode(_ cause: RevisionCause) -> (String, UUID?) { cause.storedForm }
 
-    /// 복원 출처는 restored에만 있어야 한다(0005). 어긋나거나 모르는 값이면 nil.
     private static func decode(_ cause: String, source: UUID?) -> RevisionCause? {
-        switch (cause, source) {
-        case let ("restored", .some(source)): return .restored(from: source)
-        case (_, .some), ("restored", nil): return nil
-        case ("created", nil): return .created
-        case ("duplicated", nil): return .duplicated
-        case ("imported", nil): return .imported
-        default: return RevisionCause.EditKind(rawValue: cause).map { .edited($0) }
-        }
+        RevisionCause(storedText: cause, source: source)
     }
 
     private static func encode(_ kind: LinkedTarget.Kind) -> String {

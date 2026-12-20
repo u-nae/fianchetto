@@ -44,6 +44,33 @@ enum RevisionCause: Hashable, Sendable {
     case imported
 }
 
+extension RevisionCause {
+    /// 저장하는 원인 문자열과 복원 출처.
+    var storedForm: (text: String, source: UUID?) {
+        switch self {
+        case .created: ("created", nil)
+        case let .edited(kind): (kind.rawValue, nil)
+        case let .restored(source): ("restored", source)
+        case .duplicated: ("duplicated", nil)
+        case .imported: ("imported", nil)
+        }
+    }
+
+    /// 복원 출처는 restored에만 있어야 한다(0005). 어긋나거나 모르는 값이면 nil.
+    init?(storedText: String, source: UUID?) {
+        switch (storedText, source) {
+        case let ("restored", .some(source)): self = .restored(from: source)
+        case (_, .some), ("restored", nil): return nil
+        case ("created", nil): self = .created
+        case ("duplicated", nil): self = .duplicated
+        case ("imported", nil): self = .imported
+        default:
+            guard let kind = EditKind(rawValue: storedText) else { return nil }
+            self = .edited(kind)
+        }
+    }
+}
+
 /// 새 revision 하나. 프로젝트 이름과 스냅샷 schema version은 스냅샷에서 만든다.
 struct RevisionDraft: Sendable {
     var id: UUID
