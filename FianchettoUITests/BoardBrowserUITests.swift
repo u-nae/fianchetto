@@ -629,6 +629,7 @@ final class BoardBrowserUITests: XCTestCase {
         app.typeKey(.return, modifierFlags: [])
         XCTAssertTrue(error.waitForExistence(timeout: 10))
         try Self.importManifest.write(to: folder.appending(path: "manifest.json"), atomically: true, encoding: .utf8)
+        XCTAssertTrue(app.descendants(matching: .any)["import-choose-another"].isEnabled)
         app.typeKey(.return, modifierFlags: [])
         XCTAssertTrue(panel.waitForExistence(timeout: 10))
         XCTAssertFalse(sheetTitle.exists, "선택 창이 떠 있는 동안 시트는 내려가 있다")
@@ -651,12 +652,13 @@ final class BoardBrowserUITests: XCTestCase {
         XCTAssertTrue(doneTitle.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["board-row-Moved"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["node-row-backend"].waitForExistence(timeout: 5))
-        let rowsAfterFirst = app.descendants(matching: .any).matching(identifier: "board-row-Moved").count
         fileMenu.click()
         XCTAssertTrue(fileMenu.menuItems["Board 가져오기…"].isEnabled)
         app.typeKey(.escape, modifierFlags: [])
 
-        // 8. 한 번 더 가져와 완료 시트에서 Esc도 '완료'임을 본다. Board가 하나 더 생긴다.
+        // 8. 이름만 바꾼 묶음을 한 번 더 가져와 완료 시트에서 Esc도 '완료'임을 본다. Board가 하나 더 생긴다.
+        try Self.importManifest.replacingOccurrences(of: "\"Moved\"", with: "\"Second\"")
+            .write(to: folder.appending(path: "manifest.json"), atomically: true, encoding: .utf8)
         fileMenu.click()
         fileMenu.menuItems["Board 가져오기…"].click()
         XCTAssertTrue(panel.waitForExistence(timeout: 10))
@@ -664,7 +666,8 @@ final class BoardBrowserUITests: XCTestCase {
         XCTAssertTrue(doneTitle.waitForExistence(timeout: 10))
         app.typeKey(.escape, modifierFlags: [])
         XCTAssertTrue(doneTitle.waitForNonExistence(timeout: 5))
-        XCTAssertGreaterThan(app.descendants(matching: .any).matching(identifier: "board-row-Moved").count, rowsAfterFirst)
+        XCTAssertTrue(app.descendants(matching: .any)["board-row-Second"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["board-row-Moved"].exists)
     }
 
     /// Board "Moved": 순번 1 만들기, 순번 2 폴더 Bishop "backend" 추가. 시각은 2001-01-01 기준 초다.
