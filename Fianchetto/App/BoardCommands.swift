@@ -132,6 +132,9 @@ struct BoardCommands: Commands {
             // Board 내보내기(W24): Board 전체를 다루는 조회 명령이라 끝에 홀로 둔다. 단축키 없음.
             Button("Board 내보내기…") { model?.beginExport() }
                 .disabled(!isEnabled(\.canExportBoard))
+            // Board 가져오기(W25): 내보내기와 짝이라 구분선 없이 바로 다음에 둔다. Board를 고르지 않아도 켜진다. 단축키 없음.
+            Button("Board 가져오기…") { Task { await model?.beginImport() } }
+                .disabled(!isEnabled(\.canImportBoard))
         }
     }
 }

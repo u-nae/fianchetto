@@ -122,6 +122,13 @@ struct BoardBrowserView: View {
         )) {
             ExportSheet(model: model)
         }
+        // 폴더 선택 창이 떠 있는 동안에는 보이지 않는다. 닫는 동작(Esc)은 단계에 맞는 쪽만 듣는다.
+        .sheet(isPresented: Binding(
+            get: { model.isImportSheetPresented },
+            set: { if !$0 { model.closeImport(); model.finishImport() } }
+        )) {
+            ImportSheet(model: model)
+        }
         .alert(
             notice.map(model.noticeTitle) ?? "",
             isPresented: Binding(get: { notice != nil }, set: { if !$0 { model.dismissLinkNotice() } }),

@@ -498,9 +498,12 @@ final class BoardBrowserUITests: XCTestCase {
         }
         XCTAssertLessThan(unarchive, export, "\(titles)")
         XCTAssertEqual(titles[(unarchive + 1)..<export].filter { !$0.isEmpty }, [], "'보관 해제'와 사이에 다른 항목: \(titles)")
-        // 뒤에는 시스템이 붙이는 창 닫기 항목만 온다. 앱 항목으로는 마지막이다.
+        // 뒤에는 짝인 'Board 가져오기…'(W25)와 시스템이 붙이는 창 닫기 항목만 온다.
         let systemItems: Set<String> = ["닫기", "모두 닫기"]
-        XCTAssertEqual(titles[(export + 1)...].filter { !$0.isEmpty && !systemItems.contains($0) }, [], "'Board 내보내기…' 뒤에 앱 항목: \(titles)")
+        XCTAssertEqual(
+            titles[(export + 1)...].filter { !$0.isEmpty && !systemItems.contains($0) }, ["Board 가져오기…"],
+            "'Board 내보내기…' 뒤의 앱 항목: \(titles)"
+        )
         if titles.contains("") {
             XCTAssertEqual(titles[(unarchive + 1)..<export].count, 1, "구분선 하나: \(titles)")
         }
@@ -552,6 +555,152 @@ final class BoardBrowserUITests: XCTestCase {
         XCTAssertTrue(fileMenu.menuItems["Board 내보내기…"].isEnabled)
         app.typeKey(.escape, modifierFlags: [])
     }
+
+    // [W25-file-menu-placement] [W25-failure-sheet-keyboard] [W25-done-sheet-keyboard]
+    // 파일 메뉴 'Board 가져오기…'는 'Board 내보내기…' 바로 다음에 구분선 없이 있고 단축키가 없다. 누르면 시트 없이 폴더 선택 창이 뜬다.
+    // 내보낸 폴더가 아니면 실패 안내를 보이고 Return은 '다른 폴더 선택…', Esc는 '닫기'다. 가져오면 완료 시트가 뜨고 Return과 Esc는 모두 '완료'다.
+    @MainActor
+    func test_W25_importBoard() throws {
+        // 러너의 임시 폴더 아래에 고를 폴더를 만든다. 선택 창은 이 폴더를 처음 위치로 연다. 처음에는 내보낸 폴더가 아니다.
+        let fixtures = FileManager.default.temporaryDirectory.appending(path: "w25-\(UUID().uuidString)")
+        let folder = fixtures.appending(path: "picked")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: fixtures) }
+
+        let test = UITestApp(name: "import")
+        test.app.launchEnvironment["FIANCHETTO_UI_TEST_PICK_DIRECTORY"] = folder.path
+        test.launch()
+        defer { test.terminate() }
+        let app = test.app
+        XCTAssertTrue(app.staticTexts["Board가 없습니다"].waitForExistence(timeout: 10))
+        test.activateForKeyboard()
+
+        // 1. 파일 메뉴 자리: 'Board 내보내기…' 바로 다음, 구분선 없음, 단축키 없음. Board가 하나도 없어도 켜져 있다.
+        let fileMenu = app.menuBars.menuBarItems["파일"]
+        fileMenu.click()
+        let importItem = fileMenu.menuItems["Board 가져오기…"]
+        XCTAssertTrue(importItem.waitForExistence(timeout: 5))
+        XCTAssertTrue(importItem.isEnabled)
+        XCTAssertFalse(fileMenu.menuItems["Board 내보내기…"].isEnabled)
+        let titles = fileMenu.menuItems.allElementsBoundByIndex.map(\.title)
+        guard let export = titles.firstIndex(of: "Board 내보내기…"), let importIndex = titles.firstIndex(of: "Board 가져오기…") else {
+            return XCTFail("메뉴 항목이 없다: \(titles)")
+        }
+        XCTAssertEqual(importIndex, export + 1, "'Board 내보내기…' 바로 다음이 아니다: \(titles)")
+        // 단축키는 XCUITest가 노출하지 않는다. 메뉴 정의에 단축키를 두지 않았다(BoardCommands).
+
+        // 2. 누르면 시트 없이 폴더 선택 창이 뜬다.
+        importItem.click()
+        let panel = app.descendants(matching: .any)["open-panel"]
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        let sheetTitle = app.descendants(matching: .any)["import-sheet-title"]
+        XCTAssertFalse(sheetTitle.exists, "선택 창이 떠 있는 동안 시트는 보이지 않는다")
+        // 선택 창을 취소하면 시트도 안내도 없이 끝난다.
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(panel.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(sheetTitle.exists)
+
+        // 3. 내보낸 폴더가 아닌 폴더를 고르면 실패 안내와 '닫기'·'다른 폴더 선택…'이 보인다.
+        fileMenu.click()
+        fileMenu.menuItems["Board 가져오기…"].click()
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        app.typeKey(.return, modifierFlags: [])
+        let error = app.descendants(matching: .any)["import-error"]
+        XCTAssertTrue(error.waitForExistence(timeout: 10))
+        XCTAssertEqual(text(of: sheetTitle), "Board 가져오기")
+        XCTAssertEqual(text(of: error), "고른 폴더는 Fianchetto에서 내보낸 폴더가 아닙니다.")
+        XCTAssertTrue(app.descendants(matching: .any)["import-close"].isEnabled)
+        XCTAssertTrue(app.descendants(matching: .any)["import-choose-another"].isEnabled)
+        XCTAssertFalse(app.descendants(matching: .any)["import-done-title"].exists)
+        // 열려 있는 동안 메뉴 항목은 꺼진다.
+        fileMenu.click()
+        XCTAssertFalse(fileMenu.menuItems["Board 가져오기…"].isEnabled)
+        app.typeKey(.escape, modifierFlags: [])
+
+        // 4. Esc는 '닫기'다.
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(sheetTitle.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Board가 없습니다"].exists)
+
+        // 5. 다시 실패시킨 뒤 Return('다른 폴더 선택…'): 시트가 내려가고 선택 창이 뜬다. 그 사이 폴더를 내보낸 폴더로 만든다.
+        fileMenu.click()
+        fileMenu.menuItems["Board 가져오기…"].click()
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(error.waitForExistence(timeout: 10))
+        try Self.importManifest.write(to: folder.appending(path: "manifest.json"), atomically: true, encoding: .utf8)
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        XCTAssertFalse(sheetTitle.exists, "선택 창이 떠 있는 동안 시트는 내려가 있다")
+        app.typeKey(.return, modifierFlags: [])
+
+        // 6. 완료 시트: '가져왔습니다', Board 이름, 다시 연결 안내, '완료'. 새 Board가 목록에 있다.
+        let doneTitle = app.descendants(matching: .any)["import-done-title"]
+        XCTAssertTrue(doneTitle.waitForExistence(timeout: 10))
+        XCTAssertEqual(text(of: doneTitle), "가져왔습니다")
+        XCTAssertEqual(text(of: app.descendants(matching: .any)["import-done-name"]), "Moved")
+        XCTAssertEqual(
+            text(of: app.descendants(matching: .any)["import-reconnect-note"]),
+            "연결한 파일과 폴더 1개는 '다시 선택…'으로 다시 연결해야 열 수 있습니다."
+        )
+        XCTAssertFalse(error.exists)
+        XCTAssertTrue(app.descendants(matching: .any)["import-done"].isEnabled)
+
+        // 7. Return은 '완료'다. 닫히면 새 Board의 구성이 보이고 가져온 Bishop은 '권한 필요'다.
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(doneTitle.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["board-row-Moved"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["node-row-backend"].waitForExistence(timeout: 5))
+        let rowsAfterFirst = app.descendants(matching: .any).matching(identifier: "board-row-Moved").count
+        fileMenu.click()
+        XCTAssertTrue(fileMenu.menuItems["Board 가져오기…"].isEnabled)
+        app.typeKey(.escape, modifierFlags: [])
+
+        // 8. 한 번 더 가져와 완료 시트에서 Esc도 '완료'임을 본다. Board가 하나 더 생긴다.
+        fileMenu.click()
+        fileMenu.menuItems["Board 가져오기…"].click()
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(doneTitle.waitForExistence(timeout: 10))
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(doneTitle.waitForNonExistence(timeout: 5))
+        XCTAssertGreaterThan(app.descendants(matching: .any).matching(identifier: "board-row-Moved").count, rowsAfterFirst)
+    }
+
+    /// Board "Moved": 순번 1 만들기, 순번 2 폴더 Bishop "backend" 추가. 시각은 2001-01-01 기준 초다.
+    private static let importManifest = """
+    {
+      "format": "fianchetto.board-export", "formatVersion": 1, "exportedAt": 800000300,
+      "project": {
+        "id": "11111111-0000-0000-0000-000000000001", "createdAt": 800000000,
+        "currentRevisionID": "11111111-0000-0000-0000-000000000102"
+      },
+      "revisions": [
+        {
+          "id": "11111111-0000-0000-0000-000000000101", "sequence": 1, "recordedAt": 800000000, "cause": "created",
+          "projectName": "Moved", "snapshotSchemaVersion": 2,
+          "snapshot": { "schemaVersion": 2, "projectName": "Moved", "nodes": [] }
+        },
+        {
+          "id": "11111111-0000-0000-0000-000000000102", "sequence": 2, "recordedAt": 800000100, "cause": "addLinkedItems",
+          "projectName": "Moved", "snapshotSchemaVersion": 2,
+          "snapshot": {
+            "schemaVersion": 2, "projectName": "Moved",
+            "nodes": [
+              {
+                "id": "11111111-0000-0000-0000-000000000011", "kind": "folder", "displayName": "backend", "sortIndex": 0,
+                "referenceID": "11111111-0000-0000-0000-000000000021", "recordedPath": "/dev/api", "purpose": "code"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        { "id": "11111111-0000-0000-0000-000000000021", "kind": "folder", "initialPath": "/dev/api" }
+      ],
+      "checkpoints": []
+    }
+    """
 
     // [W22-file-menu-placement] [W22-file-menu-opens-sheet] [W22-toolbar-opens-sheet] [W22-sheet-keyboard-accessibility]
     // [W22-history-row-shape] [W22-select-shows-past-and-panel] [W22-panel-collapse]

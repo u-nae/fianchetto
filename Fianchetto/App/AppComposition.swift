@@ -28,6 +28,7 @@ enum AppComposition {
             if let pickDirectory = environment["FIANCHETTO_UI_TEST_PICK_DIRECTORY"], pickDirectory.hasPrefix("/") {
                 TargetPicker.initialDirectory = URL(filePath: pickDirectory, directoryHint: .isDirectory)
                 ExportDestinationPicker.initialDirectory = URL(filePath: pickDirectory, directoryHint: .isDirectory)
+                ImportSourcePicker.initialDirectory = URL(filePath: pickDirectory, directoryHint: .isDirectory)
             }
             return .app(
                 storeURL: directory.appending(path: "Fianchetto.store"),
