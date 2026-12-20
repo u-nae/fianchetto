@@ -200,10 +200,17 @@ struct BrowserHarness {
     let exportFiles = FaultingExportFileSystem()
     let exportGate = LoadGate()
     let exportPicker = ExportPickerScript()
+    /// 가져온 시각 T. 테스트가 바꿀 수 있다.
+    let importClock = SettableClock(BoardImportFixture.importedAt)
+    /// 가져오기(W25): 실패를 주입할 수 있는 파일 시스템, 쓰기 직전에 멈추는 문, 폴더 선택 창 대본.
+    let importFiles: FaultingImportFileSystem
+    let importGate = LoadGate()
+    let importPicker = ExportPickerScript()
     /// 내보내기 테스트가 고르는 위치. 쓰는 테스트가 만든다(하네스는 디렉토리에 아무것도 만들지 않는다).
     var exportDestination: URL { directory.appending(path: "받는 곳", directoryHint: .isDirectory) }
     func exportEntries() throws -> [String] { try FileManager.default.contentsOfDirectory(atPath: exportDestination.path).sorted() }
     nonisolated static let exportGateID = fixedID(77_001)
+    nonisolated static let importGateID = fixedID(77_002)
     nonisolated static let exportedAt = Date(timeIntervalSinceReferenceDate: 820_000_000.25)
     let model: BoardBrowserModel
     let clock: HistoryClock
@@ -228,6 +235,10 @@ struct BrowserHarness {
         let actions = self.actions, picker = self.picker, bookmarks = self.bookmarks
         let exportFiles = self.exportFiles, exportGate = self.exportGate, exportIDs = TestIDs(startingAt: 60001)
         let exportPicker = self.exportPicker
+        let importFiles = FaultingImportFileSystem(storeAttachments: StoreOpener.attachmentsDirectory(forStoreAt: url))
+        self.importFiles = importFiles
+        let importGate = self.importGate, importPicker = self.importPicker, importIDs = BoardImportFixture.sequentialIDs()
+        let importClock = self.importClock
         let openStore: @Sendable (URL) throws(StoreOpenError) -> OpenedStore = { url throws(StoreOpenError) in
             if let category = script.next() { throw StoreOpenError(category: category, url: url) }
             let store = ProjectStore(container: try StoreOpener.open(at: url), beforeSave: { try fault.check() })
@@ -247,6 +258,11 @@ struct BrowserHarness {
                     store: store, files: exportFiles, attachmentsDirectory: StoreOpener.attachmentsDirectory(forStoreAt: url),
                     now: { Self.exportedAt }, makeID: { exportIDs.make() },
                     beforeWriting: { await exportGate.pass(Self.exportGateID) }
+                ),
+                importing: BoardImportService(
+                    store: store, files: importFiles, attachmentsDirectory: StoreOpener.attachmentsDirectory(forStoreAt: url),
+                    now: { importClock.now() }, makeID: importIDs,
+                    beforeWriting: { await importGate.pass(Self.importGateID) }
                 )
             )
         }

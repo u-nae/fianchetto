@@ -57,6 +57,11 @@ enum AppComposition {
                         store: store, files: FoundationExportFileSystem(),
                         attachmentsDirectory: StoreOpener.attachmentsDirectory(forStoreAt: url),
                         now: { Date() }, makeID: { UUID() }
+                    ),
+                    importing: BoardImportService(
+                        store: store, files: FoundationImportFileSystem(),
+                        attachmentsDirectory: StoreOpener.attachmentsDirectory(forStoreAt: url),
+                        now: { Date() }, makeID: { UUID() }
                     )
                 )
             },
