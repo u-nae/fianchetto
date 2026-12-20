@@ -217,7 +217,7 @@ open Fianchetto.xcodeproj        # Xcode에서 scheme "Fianchetto" 선택 후 �
 | F08 | 과거 구성 복원, 그 구성에서 새 Board 만들기 | 구현됨 |
 | F09 | 체크포인트(이름, 진행 메모, 다음 할 일) | 구현됨 |
 | F10 | 체크포인트 이미지 첨부 | 예정(W23) |
-| F12 | Board 내보내기·가져오기 | 예정(W24·W25) |
+| F12 | Board 내보내기·가져오기 | 내보내기 구현됨(W24), 가져오기 예정(W25) |
 
 작업 항목에는 아이콘 보기(W28)와 Bishop 용도 아이콘(W29)이 더해졌습니다. 마지막으로 Release 성능 측정(W26)과
 실사용·최소 OS(macOS 26) 호환성 검증(W27)을 합니다. 작업 항목 전체는 [docs/work-items.yaml](docs/work-items.yaml)에 있습니다.
