@@ -49,6 +49,7 @@ struct ExportModelTests {
     /// 1 Board "서비스 A", 2 Bishop 폴더 backend, 3 Wing 개발, 4 웹 링크 명세, 5 Wing 문서. 현재 순번 5. 다른 Board "서비스 Z".
     private func opened(_ directory: URL, archived: Bool = false, unreadableCurrent: Bool = false) async throws -> Opened {
         let harness = BrowserHarness(directory: directory.appending(path: "browser"), serviceClock: TestClock(startingAt: date(1000)))
+        try FileManager.default.createDirectory(at: harness.exportDestination, withIntermediateDirectories: true)
         let backend = try TargetFiles.folder(directory, "targets/backend")
         var ids = (fixedID(1), fixedID(2))
         try await seedStore(in: directory, at: harness.url) { seed in

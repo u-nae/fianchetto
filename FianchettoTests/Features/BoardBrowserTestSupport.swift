@@ -200,7 +200,7 @@ struct BrowserHarness {
     let exportFiles = FaultingExportFileSystem()
     let exportGate = LoadGate()
     let exportPicker = ExportPickerScript()
-    /// 내보내기 테스트가 고르는 위치. 비어 있는 폴더다.
+    /// 내보내기 테스트가 고르는 위치. 쓰는 테스트가 만든다(하네스는 디렉토리에 아무것도 만들지 않는다).
     var exportDestination: URL { directory.appending(path: "받는 곳", directoryHint: .isDirectory) }
     func exportEntries() throws -> [String] { try FileManager.default.contentsOfDirectory(atPath: exportDestination.path).sorted() }
     nonisolated static let exportGateID = fixedID(77_001)
@@ -228,7 +228,6 @@ struct BrowserHarness {
         let actions = self.actions, picker = self.picker, bookmarks = self.bookmarks
         let exportFiles = self.exportFiles, exportGate = self.exportGate, exportIDs = TestIDs(startingAt: 60001)
         let exportPicker = self.exportPicker
-        try? FileManager.default.createDirectory(at: directory.appending(path: "받는 곳"), withIntermediateDirectories: true)
         let openStore: @Sendable (URL) throws(StoreOpenError) -> OpenedStore = { url throws(StoreOpenError) in
             if let category = script.next() { throw StoreOpenError(category: category, url: url) }
             let store = ProjectStore(container: try StoreOpener.open(at: url), beforeSave: { try fault.check() })
