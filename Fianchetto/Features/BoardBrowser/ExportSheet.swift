@@ -35,6 +35,7 @@ struct ExportSheet: View {
             Label(text(message), systemImage: "exclamationmark.triangle")
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("export-error")
         }
         HStack {
@@ -58,6 +59,8 @@ struct ExportSheet: View {
     @ViewBuilder private func done(_ folderName: String) -> some View {
         Label("내보냈습니다", systemImage: "checkmark.circle")
             .font(.headline)
+            // 기호와 글자를 한 요소로 읽게 한다(기호만 따로 잡히면 이름이 비어 보인다).
+            .accessibilityElement(children: .combine)
             .accessibilityIdentifier("export-done-title")
         Text(folderName)
             .font(.callout)

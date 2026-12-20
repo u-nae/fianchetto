@@ -538,7 +538,7 @@ final class BoardBrowserUITests: XCTestCase {
         // 5. 완료 단계: '내보냈습니다'와 묶음 폴더 이름. 묶음이 고른 폴더 안에 있다.
         let doneTitle = app.descendants(matching: .any)["export-done-title"]
         XCTAssertTrue(doneTitle.waitForExistence(timeout: 10))
-        XCTAssertEqual(doneTitle.label, "내보냈습니다")
+        XCTAssertEqual(text(of: doneTitle), "내보냈습니다")
         XCTAssertTrue(app.staticTexts["Plan 내보내기"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["export-reveal"].isEnabled)
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.path), ["Plan 내보내기"])
