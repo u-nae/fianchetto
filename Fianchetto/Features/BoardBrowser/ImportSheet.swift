@@ -72,7 +72,14 @@ struct ImportSheet: View {
                 .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("import-done")
         }
-        // Esc도 '완료'와 같다.
-        .onExitCommand { model.finishImport() }
+        // Esc도 '완료'와 같다. onExitCommand는 키보드 포커스가 이 안에 있을 때만 불리므로(VM에서 Esc가 듣지 않은 적이 있다),
+        // 포커스와 상관없이 듣는 취소 단축키를 보이지 않는 버튼에 둔다.
+        .background {
+            Button("완료") { model.finishImport() }
+                .keyboardShortcut(.cancelAction)
+                .opacity(0)
+                .frame(width: 0, height: 0)
+                .accessibilityHidden(true)
+        }
     }
 }
