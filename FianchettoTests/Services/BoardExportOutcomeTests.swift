@@ -22,7 +22,8 @@ extension BoardExportOutcome {
 }
 
 /// 내보내기 판정(W24): 결정표 export_request_outcome 216칸과 거부·실패 시나리오.
-@Suite("Board 내보내기 판정 (W24)")
+/// 칸마다 실제 저장소를 여러 번 열기 때문에 차례로 돌린다(한꺼번에 돌리면 열린 파일 한도를 넘어 다른 묶음까지 실패한다).
+@Suite("Board 내보내기 판정 (W24)", .serialized)
 struct BoardExportOutcomeTests {
     static let png = Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x09])
     static let x1 = fixedID(871)
