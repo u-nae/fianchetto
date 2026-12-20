@@ -79,9 +79,9 @@ enum BoardImportPlanner {
         guard case let .object(top) = root, top["format"] == .string(BoardExportManifest.formatName) else {
             return .failure(.notABundle)
         }
-        if case let .int(version) = top["formatVersion"], version > BoardExportManifest.currentFormatVersion {
-            return .failure(.unsupportedVersion)
-        }
+        // 형식 번호가 1 이상의 정수가 아니면 손상이다. 더 새로운 형식인지는 그다음에 본다.
+        guard case let .int(formatVersion) = top["formatVersion"], formatVersion >= 1 else { return .failure(.damagedBundle) }
+        if formatVersion > BoardExportManifest.currentFormatVersion { return .failure(.unsupportedVersion) }
         if case let .array(revisions) = top["revisions"] {
             for case let .object(revision) in revisions {
                 if case let .int(version) = revision["snapshotSchemaVersion"],

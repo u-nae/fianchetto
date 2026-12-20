@@ -203,6 +203,26 @@ struct EmptyAccessReferenceTests {
         }
     }
 
+    @Test("[W25-imported-board-editable] 더할 순번을 만들 수 없는 가져온 Board의 편집은 앱을 멈추지 않고 저장 실패로 끝난다")
+    func sequenceOverflow() async throws {
+        try await withTemporaryDirectoryAsync { directory async throws in
+            let harness = try ServiceHarness(directory: directory.appending(path: "store"))
+            // 묶음의 가장 큰 순번이 정수 최댓값 - 1이면 '가져오기' 기록이 최댓값을 받는다(명세상 가져올 수 있다).
+            let plan = try ImportStoreHarness.plan { fixture in
+                fixture.revisions[4]["sequence"] = Int.max - 1
+                fixture.checkpoints = []
+            }
+            try await harness.store.importProject(plan, attachmentFileNames: [:])
+            #expect(try await harness.store.revisionSummaries(projectID: plan.project.id).map(\.sequence).max() == Int.max)
+
+            await #expect(throws: ConfigurationServiceError.saveFailed) {
+                _ = try await harness.service.apply(.addGroup(name: "새 묶음", parentID: nil, position: nil), to: plan.project.id)
+            }
+            #expect(try await harness.store.revisionSummaries(projectID: plan.project.id).count == 6)
+            #expect(try await harness.store.project(plan.project.id)?.currentRevisionID == plan.project.currentRevisionID)
+        }
+    }
+
     @Test("[W25-change-target-without-access] 접근 정보가 없는 Bishop의 연결 대상 변경은 판정 불가 확인을 거쳐 새 참조와 기록을 만들고 옛 참조는 그대로다")
     func changeTarget() async throws {
         try await withTemporaryDirectoryAsync { directory async throws in

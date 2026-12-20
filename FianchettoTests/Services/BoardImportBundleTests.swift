@@ -33,6 +33,11 @@ struct BoardImportBundleTests {
 
     static let attachmentProblems: [AttachmentCase] = [
         AttachmentCase(name: "attachments 폴더에 X1.png가 없다", arrange: { bundle, _ in try FileManager.default.removeItem(at: x1(bundle)) }),
+        AttachmentCase(name: "묶음의 attachments가 폴더가 아니라 일반 파일이다", arrange: { bundle, _ in
+            let folder = bundle.appending(path: "attachments")
+            try FileManager.default.removeItem(at: folder)
+            try Data("x".utf8).write(to: folder)
+        }),
         AttachmentCase(name: "X1.png의 크기가 1,000바이트다", arrange: { bundle, _ in
             try Data(repeating: 1, count: 1_000).write(to: x1(bundle))
         }),

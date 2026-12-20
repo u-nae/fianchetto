@@ -88,7 +88,8 @@ struct BoardImportService: Sendable {
                 checkFailed = true
             }
         }
-        for attachment in attachments {
+        // attachments 폴더가 없거나 폴더가 아니면 그 안의 파일은 없는 것이다. 파일별 확인을 하지 않는다.
+        for attachment in (unavailable || checkFailed ? [] : attachments) {
             guard let name = BoardImportPlanner.attachmentFileName(attachment.bundlePath),
                   let fileExtension = BoardImportPlanner.storedExtension(mediaType: attachment.mediaType, fileName: name)
             else {

@@ -300,7 +300,9 @@ actor ProjectStore {
         case let .skip(value):
             return .skipped(value)
         case let .append(append):
-            let sequence = latest + 1
+            // 가져온 Board는 순번이 정수 최댓값일 수 있다(0040). 다음 순번을 만들 수 없으면 아무것도 쓰지 않고 저장 실패로 끝낸다.
+            let (sequence, overflow) = latest.addingReportingOverflow(1)
+            guard !overflow else { throw .saveFailed }
             do {
                 try insert(append, projectID: projectID, sequence: sequence)
                 try adapter.updateProject(projectID, currentRevisionID: append.id, archivedAt: project.archivedAt)

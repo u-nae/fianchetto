@@ -58,6 +58,11 @@ struct BoardImportPlannerTests {
     @Test("[W25-version-before-damage] 새 형식 번호와 손상이 함께 있으면 형식 번호를 먼저 알린다", .tags(.A16))
     func versionBeforeDamage() {
         #expect(plan { $0.top["formatVersion"] = 2; $0.top["project"] = "x"; $0.revisions = [] } == .failure(.unsupportedVersion))
+        // 형식 번호가 1 이상의 정수가 아니면 구성 기록 버전을 보기 전에 손상이다(결정표 manifest 입력의 malformed(2)).
+        for broken: Any in [0, "1", 1.5] {
+            #expect(plan { $0.top["formatVersion"] = broken; $0.revisions[0]["snapshotSchemaVersion"] = 3 } == .failure(.damagedBundle))
+        }
+        #expect(plan { $0.top["formatVersion"] = nil; $0.revisions[0]["snapshotSchemaVersion"] = 3 } == .failure(.damagedBundle))
         #expect(plan {
             $0.revision(3) { $0["snapshotSchemaVersion"] = 3 }
             $0.project["currentRevisionID"] = Fixture.id(999).uuidString
