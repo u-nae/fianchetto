@@ -181,6 +181,11 @@ struct BrowserHarness {
     let picker = PickerScript()
     let bookmarks = ScriptedBookmarkSystem()
     let launcher: RecordingLauncher
+    /// 내보내기(W24): 실패를 주입할 수 있는 파일 시스템, 쓰기 직전에 멈추는 문, 고정 시각.
+    let exportFiles = FaultingExportFileSystem()
+    let exportGate = LoadGate()
+    nonisolated static let exportGateID = fixedID(77_001)
+    nonisolated static let exportedAt = Date(timeIntervalSinceReferenceDate: 820_000_000.25)
     let model: BoardBrowserModel
     let clock: HistoryClock
     /// 서비스가 revision·체크포인트 기록 시각에 쓰는 시계. 요청마다 1초씩 늘어난다.
@@ -202,6 +207,7 @@ struct BrowserHarness {
         let launcher = RecordingLauncher(events: events)
         self.launcher = launcher
         let actions = self.actions, picker = self.picker, bookmarks = self.bookmarks
+        let exportFiles = self.exportFiles, exportGate = self.exportGate, exportIDs = TestIDs(startingAt: 60001)
         let openStore: @Sendable (URL) throws(StoreOpenError) -> OpenedStore = { url throws(StoreOpenError) in
             if let category = script.next() { throw StoreOpenError(category: category, url: url) }
             let store = ProjectStore(container: try StoreOpener.open(at: url), beforeSave: { try fault.check() })
@@ -216,7 +222,12 @@ struct BrowserHarness {
                 opening: TargetOpeningService(
                     store: store, links: links, launcher: launcher, accessScope: { _ in RecordedScope(events: events) }
                 ),
-                links: links
+                links: links,
+                export: BoardExportService(
+                    store: store, files: exportFiles, attachmentsDirectory: StoreOpener.attachmentsDirectory(forStoreAt: url),
+                    now: { Self.exportedAt }, makeID: { exportIDs.make() },
+                    beforeWriting: { await exportGate.pass(Self.exportGateID) }
+                )
             )
         }
         var loadRevision: (@Sendable (ProjectStore, UUID) async throws -> ConfigurationSnapshot)?
