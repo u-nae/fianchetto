@@ -120,6 +120,7 @@ struct TargetReplacementService: Sendable {
             return .rejected(.unreachableTarget)
         }
         guard kind.nodeKind == node.kind else { return .rejected(.commit(.edit(.targetKindMismatch))) }
+        if try await hasNoAccessInfo(node) { return try await fillAccess(of: node, with: newURL) }
         let identity = try await identity(of: node, newURL: newURL)
         guard identity == .sameTarget else {
             if archived { return .rejected(.commit(.archived)) }
@@ -156,7 +157,44 @@ struct TargetReplacementService: Sendable {
             return .rejected(.unreachableTarget)
         }
         guard kind.nodeKind == node.kind else { return .rejected(.commit(.edit(.targetKindMismatch))) }
+        if try await hasNoAccessInfo(node) {
+            return switch try await fillAccess(of: node, with: newURL) {
+            case .recovered: .recovered
+            case let .rejected(rejection): .rejected(rejection)
+            case .needsConfirmation: .notSameTarget
+            }
+        }
         guard try await identity(of: node, newURL: newURL) == .sameTarget else { return .notSameTarget }
+        let creation: BookmarkCreation
+        do {
+            creation = try bookmarks.createBookmark(for: newURL)
+        } catch {
+            return .rejected(.unreachableTarget)
+        }
+        do {
+            try await configuration.store.updateReferenceAccess(referenceID, bookmarkData: creation.bookmarkData, lastResolvedPath: creation.path)
+        } catch {
+            throw .saveFailed
+        }
+        return .recovered
+    }
+
+    // MARK: 접근 정보가 없는 참조(W25, 0040)
+
+    /// 가져온 Board의 참조에는 접근 정보가 없다. 그런 참조는 덮어쓸 기존 대상이 없다.
+    private func hasNoAccessInfo(_ node: ConfigurationNode) async throws(ConfigurationServiceError) -> Bool {
+        guard let referenceID = node.referenceID else { return false }
+        do {
+            return try await configuration.store.reference(referenceID)?.bookmarkData.isEmpty ?? false
+        } catch {
+            throw .storeUnavailable
+        }
+    }
+
+    /// 같은 대상인지 견줄 것이 없으므로 판정·확인 없이 고른 대상의 접근 정보와 마지막 확인 경로를 그 참조에 채운다.
+    /// revision을 만들지 않고 최초 경로와 구성 기록의 당시 경로는 바꾸지 않는다. 과거 화면과 보관된 Board에서도 한다(0012의 보충).
+    private func fillAccess(of node: ConfigurationNode, with newURL: URL) async throws(ConfigurationServiceError) -> ReselectOutcome {
+        guard let referenceID = node.referenceID else { return .rejected(.commit(.edit(.notLinkedItem))) }
         let creation: BookmarkCreation
         do {
             creation = try bookmarks.createBookmark(for: newURL)

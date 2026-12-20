@@ -32,6 +32,8 @@ struct LinkStatusService: Sendable {
         guard let referenceID = node.referenceID, let reference = try? await store.reference(referenceID) else {
             return .failure(.checkFailed)
         }
+        // 가져온 참조에는 접근 정보가 없다(0040). 해석을 시도하지 않고 '권한 필요'로 본다. 대상이 경로에 있는지도 보지 않는다.
+        guard !reference.bookmarkData.isEmpty else { return .failure(.accessDenied) }
         let resolution: BookmarkResolution
         do {
             resolution = try bookmarks.resolve(reference.bookmarkData)
