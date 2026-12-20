@@ -27,6 +27,7 @@ enum AppComposition {
             // 파일 선택 창이 처음 보일 폴더(절대 경로만). 고르는 동작과 권한은 바뀌지 않는다.
             if let pickDirectory = environment["FIANCHETTO_UI_TEST_PICK_DIRECTORY"], pickDirectory.hasPrefix("/") {
                 TargetPicker.initialDirectory = URL(filePath: pickDirectory, directoryHint: .isDirectory)
+                ExportDestinationPicker.initialDirectory = URL(filePath: pickDirectory, directoryHint: .isDirectory)
             }
             return .app(
                 storeURL: directory.appending(path: "Fianchetto.store"),
@@ -51,14 +52,20 @@ enum AppComposition {
                     replacement: TargetReplacementService(bookmarks: bookmarks, configuration: service),
                     lifecycle: ProjectLifecycleService(store: store, now: { Date() }),
                     opening: TargetOpeningService(store: store, links: links, launcher: WorkspaceLauncher()),
-                    links: links
+                    links: links,
+                    export: BoardExportService(
+                        store: store, files: FoundationExportFileSystem(),
+                        attachmentsDirectory: StoreOpener.attachmentsDirectory(forStoreAt: url),
+                        now: { Date() }, makeID: { UUID() }
+                    )
                 )
             },
             lastBoard: lastBoard,
             revealInFinder: WorkspaceActions.revealInFinder,
             quit: WorkspaceActions.quit,
             pickTargets: TargetPicker.pick,
-            pickReplacement: TargetPicker.pickReplacement
+            pickReplacement: TargetPicker.pickReplacement,
+            pickExportDestination: ExportDestinationPicker.pick
         ))
     }
 

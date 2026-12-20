@@ -1,0 +1,40 @@
+schema_version: "1.0"
+run_id: t-w24-6be5faaf
+questions:
+  - question_id: "Q-W24-1"
+    task_id: "W24"
+    blocking: true
+    ambiguity: "내보낼 Board에 읽을 수 없는 기록(해석할 수 없거나 지원하지 않는 버전의 구성 기록, 없는 참조 레코드, 저장 폴더에서 사라진 첨부 파일)이 있을 때의 동작을 PRD §6-I와 work item이 정하지 않는다. PRD는 가져오기에서만 손상된 구성·누락 첨부를 전체 중단으로 정했고, 내보내기에는 '실패 시 불완전한 묶음을 남기지 않는다'만 있다."
+    evidence: "docs/PRD.md#i-내보내기가져오기"
+    question: "읽을 수 없는 기록이 하나라도 있는 Board의 내보내기를 어떻게 처리하는가?"
+    options:
+      - id: A
+        label: "전체 거부"
+        detail: "묶음을 만들지 않고 읽을 수 없는 기록이 있다고 알린다. PRD §6-I의 가져오기 전체 중단 규칙과 A15(이력을 빠짐없이 옮김)에 기대며, 기록 하나가 손상되면 그 Board는 백업할 수 없다는 비용이 있다."
+      - id: B
+        label: "읽을 수 있는 것만 내보냄"
+        detail: "손상된 기록과 없는 첨부를 빼고 내보낸 뒤 빠진 수를 알린다. 일부라도 백업할 수 있지만 이력에 구멍이 난 묶음이 생기고, PRD §6-I의 가져오기 전체 중단 규칙을 W25에서 완화해야 한다."
+      - id: C
+        label: "손상 기록을 원본 그대로 포함"
+        detail: "해석하지 않고 저장된 바이트를 넣는다. 아무것도 잃지 않지만 구성 기록을 JSON 객체로 넣는 형식 대신 불투명한 데이터 칸이 필요하고, 가져오기는 여전히 그 묶음을 거부한다."
+    recommended_default: A
+    recommendation_rationale: "PRD §6-I가 가져오기에서 손상된 구성과 누락된 필수 첨부를 전체 중단으로 정했으므로 빠진 채 내보낸 묶음은 가져올 수 없다. A15는 이력·체크포인트·첨부의 보존을 요구한다. 거부는 묶음 형식과 W25 규칙을 가장 적게 건드리고, 나중에 완화하기도 쉽다."
+    answer: "A"
+    answer_source: AskUserQuestion
+  - question_id: "Q-W24-2"
+    task_id: "W24"
+    blocking: true
+    ambiguity: "TECH_STACK '주요 개념'은 ResourceReference의 필드로 북마크 데이터를 들고 work item은 manifest에 ResourceReference를 넣는다고만 한다. PRD §6-I는 가져오기가 이식 불가능한 북마크 권한에 의존하지 않는다고 적지만, 묶음에 접근 정보를 넣을지는 정하지 않는다."
+    evidence: "docs/PRD.md#i-내보내기가져오기"
+    question: "묶음의 참조 항목에 접근 정보(북마크 데이터)를 넣는가?"
+    options:
+      - id: A
+        label: "넣지 않음"
+        detail: "종류와 경로(최초 경로·마지막 확인 경로)만 넣고 가져온 뒤에는 대상을 다시 선택한다. PRD §6-I '이식 불가능한 북마크 권한에 의존하지 않고 다시 선택'에 기대며, 같은 Mac에서 다시 가져와도 대상을 다시 골라야 한다는 비용이 있다."
+      - id: B
+        label: "넣음"
+        detail: "TECH_STACK의 ResourceReference 필드 목록을 그대로 옮긴다. 같은 Mac·같은 앱에서는 다시 선택하지 않아도 될 수 있지만 묶음에 읽을 수 없는 시스템 데이터가 들어가고, W25에 '접근 정보가 유효하면 쓰고 아니면 다시 선택' 분기가 생기며 PRD의 '의존하지 않는다'와 긴장이 생긴다."
+    recommended_default: A
+    recommendation_rationale: "PRD §6-I와 TECH_STACK '파일 접근과 권한'(북마크는 다른 Mac에서 쓸 수 있는 권한 토큰이 아니다)이 모두 접근 정보의 이식 불가능을 전제로 한다. 넣지 않으면 묶음에 사용자가 알 수 없는 시스템 데이터가 나가지 않고 W25의 분기가 줄어든다. 나중에 선택 필드로 더하는 것은 형식 버전을 올리지 않고도 할 수 있다."
+    answer: "A"
+    answer_source: AskUserQuestion

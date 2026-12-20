@@ -128,6 +128,10 @@ struct BoardCommands: Commands {
                 .disabled(!isEnabled(\.canArchiveSelected))
             Button("보관 해제") { Task { await model?.unarchiveSelected() } }
                 .disabled(!isEnabled(\.canUnarchiveSelected))
+            Divider()
+            // Board 내보내기(W24): Board 전체를 다루는 조회 명령이라 끝에 홀로 둔다. 단축키 없음.
+            Button("Board 내보내기…") { model?.beginExport() }
+                .disabled(!isEnabled(\.canExportBoard))
         }
     }
 }

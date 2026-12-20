@@ -110,6 +110,7 @@ Asset Catalog(`Fianchetto/Assets.xcassets`)의 Color Set으로 정의한다. 코
 | Bishop(폴더) | `fianchetto.bishop.folder`(커스텀, 0013) | 트리 행 |
 | 웹 링크 | `link` | 트리 행 |
 | 체크포인트 저장 | `flag` | 구성 열 툴바 버튼(16.6) |
+| 내보내기 완료 | `checkmark.circle` | 내보내기 시트의 완료 제목(16.7) |
 | 체크포인트 | `flag.fill`(`ThemeAccentText`) | 이력 탭 체크포인트 행, 체크포인트 패널(16.2·16.6) |
 | 보관된 Board 표시 | `archivebox` | 읽기 전용 띠 |
 | Board 없음 | 체스판 일러스트(`ChessboardIllustration`, 0016) | 빈 화면 |
@@ -208,7 +209,9 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
   `restore-board-name`·`restore-row-<항목 이름>`·`restore-identical`·`restore-cancel`·`restore-confirm`(W20),
   `duplicate-sheet-title`·`duplicate-name-field`·`duplicate-cancel`·`duplicate-confirm`(W21),
   `checkpoint-sheet-title`·`checkpoint-title-field`·`checkpoint-memo-field`·`checkpoint-next-field`·`checkpoint-cancel`·`checkpoint-save`·
-  `checkpoint-save-error`·`checkpoint-row-<제목>`·`checkpoint-panel`·`checkpoint-panel-toggle`·`checkpoint-toolbar`(W22).
+  `checkpoint-save-error`·`checkpoint-row-<제목>`·`checkpoint-panel`·`checkpoint-panel-toggle`·`checkpoint-toolbar`(W22),
+  `export-sheet-title`·`export-sheet-subtitle`·`export-cancel`·`export-choose-location`·`export-error`·`export-done-title`·
+  `export-reveal`·`export-done`(W24).
   행의 `accessibilityElement(children: .ignore)`와 `accessibilityLabel`, 선택 행의 `.isSelected` trait도 유지한다.
   새 화면의 제안 식별자는 구현되면 이 목록으로 옮긴다.
 - 메뉴 항목 제목과 단축키를 바꾸지 않는다. 바꾸려면 `BoardBrowserUITests`·`NativeCommandUITests`의 메뉴 검사도 같은 변경에서 고친다.
@@ -237,6 +240,8 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
 - **툴바:** 구성 열에 'Bishop 추가'와 'Wing 추가'를 두고, 'Wing 추가' 바로 오른쪽(구성 열 툴바의 끝)에 '체크포인트 저장'(`flag`, 도움말 '체크포인트 저장', W22)을 둔다. 현재 구성에 쓰는 명령이라 추가 버튼과 한 묶음으로 둔다. 메뉴와 같은 명령이고 같은 조건에서 꺼진다.
 - **파일 메뉴 '체크포인트 저장…'(W22, 0037):** 단축키 없음. '상태 새로고침' 뒤 구분선 다음에 단독 그룹으로 두고, '이 구성으로 복원…' 그룹 앞에 놓는다.
   현재 구성 명령이라 과거 구성 명령과 섞지 않는다. ⌘S는 습관적으로 누를 때마다 시트가 떠서 쓰지 않는다.
+- **파일 메뉴 'Board 내보내기…'(W24, 0039):** 단축키 없음. '보관 해제' 뒤 구분선 다음에 단독 그룹으로 두며 파일 메뉴 앱 항목의 마지막이다(뒤에는 시스템의 '닫기'·'모두 닫기'가 붙는다).
+  Board 전체를 다루는 조회 명령이라 구성 편집·Board 상태 명령과 섞지 않는다. Board를 골랐고 다른 시트가 없으면 켜진다(16.7).
 - **보기 메뉴 순서:** 아이콘으로 보기·목록으로 보기 → (구분선) → 들어가기·상위 Wing으로·뒤로 → (구분선) → 사이드바 가리기/보기(⌃⌘S) →
   인스펙터 보기/가리기(⌥⌘I) → 이력 보기(⌘Y) → 현재 구성으로 돌아가기 → 현재와 비교 → 비교 닫기.
   앞뒤에 시스템 항목('탭 막대 보기'·'모든 탭 보기', '전체 화면 시작')이 붙는다. 탭 항목은 창이 `WindowGroup`이라 생기며, 단일 창 전환(점검 7번) 때 다시 본다.
@@ -412,6 +417,28 @@ W15에서 연결 상태를 트리에 표시한다. 상태 이름은 W14 안내 �
   - 바탕은 텍스트 바탕(`textBackgroundColor`)이고 위아래에 구분선을 둔다. 높이는 내용만큼이고, 길면 최대 200pt(기본 창 높이의 약 1/3)에서 멈추고 스크롤한다.
   - 접힘은 화면 상태다. 저장하지 않고 revision도 만들지 않는다.
   - 인스펙터의 '고른 항목' 카드는 그대로 둔다. W23 첨부 썸네일은 패널 아래 줄에 더한다.
+
+### 16.7 내보내기 시트 (W24, 0039)
+- 진입: 파일 메뉴 'Board 내보내기…'(단축키 없음, 11.1). 툴바 버튼은 두지 않는다. Board를 골랐고 저장소가 열렸고 다른 시트가 없으면 켜진다.
+  내보내기는 조회라 과거 구성을 보는 중, 비교 중, 보관된 Board, 현재 구성을 읽지 못해 오류를 보이는 중에도 켜진다. 언제나 Board 전체를 내보낸다.
+- 시트: 폭 480, 왼쪽 정렬, `.padding()`, 요소 사이 12(체크포인트 저장 시트와 같은 결). 세 단계가 같은 시트 안에서 바뀐다.
+  - 확인: 제목 'Board 내보내기'(`.headline`), 부제는 Board의 현재 이름(`.callout`, `.secondary`, 두 줄까지), 안내
+    '구성 이력과 체크포인트를 폴더 하나로 내보냅니다. 기록된 파일 경로가 함께 들어갑니다. 연결한 파일과 폴더의 내용은 들어가지 않습니다.'(`.callout`).
+    '취소'(Esc)와 기본 버튼 '위치 선택…'(Return).
+  - 내보내는 중: 같은 화면에서 두 버튼이 꺼지고 버튼 줄 왼쪽에 작은 진행 표시(접근성 이름 '내보내는 중')가 보인다. Esc로 닫히지 않는다.
+  - 완료: `checkmark.circle` + '내보냈습니다'(`.headline`), 그 아래 묶음 폴더 이름(`.callout`, `.secondary`, 텍스트 선택 가능).
+    'Finder에서 보기'와 기본 버튼 '완료'(Return·Esc). 묶음이 최종 이름으로 놓인 뒤에만 이 단계가 된다.
+- 위치 선택 창: 파일 선택 창을 시트 위에 띄우지 않는다(16.6). '위치 선택…'을 누르면 시트를 내리고 창에 붙는 폴더 선택 창(확인 버튼 '내보내기',
+  새 폴더 만들기 가능)을 띄운다. 선택 창이 닫히면 시트를 다시 올린다. 취소하면 확인 단계로 돌아오고 아무것도 쓰지 않는다.
+- 실패: 확인 단계로 돌아와 버튼 위에 `exclamationmark.triangle` + 문구(`.callout`)를 보이고, 같은 시트에서 '위치 선택…'으로 다시 시도한다.
+  - 읽을 수 없는 기록: '읽을 수 없는 기록이 있어 내보내지 못했습니다.'
+  - 옮길 수 없는 첨부: '첨부 이미지를 그대로 옮길 수 없어 내보내지 못했습니다.'
+  - 쓰기 실패: '고른 위치에 쓰지 못했습니다. 다른 위치를 골라 다시 시도하세요.'
+  - 그 밖(읽기 실패, Board 없음): '내보내지 못했습니다. 다시 시도하세요.'
+- 내보내기 진행 구간(시트를 연 때부터 닫을 때까지, 위치 선택 창이 떠 있는 동안 포함)에는 체크포인트 저장 시트가 열린 동안 꺼지는 것과 같은
+  명령이 꺼진다: 구성 편집, Bishop·Wing·웹 링크 추가, 연결 대상 변경, '다시 선택…', 체크포인트 저장, 이 구성으로 복원·새 Board 만들기,
+  Board 이름 변경·보관·보관 해제, Board 만들기(⌘N), 'Board 내보내기…'. 열기·Finder에서 보기·상태 새로고침·보기 메뉴는 그대로다.
+- 묶음 폴더 이름과 안의 형식은 0039가 기준이다. 화면에는 폴더 이름만 보이고 형식 용어를 쓰지 않는다.
 
 ## 17. 아이콘 보기 (W28, 0020·0022)
 

@@ -9,4 +9,5 @@ struct OpenedStore: Sendable {
     let lifecycle: ProjectLifecycleService
     let opening: TargetOpeningService
     let links: LinkStatusService
+    let export: BoardExportService
 }

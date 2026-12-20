@@ -1,0 +1,215 @@
+schema_version: "1.0"
+run_id: t-w24-6be5faaf
+task_id: W24
+checked_at: 2026-12-20T10:36:52.655Z
+test_globs:
+  - FianchettoTests/**/*.swift
+  - FianchettoUITests/**/*.swift
+obligations:
+  - obligation_id: W24-file-menu-opens-sheet
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:82
+      - FianchettoUITests/BoardBrowserUITests.swift:466
+  - obligation_id: W24-file-menu-placement
+    covered: true
+    locations:
+      - FianchettoUITests/BoardBrowserUITests.swift:466
+  - obligation_id: W24-entry-enablement
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:113
+  - obligation_id: W24-sheet-cancel-writes-nothing
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:162
+  - obligation_id: W24-chooser-cancel-returns-to-sheet
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:177
+  - obligation_id: W24-export-phase-blocks-commands
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:250
+  - obligation_id: W24-sheet-keyboard-accessibility
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:307
+      - FianchettoUITests/BoardBrowserUITests.swift:466
+  - obligation_id: W24-export-writes-bundle
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:13
+  - obligation_id: W24-manifest-project-fields
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:51
+  - obligation_id: W24-manifest-origin
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:66
+  - obligation_id: W24-manifest-revisions-complete
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:92
+  - obligation_id: W24-manifest-snapshot-preserves-unknown
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardExportTests.swift:117
+  - obligation_id: W24-manifest-references-without-access-data
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:118
+  - obligation_id: W24-manifest-references-scope
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ExportSourceTests.swift:116
+  - obligation_id: W24-manifest-checkpoints
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:139
+  - obligation_id: W24-minimal-board-empty-lists
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardExportTests.swift:140
+  - obligation_id: W24-checkpoint-scope-by-revision
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ExportSourceTests.swift:103
+  - obligation_id: W24-zero-attachments-bundle-shape
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:157
+  - obligation_id: W24-attachments-copied-bytes
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:169
+  - obligation_id: W24-manifest-times-lossless
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardExportTests.swift:61
+  - obligation_id: W24-manifest-deterministic
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardExportTests.swift:78
+  - obligation_id: W24-bundle-folder-name
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardExportTests.swift:227
+      - FianchettoTests/Services/BoardExportBundleTests.swift:29
+  - obligation_id: W24-bundle-folder-name-length
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardExportTests.swift:237
+  - obligation_id: W24-archived-board-exports
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:200
+  - obligation_id: W24-past-mode-exports-whole-board
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:327
+  - obligation_id: W24-export-changes-nothing-in-store
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:217
+  - obligation_id: W24-export-no-target-access
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportBundleTests.swift:232
+  - obligation_id: W24-unreadable-record-rejects
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:205
+  - obligation_id: W24-attachment-unavailable-rejects
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:219
+  - obligation_id: W24-attachment-check-failure
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:259
+  - obligation_id: W24-attachment-source-read-failure
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:270
+  - obligation_id: W24-write-failure-leaves-nothing
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:280
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:293
+  - obligation_id: W24-cleanup-failure-no-final-bundle
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:303
+  - obligation_id: W24-read-failure
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:320
+  - obligation_id: W24-project-missing
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:331
+  - obligation_id: W24-failure-then-retry-succeeds
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:415
+  - obligation_id: W24-single-export-while-busy
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:437
+  - obligation_id: W24-success-state-and-reveal
+    covered: true
+    locations:
+      - FianchettoTests/Features/ExportModelTests.swift:464
+      - FianchettoUITests/BoardBrowserUITests.swift:466
+  - obligation_id: W24-service-outcome-follows-table
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:165
+  - obligation_id: W24-export_request_outcome-R1
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:120
+  - obligation_id: W24-export_request_outcome-R2
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:123
+  - obligation_id: W24-export_request_outcome-R3
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:126
+  - obligation_id: W24-export_request_outcome-R4
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:129
+  - obligation_id: W24-export_request_outcome-R5
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:132
+  - obligation_id: W24-export_request_outcome-R6
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:135
+  - obligation_id: W24-export_request_outcome-R7
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:138
+  - obligation_id: W24-export_request_outcome-R8
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:141
+  - obligation_id: W24-export_request_outcome-R9
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:144
+  - obligation_id: W24-export_request_outcome-R10
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardExportOutcomeTests.swift:147
+uncovered_count: 0
+test_command:
+  command: scripts/vm-verify.sh
+  exit_code: 0
+human_confirmed_tests: null
+status_written: done

@@ -735,6 +735,54 @@
     "체크포인트 펴기" : {
       "comment" : "체크포인트 패널 접기 버튼(W22).",
       "extractionState" : "manual"
+    },
+    "Board 내보내기…" : {
+      "comment" : "파일 메뉴(W24, 0039).",
+      "extractionState" : "manual"
+    },
+    "Board 내보내기" : {
+      "comment" : "내보내기 시트 제목(W24).",
+      "extractionState" : "manual"
+    },
+    "구성 이력과 체크포인트를 폴더 하나로 내보냅니다. 기록된 파일 경로가 함께 들어갑니다. 연결한 파일과 폴더의 내용은 들어가지 않습니다." : {
+      "comment" : "내보내기 시트 안내(W24).",
+      "extractionState" : "manual"
+    },
+    "위치 선택…" : {
+      "comment" : "내보내기 시트의 기본 버튼(W24).",
+      "extractionState" : "manual"
+    },
+    "내보내기" : {
+      "comment" : "내보낼 위치 선택 창의 확인 버튼(W24).",
+      "extractionState" : "manual"
+    },
+    "내보내는 중" : {
+      "comment" : "내보내기 시트 진행 표시의 접근성 이름(W24).",
+      "extractionState" : "manual"
+    },
+    "내보냈습니다" : {
+      "comment" : "내보내기 시트 완료 제목(W24).",
+      "extractionState" : "manual"
+    },
+    "완료" : {
+      "comment" : "내보내기 시트 완료 단계의 기본 버튼(W24).",
+      "extractionState" : "manual"
+    },
+    "읽을 수 없는 기록이 있어 내보내지 못했습니다." : {
+      "comment" : "내보내기 실패 안내(W24, 0039).",
+      "extractionState" : "manual"
+    },
+    "첨부 이미지를 그대로 옮길 수 없어 내보내지 못했습니다." : {
+      "comment" : "내보내기 실패 안내(W24, 0039).",
+      "extractionState" : "manual"
+    },
+    "고른 위치에 쓰지 못했습니다. 다른 위치를 골라 다시 시도하세요." : {
+      "comment" : "내보내기 실패 안내(W24).",
+      "extractionState" : "manual"
+    },
+    "내보내지 못했습니다. 다시 시도하세요." : {
+      "comment" : "내보내기 실패 안내(W24).",
+      "extractionState" : "manual"
     }
   },
   "version" : "1.0"

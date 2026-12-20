@@ -30,6 +30,11 @@ enum StoreOpener {
             .appending(path: "Fianchetto/Fianchetto.store")
     }
 
+    /// 체크포인트 첨부 이미지를 두는 폴더: 저장소 파일 옆의 Attachments.
+    static func attachmentsDirectory(forStoreAt storeURL: URL) -> URL {
+        storeURL.deletingLastPathComponent().appending(path: "Attachments", directoryHint: .isDirectory)
+    }
+
     static func open(
         at url: URL,
         migrationPlan plan: any SchemaMigrationPlan.Type = FianchettoMigrationPlan.self
