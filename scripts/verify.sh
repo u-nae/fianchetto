@@ -99,4 +99,4 @@ if [[ "$release_archs" != "arm64" ]]; then
 fi
 echo "OK: Release 실행 파일 아키텍처 arm64"
 
-printf '\nOK: 전체 검증 통과 (빌드 성공·테스트 통과. macOS 15 실기 실행은 미검증)\n'
+printf '\nOK: 전체 검증 통과 (빌드 성공·테스트 통과. 최소 OS인 macOS 26 실행은 scripts/vm-verify.sh로 확인한다)\n'

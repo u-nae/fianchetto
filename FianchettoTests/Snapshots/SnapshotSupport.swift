@@ -5,7 +5,7 @@ import Testing
 @testable import Fianchetto
 
 /// 화면 스냅샷(0028): 디자인 부품의 회귀를 기준 이미지와 비교해 잡는다.
-/// 기준 이미지는 개발 기기(macOS 27)·2배율·한국어·라이트/다크 고정으로 기록했다. macOS 15 화면 확인을 대신하지 않는다.
+/// 기준 이미지는 개발 기기(macOS 27)·2배율·한국어·라이트/다크 고정으로 기록했다. 최소 OS(macOS 26) 화면 확인을 대신하지 않는다.
 /// NSView cacheDisplay 계열은 compositingGroup·blendMode 합성을 무시하므로, SwiftUI ImageRenderer로 그린다.
 @MainActor
 enum SnapshotSupport {

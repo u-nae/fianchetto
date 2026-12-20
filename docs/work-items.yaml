@@ -7,7 +7,7 @@ items:
     title: 앱 프로젝트와 빌드·샌드박스 기반 만들기
     description: 표준 .xcodeproj 앱 target과 테스트 target을 만들고 빌드 기준을 고정한다.
     details: >-
-      macOS App 템플릿, Swift 6 language mode, strict concurrency complete, deployment target macOS 15.0,
+      macOS App 템플릿, Swift 6 language mode, strict concurrency complete, deployment target macOS 26.0(처음 15.0, 0038에서 상향),
       arm64, 외부 패키지 0개. App Sandbox entitlement는 user-selected read-write와 app-scoped bookmarks(0001).
       CLAUDE.md 구조의 폴더(App/Features/Services/Domain/Persistence/Platform), Swift Testing 단위 테스트
       target, XCUITest target, String Catalog, OSLog 서브시스템 정의. 실제 scheme 이름으로 CLAUDE.md의
@@ -15,7 +15,7 @@ items:
     test_strategy: >-
       xcodebuild build와 test가 경고 0개로 통과하는지 확인한다. 빌드 설정(SWIFT_VERSION, 동시성 검사,
       MACOSX_DEPLOYMENT_TARGET, ARCHS)과 entitlement plist를 검사한다. 앱이 실행되어 빈 창을 띄우는지
-      launch check. macOS 15 실기 검증은 W27에서 별도로 보고한다.
+      launch check. 최소 OS 실행 확인은 W27에서 별도로 보고한다.
     status: done
     priority: high
     dependencies: []
@@ -630,8 +630,8 @@ items:
     description: Release 앱으로 대표 시나리오와 실제 환경 항목을 검증하고 결과를 보고한다.
     details: >-
       대표 시나리오(PRD §2) 수행, 재실행 후 sandbox 파일 접근, 파일 이동·삭제, 외장 볼륨 분리, 권한
-      재요청, Finder 열기, 키보드 접근, macOS 15 실기 실행. 수행하지 못한 항목은 미검증으로 명시한다.
-      개발 기기 macOS 27 통과를 macOS 15 통과로 보고하지 않는다.
+      재요청, Finder 열기, 키보드 접근, 최소 OS(macOS 26, 0038) 실행. 수행하지 못한 항목은 미검증으로 명시한다.
+      개발 기기 macOS 27 통과를 macOS 26 통과로 보고하지 않는다. 최소 OS는 검증용 가상 머신(macOS 26)에서 확인한다.
     test_strategy: >-
       체크리스트 기반 수동 검증과 결과 문서(빌드 성공·테스트 통과·실제 환경 확인 구분). 가능한 범위는
       XCUITest 대표 시나리오로 자동화한다.

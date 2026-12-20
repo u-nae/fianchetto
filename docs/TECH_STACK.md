@@ -20,7 +20,7 @@
 
 | 영역 | 선택 | 역할과 이유 |
 | --- | --- | --- |
-| 플랫폼 | 네이티브 macOS App, 최소 macOS 15.0 | 개인 사용을 우선하고 오래된 OS 대응 범위를 줄인다. 웹 런타임이 필요 없다. |
+| 플랫폼 | 네이티브 macOS App, 최소 macOS 26.0 | 개인 사용을 우선하고 오래된 OS 대응 범위를 줄인다. 검증할 수 있는 OS만 지원한다([0038](decisions/0038-deployment-target-macos-26.md)). 웹 런타임이 필요 없다. |
 | CPU | 초기 Apple Silicon(arm64), 공개 배포 시 Intel 포함 여부 재검토 | 현재 개발·사용 기기에서 우선 검증한다. |
 | IDE·빌드 | Xcode, 표준 `.xcodeproj`, `xcodebuild` | macOS App 템플릿과 Apple 기본 빌드 도구 사용 |
 | 언어 | Swift, Swift 6 language mode | 네이티브 API와 동시성 사용. 컴파일러 버전과 language mode는 구분한다. |
@@ -50,7 +50,14 @@
 - 호스트 macOS 27.0, build 26A428
 - 호스트 아키텍처 arm64
 
-위 값은 현재 환경 기록이며 최신 버전이라는 의미는 아니다. 첫 프로젝트를 생성할 때 이 도구로 빌드 기준을 고정하고, deployment target은 macOS 15.0으로 설정한다. macOS 15에서의 실제 실행 호환성은 별도로 검증해야 한다.
+2026-12-20에 다시 확인한 값:
+
+- Xcode 27.1, build 27A9275
+- Apple Swift compiler 6.4
+- 호스트 macOS 27.0.1, build 26A434
+- 검증용 가상 머신 macOS 26.6(0029)
+
+위 값은 현재 환경 기록이며 최신 버전이라는 의미는 아니다. deployment target은 macOS 26.0이다(처음에는 15.0이었고 0038에서 올렸다). 최소 OS에서의 실행은 검증용 가상 머신(macOS 26)으로 확인한다. 26.0 자체는 따로 확인하지 않는다.
 
 ## UI 구성
 
