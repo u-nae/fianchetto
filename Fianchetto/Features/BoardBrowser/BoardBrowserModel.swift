@@ -37,6 +37,8 @@ final class BoardBrowserModel {
         var pickReplacement: (LinkedTarget.Kind) -> URL?
         /// 내보낼 위치(폴더)를 고르는 창(W24). 취소하면 nil. 창이 닫힐 때까지 기다린다.
         var pickExportDestination: @MainActor () async -> URL? = { nil }
+        /// 가져올 묶음 폴더를 고르는 창(W25). 취소하면 nil. 창이 닫힐 때까지 기다린다.
+        var pickImportSource: @MainActor () async -> URL? = { nil }
         /// 이력 날짜 구역의 '오늘'과 날짜로 찾기의 처음 값.
         var now: () -> Date = { Date() }
         /// 시스템 시간대가 들어 있는 달력. 바뀐 시간대를 따르도록 부를 때마다 읽는다.
@@ -243,6 +245,8 @@ final class BoardBrowserModel {
     var checkpointDraft: CheckpointDraft?
     /// 내보내기 시트의 상태(W24). nil이면 내보내기 진행 구간이 아니다.
     private(set) var exportDraft: ExportDraft?
+    /// 가져오기 진행 구간의 상태(W25). nil이면 가져오기 진행 구간이 아니다.
+    private(set) var importDraft: ImportDraft?
     /// Board 이름 변경 입력. Board 만들기 입력과 같은 모양이다.
     var rename: Creation?
     var nodeForm: NodeForm?
@@ -443,6 +447,8 @@ final class BoardBrowserModel {
     func start() async {
         phase = .loading
         openedStore = nil
+        // 저장소가 닫히면 가져오기 진행 구간도 끝난다. 떠 있던 선택 창이 폴더를 돌려줘도 가져오지 않는다.
+        importDraft = nil
         guard let url = dependencies.storeURL else {
             phase = .storeUnavailable(.unavailable)
             return
@@ -1775,12 +1781,12 @@ final class BoardBrowserModel {
     /// 어느 시트든 열려 있다. 체크포인트 저장 시트는 다른 시트 위에 열지 않는다.
     private var hasOpenSheet: Bool {
         creation != nil || rename != nil || nodeForm != nil || moveDialog != nil || removal != nil || replacement != nil
-            || restorePreview != nil || duplication != nil || checkpointDraft != nil || exportDraft != nil
+            || restorePreview != nil || duplication != nil || checkpointDraft != nil || exportDraft != nil || importDraft != nil
     }
 
-    /// 체크포인트 저장 시트가 열려 있거나 내보내기 진행 구간이다. 이 동안 구성 편집·Board 상태 변경·다른 시트 명령을 시작하지 않는다
-    /// (W22, W24). 열기·Finder에서 보기·상태 새로고침·보기 전환은 그대로다.
-    private var isBlockedBySheetFlow: Bool { checkpointDraft != nil || exportDraft != nil }
+    /// 체크포인트 저장 시트가 열려 있거나 내보내기·가져오기 진행 구간이다. 이 동안 구성 편집·Board 상태 변경·다른 시트 명령을 시작하지 않는다
+    /// (W22, W24, W25). 열기·Finder에서 보기·상태 새로고침·보기 전환은 그대로다.
+    private var isBlockedBySheetFlow: Bool { checkpointDraft != nil || exportDraft != nil || importDraft != nil }
 
     /// 파일 메뉴 '체크포인트 저장…'과 툴바 깃발이 켜지는 조건: Board를 골랐고 저장소가 열렸고 현재 구성을 읽었고, 보관·과거 보기·비교 중이 아니고,
     /// 어느 시트도 열려 있지 않다(PRD §6-G 현재 구성에서 저장, 0009). 참이면 beginCheckpoint()가 읽기에 성공하는 한 반드시 시트를 연다.
@@ -1957,6 +1963,76 @@ final class BoardBrowserModel {
     func finishExport() {
         guard case .done = exportDraft?.phase else { return }
         exportDraft = nil
+    }
+
+    // MARK: Board 가져오기(W25)
+
+    /// 파일 메뉴 'Board 가져오기…'가 켜지는 조건: Board 목록이 보이고 시트·확인 창·선택 창이 하나도 열려 있지 않다.
+    /// 새 Board를 만드는 명령이라 Board를 고르지 않았거나 과거 구성·비교 중·보관된 Board를 보고 있어도 켜진다.
+    var canImportBoard: Bool { phase == .ready && openedStore != nil && !hasOpenSheet }
+
+    /// 시트가 화면에 올라와 있다. 폴더 선택 창이 떠 있는 동안에는 보이지 않는다.
+    var isImportSheetPresented: Bool {
+        guard let draft = importDraft else { return false }
+        return draft.phase != .choosingFolder
+    }
+
+    /// '닫기'와 '다른 폴더 선택…'이 켜진다: 실패 안내를 보이고 있다.
+    var canCloseImport: Bool {
+        if case .failed = importDraft?.phase { true } else { false }
+    }
+
+    var canChooseAnotherImportFolder: Bool { canCloseImport }
+
+    /// 시트 없이 폴더 선택 창부터 띄운다. 취소하면 아무것도 남기지 않고 끝난다.
+    func beginImport() async {
+        guard canImportBoard else { return }
+        importDraft = ImportDraft(phase: .choosingFolder)
+        await chooseImportFolder(returningTo: nil)
+    }
+
+    /// 실패한 뒤 다른 폴더를 고른다. 시트를 내리고 선택 창을 띄우며, 취소하면 같은 실패 안내로 돌아온다.
+    func chooseAnotherImportFolder() async {
+        guard case let .failed(message) = importDraft?.phase else { return }
+        importDraft?.phase = .choosingFolder
+        await chooseImportFolder(returningTo: message)
+    }
+
+    private func chooseImportFolder(returningTo failure: ImportDraft.Message?) async {
+        let folder = await dependencies.pickImportSource()
+        // 선택 창이 떠 있는 동안 저장소가 닫혔으면(진행 구간이 끝났으면) 가져오지 않는다.
+        guard importDraft?.phase == .choosingFolder else { return }
+        guard phase == .ready, let service = openedStore?.importing else {
+            importDraft = nil
+            return
+        }
+        guard let folder else {
+            importDraft = failure.map { ImportDraft(phase: .failed($0)) }
+            return
+        }
+        importDraft?.phase = .importing
+        let outcome = await service.importBundle(at: folder)
+        guard importDraft?.phase == .importing else { return }
+        if case let .imported(projectID, name, linkedItemCount) = outcome {
+            // 저장이 끝난 뒤에만 완료를 보인다. 새 Board를 목록에서 골라 현재 구성을 보인다.
+            await reloadBoards()
+            await select(projectID)
+            importDraft?.phase = .done(name: name, linkedItemCount: linkedItemCount)
+        } else if let message = ImportDraft.Message(outcome) {
+            importDraft?.phase = .failed(message)
+        }
+    }
+
+    /// 실패 단계의 '닫기'. 다른 단계에서는 아무것도 하지 않는다.
+    func closeImport() {
+        guard canCloseImport else { return }
+        importDraft = nil
+    }
+
+    /// 완료 단계의 '완료'. 다른 단계에서는 아무것도 하지 않는다.
+    func finishImport() {
+        guard case .done = importDraft?.phase else { return }
+        importDraft = nil
     }
 
     // MARK: 제거

@@ -70,7 +70,8 @@ enum AppComposition {
             quit: WorkspaceActions.quit,
             pickTargets: TargetPicker.pick,
             pickReplacement: TargetPicker.pickReplacement,
-            pickExportDestination: ExportDestinationPicker.pick
+            pickExportDestination: ExportDestinationPicker.pick,
+            pickImportSource: ImportSourcePicker.pick
         ))
     }
 

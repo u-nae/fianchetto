@@ -282,6 +282,7 @@ struct BrowserHarness {
             pickTargets: { picker.pick() },
             pickReplacement: { picker.pickReplacement($0) },
             pickExportDestination: { await exportPicker.pick() },
+            pickImportSource: { await importPicker.pick() },
             now: { historyClock.now },
             calendar: { historyClock.calendar },
             locale: Locale(identifier: "ko_KR"),
