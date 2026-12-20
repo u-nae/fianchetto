@@ -1,0 +1,110 @@
+schema_version: "1.0"
+task_id: W24
+decision_id: export_request_outcome
+execution_format: table-v1
+# 내보내기 요청 하나(위치를 고른 뒤)에 대한 서비스의 판정. 위에서 아래로 처음 맞는 규칙(FIRST).
+# 순서: Board 읽기 → 기록 읽기(revision·참조·체크포인트) → 첨부 확인 → 쓰기. 읽기와 확인을 모두 마친 뒤에만 고른 위치에 쓴다.
+# board_state는 입력으로 두되 어떤 규칙도 읽지 않는다. 보관된 Board도 내보낸다(PRD §6-C, 0009). archived 행이 active 행과 같은
+# outcome을 받는 것을 벡터로 증명한다(W22의 revision_currency와 같은 쓰임).
+# 묶음 폴더 이름이 이미 있는 경우는 판정이 아니다. 새 이름을 골라 쓴다(feature의 이름 규칙).
+hit_policy: FIRST
+ordered_rules: true
+inputs:
+  - name: project
+    type: string
+    # found: Board ID의 Project를 읽었다. damaged: 레코드는 있지만 저장된 값이 형태 규칙을 어겨 읽을 수 없다(출처 칸이 일부만
+    # 채워졌거나 출처 종류를 해석할 수 없다, 0005. 저장소의 '손상된 레코드' 읽기 결과). not_found: 저장소에 없다.
+    # read_failed: 저장소 읽기 자체가 실패했다(저장소를 쓸 수 없음).
+    allowed_values: [found, damaged, not_found, read_failed]
+    blank_means: any
+  - name: board_state
+    type: string
+    # archived: Project.archivedAt이 있다(0005). 어떤 규칙도 읽지 않는다.
+    allowed_values: [active, archived]
+    blank_means: any
+  - name: records
+    type: string
+    # readable: 아래 unreadable·read_failed의 어느 경우도 아니다.
+    # unreadable(Q-W24-1, 하나라도 있으면): 해석할 수 없는 구성 기록, 지원하지 않는 버전의 구성 기록, 원인 문자열을 해석할 수 없는
+    # revision, 종류 값을 해석할 수 없는 참조, 어느 revision이든 쓰였는데 저장소에 없는 참조 레코드, 이 Board의 revision이 아닌 ID를
+    # 가리키는 현재 revision 포인터, 이 Board의 revision이 아닌 ID에 연결된 체크포인트. 저장소의 '손상된 레코드'·'구성 기록 해석 실패'
+    # 읽기 결과와 묶음 안 관계 확인 실패가 모두 여기에 든다.
+    # read_failed: revision·체크포인트·참조를 읽는 저장소 호출 자체가 실패했다(저장소를 쓸 수 없음).
+    allowed_values: [readable, unreadable, read_failed]
+    blank_means: any
+  - name: attachments
+    type: string
+    # available: 첨부가 없거나, 모든 첨부 파일이 첨부 저장 폴더 안에 있고 크기가 기록과 같고 형식이 PNG/JPEG다.
+    # unavailable: 파일 없음, 크기 불일치, 저장 폴더 밖 경로, 허용하지 않는 형식이 하나라도 있다(Q-W24-1).
+    # check_failed: 파일이 있는지·크기가 얼마인지 확인하는 호출이 실패해 상태를 알 수 없다.
+    allowed_values: [available, unavailable, check_failed]
+    blank_means: any
+  - name: destination_write
+    type: string
+    # written: 묶음을 끝까지 쓰고 최종 이름으로 옮겼다.
+    # attachment_read_failed: 확인은 통과했지만 복사할 때 첨부 저장 폴더의 원본을 읽지 못했다(고른 위치의 문제가 아니다).
+    # write_failed: 고른 위치에서 폴더 만들기·첨부 쓰기·manifest 쓰기·최종 이름으로 옮기기 중 하나가 실패했다.
+    allowed_values: [written, attachment_read_failed, write_failed]
+    blank_means: any
+outputs:
+  - name: outcome
+    type: string
+    # rejected_project_not_found: Board 없음. failed_read: 저장소나 첨부 원본을 읽지 못함(다시 시도할 수 있다).
+    # rejected_unreadable_record: 읽을 수 없는 기록이 있다. rejected_attachment_unavailable: 옮길 수 없는 첨부가 있다.
+    # failed_write: 쓰기 실패, 고른 위치에 아무것도 남기지 않았다. exported: 묶음 하나가 완성됐다.
+    allowed_values: [rejected_project_not_found, failed_read, rejected_unreadable_record, rejected_attachment_unavailable, failed_write, exported]
+rules:
+  - rule_id: R1
+    when: {project: not_found}
+    then: {outcome: rejected_project_not_found}
+  - rule_id: R2
+    when: {project: read_failed}
+    then: {outcome: failed_read}
+  - rule_id: R3
+    when: {project: damaged}
+    then: {outcome: rejected_unreadable_record}
+  - rule_id: R4
+    when: {records: read_failed}
+    then: {outcome: failed_read}
+  - rule_id: R5
+    when: {records: unreadable}
+    then: {outcome: rejected_unreadable_record}
+  - rule_id: R6
+    when: {attachments: check_failed}
+    then: {outcome: failed_read}
+  - rule_id: R7
+    when: {attachments: unavailable}
+    then: {outcome: rejected_attachment_unavailable}
+  - rule_id: R8
+    when: {destination_write: attachment_read_failed}
+    then: {outcome: failed_read}
+  - rule_id: R9
+    when: {destination_write: write_failed}
+    then: {outcome: failed_write}
+  - rule_id: R10
+    when: {destination_write: written}
+    then: {outcome: exported}
+default_rule: null
+gap_analysis:
+  - >-
+    입력 4 × 2 × 3 × 3 × 3 = 216 조합. project가 found가 아닌 162 조합은 R1~R3이 값마다 54 조합씩 가져간다. found 54 조합 중 records
+    read_failed 18 조합은 R4, unreadable 18 조합은 R5. 남은 readable 18 조합 중 attachments check_failed 6 조합은 R6, unavailable 6 조합은
+    R7. 남은 available 6 조합은 destination_write 값마다 2 조합씩 R8·R9·R10. 빈 칸이 있는지는 check-decision이 계산한다.
+overlap_analysis:
+  - >-
+    R1~R3은 project 값이 서로 달라 겹치지 않고, R4~R10과 겹치는 행에서는 FIRST로 R1~R3이 이긴다. Board를 읽지 못하면 기록·첨부·쓰기를
+    판정할 수 없다. 손상된 Project 레코드는 읽을 수 없는 기록이므로 rejected_unreadable_record다(Q-W24-1).
+  - >-
+    R4·R5는 records 값이 서로 달라 겹치지 않고, R6~R10과 겹치는 행에서는 R4·R5가 이긴다. 기록을 다 읽기 전에는 첨부 목록을 알 수 없다.
+  - >-
+    R6·R7은 attachments 값이 서로 달라 겹치지 않고, R8~R10과 겹치는 행에서는 R6·R7이 이긴다. 읽기와 확인을 모두 마친 뒤에만 고른 위치에
+    쓰므로 거부된 요청은 쓰기를 시작하지 않는다(PRD §6-I, Q-W24-1).
+  - >-
+    R8·R9·R10은 destination_write 값이 서로 달라 겹치지 않는다. R10은 board_state를 읽지 않으므로 archived 행도 exported다(PRD §6-C, 0009).
+source_locators:
+  - docs/PRD.md#i-내보내기가져오기
+  - docs/PRD.md#c-배치와-제거
+  - docs/PRD.md#7-기록-정책과-저장-안정성
+  - docs/decisions/0001-sandbox-file-access.md
+  - docs/decisions/0005-provenance-and-archive-fields.md
+  - docs/decisions/0009-archived-board-read-only.md

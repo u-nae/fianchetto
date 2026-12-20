@@ -1,0 +1,19 @@
+schema_version: "1.0"
+run_id: t-w24-6be5faaf
+decisions:
+  - question_id: Q-W24-1
+    task_id: W24
+    question: "읽을 수 없는 기록이 하나라도 있는 Board의 내보내기를 어떻게 처리하는가?"
+    recommended_default: A
+    answer: "A: 전체 거부"
+    followed_recommendation: true
+    answer_source: AskUserQuestion
+    answered_at: 2026-12-20T07:14:00.000Z
+  - question_id: Q-W24-2
+    task_id: W24
+    question: "묶음의 참조 항목에 접근 정보(북마크 데이터)를 넣는가?"
+    recommended_default: A
+    answer: "A: 넣지 않음"
+    followed_recommendation: true
+    answer_source: AskUserQuestion
+    answered_at: 2026-12-20T07:14:00.000Z

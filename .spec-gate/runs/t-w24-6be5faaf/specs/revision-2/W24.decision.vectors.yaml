@@ -1,0 +1,3966 @@
+schema_version: "1.0"
+decision_id: export_request_outcome
+table: .spec-gate/runs/t-w24-6be5faaf/specs/revision-2/W24.decision.yaml
+table_fingerprint: 6bbc9f4e5f7a3b128e910a40ab0f6deb1e2e3cee1bf6be9e8e7b141931c103e7
+cells_total: 216
+rules:
+  - rule_id: R1
+    obligation_id: W24-export_request_outcome-R1
+    wins:
+      - inputs: &a207
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a179
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a193
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a157
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a158
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a159
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a127
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a128
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a129
+          project: not_found
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a73
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a74
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a75
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a76
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a77
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a78
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a79
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a80
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a81
+          project: not_found
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a19
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a20
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a21
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a22
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a23
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a24
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a25
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a26
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a27
+          project: not_found
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a208
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a180
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a194
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a160
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a161
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a162
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a130
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a131
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a132
+          project: not_found
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a82
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a83
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a84
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a85
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a86
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a87
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a88
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a89
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a90
+          project: not_found
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a28
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a29
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a30
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a31
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a32
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a33
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a34
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a35
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_project_not_found
+      - inputs: &a36
+          project: not_found
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_project_not_found
+    shadowed: []
+  - rule_id: R2
+    obligation_id: W24-export_request_outcome-R2
+    wins:
+      - inputs: &a209
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a181
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a195
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a163
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a164
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a165
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a133
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a134
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a135
+          project: read_failed
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a91
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a92
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a93
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a94
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a95
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a96
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a97
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a98
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a99
+          project: read_failed
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a37
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a38
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a39
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a40
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a41
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a42
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a43
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a44
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a45
+          project: read_failed
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a210
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a182
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a196
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a166
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a167
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a168
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a136
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a137
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a138
+          project: read_failed
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a100
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a101
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a102
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a103
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a104
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a105
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a106
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a107
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a108
+          project: read_failed
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a46
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a47
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a48
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a49
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a50
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a51
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a52
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a53
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a54
+          project: read_failed
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+    shadowed: []
+  - rule_id: R3
+    obligation_id: W24-export_request_outcome-R3
+    wins:
+      - inputs: &a205
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a177
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a191
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a151
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a152
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a153
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a121
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a122
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a123
+          project: damaged
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a55
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a56
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a57
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a58
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a59
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a60
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a61
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a62
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a63
+          project: damaged
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a1
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a2
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a3
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a4
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a5
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a6
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a7
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a8
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a9
+          project: damaged
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a206
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a178
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a192
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a154
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a155
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a156
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a124
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a125
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a126
+          project: damaged
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a64
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a65
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a66
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a67
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a68
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a69
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a70
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a71
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a72
+          project: damaged
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a10
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a11
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a12
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a13
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a14
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a15
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a16
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a17
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a18
+          project: damaged
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+    shadowed: []
+  - rule_id: R4
+    obligation_id: W24-export_request_outcome-R4
+    wins:
+      - inputs: &a200
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a172
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a186
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a142
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a143
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a144
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a112
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a113
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a114
+          project: found
+          board_state: active
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a204
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a176
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a190
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a148
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a149
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a150
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a118
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a119
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a120
+          project: found
+          board_state: archived
+          records: read_failed
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+    shadowed:
+      - inputs: *a1
+        winner: R3
+      - inputs: *a2
+        winner: R3
+      - inputs: *a3
+        winner: R3
+      - inputs: *a4
+        winner: R3
+      - inputs: *a5
+        winner: R3
+      - inputs: *a6
+        winner: R3
+      - inputs: *a7
+        winner: R3
+      - inputs: *a8
+        winner: R3
+      - inputs: *a9
+        winner: R3
+      - inputs: *a10
+        winner: R3
+      - inputs: *a11
+        winner: R3
+      - inputs: *a12
+        winner: R3
+      - inputs: *a13
+        winner: R3
+      - inputs: *a14
+        winner: R3
+      - inputs: *a15
+        winner: R3
+      - inputs: *a16
+        winner: R3
+      - inputs: *a17
+        winner: R3
+      - inputs: *a18
+        winner: R3
+      - inputs: *a19
+        winner: R1
+      - inputs: *a20
+        winner: R1
+      - inputs: *a21
+        winner: R1
+      - inputs: *a22
+        winner: R1
+      - inputs: *a23
+        winner: R1
+      - inputs: *a24
+        winner: R1
+      - inputs: *a25
+        winner: R1
+      - inputs: *a26
+        winner: R1
+      - inputs: *a27
+        winner: R1
+      - inputs: *a28
+        winner: R1
+      - inputs: *a29
+        winner: R1
+      - inputs: *a30
+        winner: R1
+      - inputs: *a31
+        winner: R1
+      - inputs: *a32
+        winner: R1
+      - inputs: *a33
+        winner: R1
+      - inputs: *a34
+        winner: R1
+      - inputs: *a35
+        winner: R1
+      - inputs: *a36
+        winner: R1
+      - inputs: *a37
+        winner: R2
+      - inputs: *a38
+        winner: R2
+      - inputs: *a39
+        winner: R2
+      - inputs: *a40
+        winner: R2
+      - inputs: *a41
+        winner: R2
+      - inputs: *a42
+        winner: R2
+      - inputs: *a43
+        winner: R2
+      - inputs: *a44
+        winner: R2
+      - inputs: *a45
+        winner: R2
+      - inputs: *a46
+        winner: R2
+      - inputs: *a47
+        winner: R2
+      - inputs: *a48
+        winner: R2
+      - inputs: *a49
+        winner: R2
+      - inputs: *a50
+        winner: R2
+      - inputs: *a51
+        winner: R2
+      - inputs: *a52
+        winner: R2
+      - inputs: *a53
+        winner: R2
+      - inputs: *a54
+        winner: R2
+  - rule_id: R5
+    obligation_id: W24-export_request_outcome-R5
+    wins:
+      - inputs: &a199
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a171
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a185
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a139
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a140
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a141
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a109
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a110
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a111
+          project: found
+          board_state: active
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a203
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a175
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a189
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a145
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a146
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a147
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a115
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a116
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_unreadable_record
+      - inputs: &a117
+          project: found
+          board_state: archived
+          records: unreadable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: rejected_unreadable_record
+    shadowed:
+      - inputs: *a55
+        winner: R3
+      - inputs: *a56
+        winner: R3
+      - inputs: *a57
+        winner: R3
+      - inputs: *a58
+        winner: R3
+      - inputs: *a59
+        winner: R3
+      - inputs: *a60
+        winner: R3
+      - inputs: *a61
+        winner: R3
+      - inputs: *a62
+        winner: R3
+      - inputs: *a63
+        winner: R3
+      - inputs: *a64
+        winner: R3
+      - inputs: *a65
+        winner: R3
+      - inputs: *a66
+        winner: R3
+      - inputs: *a67
+        winner: R3
+      - inputs: *a68
+        winner: R3
+      - inputs: *a69
+        winner: R3
+      - inputs: *a70
+        winner: R3
+      - inputs: *a71
+        winner: R3
+      - inputs: *a72
+        winner: R3
+      - inputs: *a73
+        winner: R1
+      - inputs: *a74
+        winner: R1
+      - inputs: *a75
+        winner: R1
+      - inputs: *a76
+        winner: R1
+      - inputs: *a77
+        winner: R1
+      - inputs: *a78
+        winner: R1
+      - inputs: *a79
+        winner: R1
+      - inputs: *a80
+        winner: R1
+      - inputs: *a81
+        winner: R1
+      - inputs: *a82
+        winner: R1
+      - inputs: *a83
+        winner: R1
+      - inputs: *a84
+        winner: R1
+      - inputs: *a85
+        winner: R1
+      - inputs: *a86
+        winner: R1
+      - inputs: *a87
+        winner: R1
+      - inputs: *a88
+        winner: R1
+      - inputs: *a89
+        winner: R1
+      - inputs: *a90
+        winner: R1
+      - inputs: *a91
+        winner: R2
+      - inputs: *a92
+        winner: R2
+      - inputs: *a93
+        winner: R2
+      - inputs: *a94
+        winner: R2
+      - inputs: *a95
+        winner: R2
+      - inputs: *a96
+        winner: R2
+      - inputs: *a97
+        winner: R2
+      - inputs: *a98
+        winner: R2
+      - inputs: *a99
+        winner: R2
+      - inputs: *a100
+        winner: R2
+      - inputs: *a101
+        winner: R2
+      - inputs: *a102
+        winner: R2
+      - inputs: *a103
+        winner: R2
+      - inputs: *a104
+        winner: R2
+      - inputs: *a105
+        winner: R2
+      - inputs: *a106
+        winner: R2
+      - inputs: *a107
+        winner: R2
+      - inputs: *a108
+        winner: R2
+  - rule_id: R6
+    obligation_id: W24-export_request_outcome-R6
+    wins:
+      - inputs: &a198
+          project: found
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a170
+          project: found
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a184
+          project: found
+          board_state: active
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a202
+          project: found
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: written
+        expected:
+          outcome: failed_read
+      - inputs: &a174
+          project: found
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a188
+          project: found
+          board_state: archived
+          records: readable
+          attachments: check_failed
+          destination_write: write_failed
+        expected:
+          outcome: failed_read
+    shadowed:
+      - inputs: *a109
+        winner: R5
+      - inputs: *a110
+        winner: R5
+      - inputs: *a111
+        winner: R5
+      - inputs: *a112
+        winner: R4
+      - inputs: *a113
+        winner: R4
+      - inputs: *a114
+        winner: R4
+      - inputs: *a115
+        winner: R5
+      - inputs: *a116
+        winner: R5
+      - inputs: *a117
+        winner: R5
+      - inputs: *a118
+        winner: R4
+      - inputs: *a119
+        winner: R4
+      - inputs: *a120
+        winner: R4
+      - inputs: *a121
+        winner: R3
+      - inputs: *a122
+        winner: R3
+      - inputs: *a123
+        winner: R3
+      - inputs: *a61
+        winner: R3
+      - inputs: *a62
+        winner: R3
+      - inputs: *a63
+        winner: R3
+      - inputs: *a7
+        winner: R3
+      - inputs: *a8
+        winner: R3
+      - inputs: *a9
+        winner: R3
+      - inputs: *a124
+        winner: R3
+      - inputs: *a125
+        winner: R3
+      - inputs: *a126
+        winner: R3
+      - inputs: *a70
+        winner: R3
+      - inputs: *a71
+        winner: R3
+      - inputs: *a72
+        winner: R3
+      - inputs: *a16
+        winner: R3
+      - inputs: *a17
+        winner: R3
+      - inputs: *a18
+        winner: R3
+      - inputs: *a127
+        winner: R1
+      - inputs: *a128
+        winner: R1
+      - inputs: *a129
+        winner: R1
+      - inputs: *a79
+        winner: R1
+      - inputs: *a80
+        winner: R1
+      - inputs: *a81
+        winner: R1
+      - inputs: *a25
+        winner: R1
+      - inputs: *a26
+        winner: R1
+      - inputs: *a27
+        winner: R1
+      - inputs: *a130
+        winner: R1
+      - inputs: *a131
+        winner: R1
+      - inputs: *a132
+        winner: R1
+      - inputs: *a88
+        winner: R1
+      - inputs: *a89
+        winner: R1
+      - inputs: *a90
+        winner: R1
+      - inputs: *a34
+        winner: R1
+      - inputs: *a35
+        winner: R1
+      - inputs: *a36
+        winner: R1
+      - inputs: *a133
+        winner: R2
+      - inputs: *a134
+        winner: R2
+      - inputs: *a135
+        winner: R2
+      - inputs: *a97
+        winner: R2
+      - inputs: *a98
+        winner: R2
+      - inputs: *a99
+        winner: R2
+      - inputs: *a43
+        winner: R2
+      - inputs: *a44
+        winner: R2
+      - inputs: *a45
+        winner: R2
+      - inputs: *a136
+        winner: R2
+      - inputs: *a137
+        winner: R2
+      - inputs: *a138
+        winner: R2
+      - inputs: *a106
+        winner: R2
+      - inputs: *a107
+        winner: R2
+      - inputs: *a108
+        winner: R2
+      - inputs: *a52
+        winner: R2
+      - inputs: *a53
+        winner: R2
+      - inputs: *a54
+        winner: R2
+  - rule_id: R7
+    obligation_id: W24-export_request_outcome-R7
+    wins:
+      - inputs: &a197
+          project: found
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a169
+          project: found
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a183
+          project: found
+          board_state: active
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a201
+          project: found
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: written
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a173
+          project: found
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: attachment_read_failed
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a187
+          project: found
+          board_state: archived
+          records: readable
+          attachments: unavailable
+          destination_write: write_failed
+        expected:
+          outcome: rejected_attachment_unavailable
+    shadowed:
+      - inputs: *a139
+        winner: R5
+      - inputs: *a140
+        winner: R5
+      - inputs: *a141
+        winner: R5
+      - inputs: *a142
+        winner: R4
+      - inputs: *a143
+        winner: R4
+      - inputs: *a144
+        winner: R4
+      - inputs: *a145
+        winner: R5
+      - inputs: *a146
+        winner: R5
+      - inputs: *a147
+        winner: R5
+      - inputs: *a148
+        winner: R4
+      - inputs: *a149
+        winner: R4
+      - inputs: *a150
+        winner: R4
+      - inputs: *a151
+        winner: R3
+      - inputs: *a152
+        winner: R3
+      - inputs: *a153
+        winner: R3
+      - inputs: *a58
+        winner: R3
+      - inputs: *a59
+        winner: R3
+      - inputs: *a60
+        winner: R3
+      - inputs: *a4
+        winner: R3
+      - inputs: *a5
+        winner: R3
+      - inputs: *a6
+        winner: R3
+      - inputs: *a154
+        winner: R3
+      - inputs: *a155
+        winner: R3
+      - inputs: *a156
+        winner: R3
+      - inputs: *a67
+        winner: R3
+      - inputs: *a68
+        winner: R3
+      - inputs: *a69
+        winner: R3
+      - inputs: *a13
+        winner: R3
+      - inputs: *a14
+        winner: R3
+      - inputs: *a15
+        winner: R3
+      - inputs: *a157
+        winner: R1
+      - inputs: *a158
+        winner: R1
+      - inputs: *a159
+        winner: R1
+      - inputs: *a76
+        winner: R1
+      - inputs: *a77
+        winner: R1
+      - inputs: *a78
+        winner: R1
+      - inputs: *a22
+        winner: R1
+      - inputs: *a23
+        winner: R1
+      - inputs: *a24
+        winner: R1
+      - inputs: *a160
+        winner: R1
+      - inputs: *a161
+        winner: R1
+      - inputs: *a162
+        winner: R1
+      - inputs: *a85
+        winner: R1
+      - inputs: *a86
+        winner: R1
+      - inputs: *a87
+        winner: R1
+      - inputs: *a31
+        winner: R1
+      - inputs: *a32
+        winner: R1
+      - inputs: *a33
+        winner: R1
+      - inputs: *a163
+        winner: R2
+      - inputs: *a164
+        winner: R2
+      - inputs: *a165
+        winner: R2
+      - inputs: *a94
+        winner: R2
+      - inputs: *a95
+        winner: R2
+      - inputs: *a96
+        winner: R2
+      - inputs: *a40
+        winner: R2
+      - inputs: *a41
+        winner: R2
+      - inputs: *a42
+        winner: R2
+      - inputs: *a166
+        winner: R2
+      - inputs: *a167
+        winner: R2
+      - inputs: *a168
+        winner: R2
+      - inputs: *a103
+        winner: R2
+      - inputs: *a104
+        winner: R2
+      - inputs: *a105
+        winner: R2
+      - inputs: *a49
+        winner: R2
+      - inputs: *a50
+        winner: R2
+      - inputs: *a51
+        winner: R2
+  - rule_id: R8
+    obligation_id: W24-export_request_outcome-R8
+    wins:
+      - inputs:
+          project: found
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs:
+          project: found
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: attachment_read_failed
+        expected:
+          outcome: failed_read
+    shadowed:
+      - inputs: *a169
+        winner: R7
+      - inputs: *a170
+        winner: R6
+      - inputs: *a171
+        winner: R5
+      - inputs: *a140
+        winner: R5
+      - inputs: *a110
+        winner: R5
+      - inputs: *a172
+        winner: R4
+      - inputs: *a143
+        winner: R4
+      - inputs: *a113
+        winner: R4
+      - inputs: *a173
+        winner: R7
+      - inputs: *a174
+        winner: R6
+      - inputs: *a175
+        winner: R5
+      - inputs: *a146
+        winner: R5
+      - inputs: *a116
+        winner: R5
+      - inputs: *a176
+        winner: R4
+      - inputs: *a149
+        winner: R4
+      - inputs: *a119
+        winner: R4
+      - inputs: *a177
+        winner: R3
+      - inputs: *a152
+        winner: R3
+      - inputs: *a122
+        winner: R3
+      - inputs: *a56
+        winner: R3
+      - inputs: *a59
+        winner: R3
+      - inputs: *a62
+        winner: R3
+      - inputs: *a2
+        winner: R3
+      - inputs: *a5
+        winner: R3
+      - inputs: *a8
+        winner: R3
+      - inputs: *a178
+        winner: R3
+      - inputs: *a155
+        winner: R3
+      - inputs: *a125
+        winner: R3
+      - inputs: *a65
+        winner: R3
+      - inputs: *a68
+        winner: R3
+      - inputs: *a71
+        winner: R3
+      - inputs: *a11
+        winner: R3
+      - inputs: *a14
+        winner: R3
+      - inputs: *a17
+        winner: R3
+      - inputs: *a179
+        winner: R1
+      - inputs: *a158
+        winner: R1
+      - inputs: *a128
+        winner: R1
+      - inputs: *a74
+        winner: R1
+      - inputs: *a77
+        winner: R1
+      - inputs: *a80
+        winner: R1
+      - inputs: *a20
+        winner: R1
+      - inputs: *a23
+        winner: R1
+      - inputs: *a26
+        winner: R1
+      - inputs: *a180
+        winner: R1
+      - inputs: *a161
+        winner: R1
+      - inputs: *a131
+        winner: R1
+      - inputs: *a83
+        winner: R1
+      - inputs: *a86
+        winner: R1
+      - inputs: *a89
+        winner: R1
+      - inputs: *a29
+        winner: R1
+      - inputs: *a32
+        winner: R1
+      - inputs: *a35
+        winner: R1
+      - inputs: *a181
+        winner: R2
+      - inputs: *a164
+        winner: R2
+      - inputs: *a134
+        winner: R2
+      - inputs: *a92
+        winner: R2
+      - inputs: *a95
+        winner: R2
+      - inputs: *a98
+        winner: R2
+      - inputs: *a38
+        winner: R2
+      - inputs: *a41
+        winner: R2
+      - inputs: *a44
+        winner: R2
+      - inputs: *a182
+        winner: R2
+      - inputs: *a167
+        winner: R2
+      - inputs: *a137
+        winner: R2
+      - inputs: *a101
+        winner: R2
+      - inputs: *a104
+        winner: R2
+      - inputs: *a107
+        winner: R2
+      - inputs: *a47
+        winner: R2
+      - inputs: *a50
+        winner: R2
+      - inputs: *a53
+        winner: R2
+  - rule_id: R9
+    obligation_id: W24-export_request_outcome-R9
+    wins:
+      - inputs:
+          project: found
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_write
+      - inputs:
+          project: found
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: write_failed
+        expected:
+          outcome: failed_write
+    shadowed:
+      - inputs: *a183
+        winner: R7
+      - inputs: *a184
+        winner: R6
+      - inputs: *a185
+        winner: R5
+      - inputs: *a141
+        winner: R5
+      - inputs: *a111
+        winner: R5
+      - inputs: *a186
+        winner: R4
+      - inputs: *a144
+        winner: R4
+      - inputs: *a114
+        winner: R4
+      - inputs: *a187
+        winner: R7
+      - inputs: *a188
+        winner: R6
+      - inputs: *a189
+        winner: R5
+      - inputs: *a147
+        winner: R5
+      - inputs: *a117
+        winner: R5
+      - inputs: *a190
+        winner: R4
+      - inputs: *a150
+        winner: R4
+      - inputs: *a120
+        winner: R4
+      - inputs: *a191
+        winner: R3
+      - inputs: *a153
+        winner: R3
+      - inputs: *a123
+        winner: R3
+      - inputs: *a57
+        winner: R3
+      - inputs: *a60
+        winner: R3
+      - inputs: *a63
+        winner: R3
+      - inputs: *a3
+        winner: R3
+      - inputs: *a6
+        winner: R3
+      - inputs: *a9
+        winner: R3
+      - inputs: *a192
+        winner: R3
+      - inputs: *a156
+        winner: R3
+      - inputs: *a126
+        winner: R3
+      - inputs: *a66
+        winner: R3
+      - inputs: *a69
+        winner: R3
+      - inputs: *a72
+        winner: R3
+      - inputs: *a12
+        winner: R3
+      - inputs: *a15
+        winner: R3
+      - inputs: *a18
+        winner: R3
+      - inputs: *a193
+        winner: R1
+      - inputs: *a159
+        winner: R1
+      - inputs: *a129
+        winner: R1
+      - inputs: *a75
+        winner: R1
+      - inputs: *a78
+        winner: R1
+      - inputs: *a81
+        winner: R1
+      - inputs: *a21
+        winner: R1
+      - inputs: *a24
+        winner: R1
+      - inputs: *a27
+        winner: R1
+      - inputs: *a194
+        winner: R1
+      - inputs: *a162
+        winner: R1
+      - inputs: *a132
+        winner: R1
+      - inputs: *a84
+        winner: R1
+      - inputs: *a87
+        winner: R1
+      - inputs: *a90
+        winner: R1
+      - inputs: *a30
+        winner: R1
+      - inputs: *a33
+        winner: R1
+      - inputs: *a36
+        winner: R1
+      - inputs: *a195
+        winner: R2
+      - inputs: *a165
+        winner: R2
+      - inputs: *a135
+        winner: R2
+      - inputs: *a93
+        winner: R2
+      - inputs: *a96
+        winner: R2
+      - inputs: *a99
+        winner: R2
+      - inputs: *a39
+        winner: R2
+      - inputs: *a42
+        winner: R2
+      - inputs: *a45
+        winner: R2
+      - inputs: *a196
+        winner: R2
+      - inputs: *a168
+        winner: R2
+      - inputs: *a138
+        winner: R2
+      - inputs: *a102
+        winner: R2
+      - inputs: *a105
+        winner: R2
+      - inputs: *a108
+        winner: R2
+      - inputs: *a48
+        winner: R2
+      - inputs: *a51
+        winner: R2
+      - inputs: *a54
+        winner: R2
+  - rule_id: R10
+    obligation_id: W24-export_request_outcome-R10
+    wins:
+      - inputs:
+          project: found
+          board_state: active
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: exported
+      - inputs:
+          project: found
+          board_state: archived
+          records: readable
+          attachments: available
+          destination_write: written
+        expected:
+          outcome: exported
+    shadowed:
+      - inputs: *a197
+        winner: R7
+      - inputs: *a198
+        winner: R6
+      - inputs: *a199
+        winner: R5
+      - inputs: *a139
+        winner: R5
+      - inputs: *a109
+        winner: R5
+      - inputs: *a200
+        winner: R4
+      - inputs: *a142
+        winner: R4
+      - inputs: *a112
+        winner: R4
+      - inputs: *a201
+        winner: R7
+      - inputs: *a202
+        winner: R6
+      - inputs: *a203
+        winner: R5
+      - inputs: *a145
+        winner: R5
+      - inputs: *a115
+        winner: R5
+      - inputs: *a204
+        winner: R4
+      - inputs: *a148
+        winner: R4
+      - inputs: *a118
+        winner: R4
+      - inputs: *a205
+        winner: R3
+      - inputs: *a151
+        winner: R3
+      - inputs: *a121
+        winner: R3
+      - inputs: *a55
+        winner: R3
+      - inputs: *a58
+        winner: R3
+      - inputs: *a61
+        winner: R3
+      - inputs: *a1
+        winner: R3
+      - inputs: *a4
+        winner: R3
+      - inputs: *a7
+        winner: R3
+      - inputs: *a206
+        winner: R3
+      - inputs: *a154
+        winner: R3
+      - inputs: *a124
+        winner: R3
+      - inputs: *a64
+        winner: R3
+      - inputs: *a67
+        winner: R3
+      - inputs: *a70
+        winner: R3
+      - inputs: *a10
+        winner: R3
+      - inputs: *a13
+        winner: R3
+      - inputs: *a16
+        winner: R3
+      - inputs: *a207
+        winner: R1
+      - inputs: *a157
+        winner: R1
+      - inputs: *a127
+        winner: R1
+      - inputs: *a73
+        winner: R1
+      - inputs: *a76
+        winner: R1
+      - inputs: *a79
+        winner: R1
+      - inputs: *a19
+        winner: R1
+      - inputs: *a22
+        winner: R1
+      - inputs: *a25
+        winner: R1
+      - inputs: *a208
+        winner: R1
+      - inputs: *a160
+        winner: R1
+      - inputs: *a130
+        winner: R1
+      - inputs: *a82
+        winner: R1
+      - inputs: *a85
+        winner: R1
+      - inputs: *a88
+        winner: R1
+      - inputs: *a28
+        winner: R1
+      - inputs: *a31
+        winner: R1
+      - inputs: *a34
+        winner: R1
+      - inputs: *a209
+        winner: R2
+      - inputs: *a163
+        winner: R2
+      - inputs: *a133
+        winner: R2
+      - inputs: *a91
+        winner: R2
+      - inputs: *a94
+        winner: R2
+      - inputs: *a97
+        winner: R2
+      - inputs: *a37
+        winner: R2
+      - inputs: *a40
+        winner: R2
+      - inputs: *a43
+        winner: R2
+      - inputs: *a210
+        winner: R2
+      - inputs: *a166
+        winner: R2
+      - inputs: *a136
+        winner: R2
+      - inputs: *a100
+        winner: R2
+      - inputs: *a103
+        winner: R2
+      - inputs: *a106
+        winner: R2
+      - inputs: *a46
+        winner: R2
+      - inputs: *a49
+        winner: R2
+      - inputs: *a52
+        winner: R2
+gaps: []
+overlaps:
+  - inputs: *a197
+    rules:
+      - R7
+      - R10
+    winner: R7
+  - inputs: *a169
+    rules:
+      - R7
+      - R8
+    winner: R7
+  - inputs: *a183
+    rules:
+      - R7
+      - R9
+    winner: R7
+  - inputs: *a198
+    rules:
+      - R6
+      - R10
+    winner: R6
+  - inputs: *a170
+    rules:
+      - R6
+      - R8
+    winner: R6
+  - inputs: *a184
+    rules:
+      - R6
+      - R9
+    winner: R6
+  - inputs: *a199
+    rules:
+      - R5
+      - R10
+    winner: R5
+  - inputs: *a171
+    rules:
+      - R5
+      - R8
+    winner: R5
+  - inputs: *a185
+    rules:
+      - R5
+      - R9
+    winner: R5
+  - inputs: *a139
+    rules:
+      - R5
+      - R7
+      - R10
+    winner: R5
+  - inputs: *a140
+    rules:
+      - R5
+      - R7
+      - R8
+    winner: R5
+  - inputs: *a141
+    rules:
+      - R5
+      - R7
+      - R9
+    winner: R5
+  - inputs: *a109
+    rules:
+      - R5
+      - R6
+      - R10
+    winner: R5
+  - inputs: *a110
+    rules:
+      - R5
+      - R6
+      - R8
+    winner: R5
+  - inputs: *a111
+    rules:
+      - R5
+      - R6
+      - R9
+    winner: R5
+  - inputs: *a200
+    rules:
+      - R4
+      - R10
+    winner: R4
+  - inputs: *a172
+    rules:
+      - R4
+      - R8
+    winner: R4
+  - inputs: *a186
+    rules:
+      - R4
+      - R9
+    winner: R4
+  - inputs: *a142
+    rules:
+      - R4
+      - R7
+      - R10
+    winner: R4
+  - inputs: *a143
+    rules:
+      - R4
+      - R7
+      - R8
+    winner: R4
+  - inputs: *a144
+    rules:
+      - R4
+      - R7
+      - R9
+    winner: R4
+  - inputs: *a112
+    rules:
+      - R4
+      - R6
+      - R10
+    winner: R4
+  - inputs: *a113
+    rules:
+      - R4
+      - R6
+      - R8
+    winner: R4
+  - inputs: *a114
+    rules:
+      - R4
+      - R6
+      - R9
+    winner: R4
+  - inputs: *a201
+    rules:
+      - R7
+      - R10
+    winner: R7
+  - inputs: *a173
+    rules:
+      - R7
+      - R8
+    winner: R7
+  - inputs: *a187
+    rules:
+      - R7
+      - R9
+    winner: R7
+  - inputs: *a202
+    rules:
+      - R6
+      - R10
+    winner: R6
+  - inputs: *a174
+    rules:
+      - R6
+      - R8
+    winner: R6
+  - inputs: *a188
+    rules:
+      - R6
+      - R9
+    winner: R6
+  - inputs: *a203
+    rules:
+      - R5
+      - R10
+    winner: R5
+  - inputs: *a175
+    rules:
+      - R5
+      - R8
+    winner: R5
+  - inputs: *a189
+    rules:
+      - R5
+      - R9
+    winner: R5
+  - inputs: *a145
+    rules:
+      - R5
+      - R7
+      - R10
+    winner: R5
+  - inputs: *a146
+    rules:
+      - R5
+      - R7
+      - R8
+    winner: R5
+  - inputs: *a147
+    rules:
+      - R5
+      - R7
+      - R9
+    winner: R5
+  - inputs: *a115
+    rules:
+      - R5
+      - R6
+      - R10
+    winner: R5
+  - inputs: *a116
+    rules:
+      - R5
+      - R6
+      - R8
+    winner: R5
+  - inputs: *a117
+    rules:
+      - R5
+      - R6
+      - R9
+    winner: R5
+  - inputs: *a204
+    rules:
+      - R4
+      - R10
+    winner: R4
+  - inputs: *a176
+    rules:
+      - R4
+      - R8
+    winner: R4
+  - inputs: *a190
+    rules:
+      - R4
+      - R9
+    winner: R4
+  - inputs: *a148
+    rules:
+      - R4
+      - R7
+      - R10
+    winner: R4
+  - inputs: *a149
+    rules:
+      - R4
+      - R7
+      - R8
+    winner: R4
+  - inputs: *a150
+    rules:
+      - R4
+      - R7
+      - R9
+    winner: R4
+  - inputs: *a118
+    rules:
+      - R4
+      - R6
+      - R10
+    winner: R4
+  - inputs: *a119
+    rules:
+      - R4
+      - R6
+      - R8
+    winner: R4
+  - inputs: *a120
+    rules:
+      - R4
+      - R6
+      - R9
+    winner: R4
+  - inputs: *a205
+    rules:
+      - R3
+      - R10
+    winner: R3
+  - inputs: *a177
+    rules:
+      - R3
+      - R8
+    winner: R3
+  - inputs: *a191
+    rules:
+      - R3
+      - R9
+    winner: R3
+  - inputs: *a151
+    rules:
+      - R3
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a152
+    rules:
+      - R3
+      - R7
+      - R8
+    winner: R3
+  - inputs: *a153
+    rules:
+      - R3
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a121
+    rules:
+      - R3
+      - R6
+      - R10
+    winner: R3
+  - inputs: *a122
+    rules:
+      - R3
+      - R6
+      - R8
+    winner: R3
+  - inputs: *a123
+    rules:
+      - R3
+      - R6
+      - R9
+    winner: R3
+  - inputs: *a55
+    rules:
+      - R3
+      - R5
+      - R10
+    winner: R3
+  - inputs: *a56
+    rules:
+      - R3
+      - R5
+      - R8
+    winner: R3
+  - inputs: *a57
+    rules:
+      - R3
+      - R5
+      - R9
+    winner: R3
+  - inputs: *a58
+    rules:
+      - R3
+      - R5
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a59
+    rules:
+      - R3
+      - R5
+      - R7
+      - R8
+    winner: R3
+  - inputs: *a60
+    rules:
+      - R3
+      - R5
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a61
+    rules:
+      - R3
+      - R5
+      - R6
+      - R10
+    winner: R3
+  - inputs: *a62
+    rules:
+      - R3
+      - R5
+      - R6
+      - R8
+    winner: R3
+  - inputs: *a63
+    rules:
+      - R3
+      - R5
+      - R6
+      - R9
+    winner: R3
+  - inputs: *a1
+    rules:
+      - R3
+      - R4
+      - R10
+    winner: R3
+  - inputs: *a2
+    rules:
+      - R3
+      - R4
+      - R8
+    winner: R3
+  - inputs: *a3
+    rules:
+      - R3
+      - R4
+      - R9
+    winner: R3
+  - inputs: *a4
+    rules:
+      - R3
+      - R4
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a5
+    rules:
+      - R3
+      - R4
+      - R7
+      - R8
+    winner: R3
+  - inputs: *a6
+    rules:
+      - R3
+      - R4
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a7
+    rules:
+      - R3
+      - R4
+      - R6
+      - R10
+    winner: R3
+  - inputs: *a8
+    rules:
+      - R3
+      - R4
+      - R6
+      - R8
+    winner: R3
+  - inputs: *a9
+    rules:
+      - R3
+      - R4
+      - R6
+      - R9
+    winner: R3
+  - inputs: *a206
+    rules:
+      - R3
+      - R10
+    winner: R3
+  - inputs: *a178
+    rules:
+      - R3
+      - R8
+    winner: R3
+  - inputs: *a192
+    rules:
+      - R3
+      - R9
+    winner: R3
+  - inputs: *a154
+    rules:
+      - R3
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a155
+    rules:
+      - R3
+      - R7
+      - R8
+    winner: R3
+  - inputs: *a156
+    rules:
+      - R3
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a124
+    rules:
+      - R3
+      - R6
+      - R10
+    winner: R3
+  - inputs: *a125
+    rules:
+      - R3
+      - R6
+      - R8
+    winner: R3
+  - inputs: *a126
+    rules:
+      - R3
+      - R6
+      - R9
+    winner: R3
+  - inputs: *a64
+    rules:
+      - R3
+      - R5
+      - R10
+    winner: R3
+  - inputs: *a65
+    rules:
+      - R3
+      - R5
+      - R8
+    winner: R3
+  - inputs: *a66
+    rules:
+      - R3
+      - R5
+      - R9
+    winner: R3
+  - inputs: *a67
+    rules:
+      - R3
+      - R5
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a68
+    rules:
+      - R3
+      - R5
+      - R7
+      - R8
+    winner: R3
+  - inputs: *a69
+    rules:
+      - R3
+      - R5
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a70
+    rules:
+      - R3
+      - R5
+      - R6
+      - R10
+    winner: R3
+  - inputs: *a71
+    rules:
+      - R3
+      - R5
+      - R6
+      - R8
+    winner: R3
+  - inputs: *a72
+    rules:
+      - R3
+      - R5
+      - R6
+      - R9
+    winner: R3
+  - inputs: *a10
+    rules:
+      - R3
+      - R4
+      - R10
+    winner: R3
+  - inputs: *a11
+    rules:
+      - R3
+      - R4
+      - R8
+    winner: R3
+  - inputs: *a12
+    rules:
+      - R3
+      - R4
+      - R9
+    winner: R3
+  - inputs: *a13
+    rules:
+      - R3
+      - R4
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a14
+    rules:
+      - R3
+      - R4
+      - R7
+      - R8
+    winner: R3
+  - inputs: *a15
+    rules:
+      - R3
+      - R4
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a16
+    rules:
+      - R3
+      - R4
+      - R6
+      - R10
+    winner: R3
+  - inputs: *a17
+    rules:
+      - R3
+      - R4
+      - R6
+      - R8
+    winner: R3
+  - inputs: *a18
+    rules:
+      - R3
+      - R4
+      - R6
+      - R9
+    winner: R3
+  - inputs: *a207
+    rules:
+      - R1
+      - R10
+    winner: R1
+  - inputs: *a179
+    rules:
+      - R1
+      - R8
+    winner: R1
+  - inputs: *a193
+    rules:
+      - R1
+      - R9
+    winner: R1
+  - inputs: *a157
+    rules:
+      - R1
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a158
+    rules:
+      - R1
+      - R7
+      - R8
+    winner: R1
+  - inputs: *a159
+    rules:
+      - R1
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a127
+    rules:
+      - R1
+      - R6
+      - R10
+    winner: R1
+  - inputs: *a128
+    rules:
+      - R1
+      - R6
+      - R8
+    winner: R1
+  - inputs: *a129
+    rules:
+      - R1
+      - R6
+      - R9
+    winner: R1
+  - inputs: *a73
+    rules:
+      - R1
+      - R5
+      - R10
+    winner: R1
+  - inputs: *a74
+    rules:
+      - R1
+      - R5
+      - R8
+    winner: R1
+  - inputs: *a75
+    rules:
+      - R1
+      - R5
+      - R9
+    winner: R1
+  - inputs: *a76
+    rules:
+      - R1
+      - R5
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a77
+    rules:
+      - R1
+      - R5
+      - R7
+      - R8
+    winner: R1
+  - inputs: *a78
+    rules:
+      - R1
+      - R5
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a79
+    rules:
+      - R1
+      - R5
+      - R6
+      - R10
+    winner: R1
+  - inputs: *a80
+    rules:
+      - R1
+      - R5
+      - R6
+      - R8
+    winner: R1
+  - inputs: *a81
+    rules:
+      - R1
+      - R5
+      - R6
+      - R9
+    winner: R1
+  - inputs: *a19
+    rules:
+      - R1
+      - R4
+      - R10
+    winner: R1
+  - inputs: *a20
+    rules:
+      - R1
+      - R4
+      - R8
+    winner: R1
+  - inputs: *a21
+    rules:
+      - R1
+      - R4
+      - R9
+    winner: R1
+  - inputs: *a22
+    rules:
+      - R1
+      - R4
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a23
+    rules:
+      - R1
+      - R4
+      - R7
+      - R8
+    winner: R1
+  - inputs: *a24
+    rules:
+      - R1
+      - R4
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a25
+    rules:
+      - R1
+      - R4
+      - R6
+      - R10
+    winner: R1
+  - inputs: *a26
+    rules:
+      - R1
+      - R4
+      - R6
+      - R8
+    winner: R1
+  - inputs: *a27
+    rules:
+      - R1
+      - R4
+      - R6
+      - R9
+    winner: R1
+  - inputs: *a208
+    rules:
+      - R1
+      - R10
+    winner: R1
+  - inputs: *a180
+    rules:
+      - R1
+      - R8
+    winner: R1
+  - inputs: *a194
+    rules:
+      - R1
+      - R9
+    winner: R1
+  - inputs: *a160
+    rules:
+      - R1
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a161
+    rules:
+      - R1
+      - R7
+      - R8
+    winner: R1
+  - inputs: *a162
+    rules:
+      - R1
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a130
+    rules:
+      - R1
+      - R6
+      - R10
+    winner: R1
+  - inputs: *a131
+    rules:
+      - R1
+      - R6
+      - R8
+    winner: R1
+  - inputs: *a132
+    rules:
+      - R1
+      - R6
+      - R9
+    winner: R1
+  - inputs: *a82
+    rules:
+      - R1
+      - R5
+      - R10
+    winner: R1
+  - inputs: *a83
+    rules:
+      - R1
+      - R5
+      - R8
+    winner: R1
+  - inputs: *a84
+    rules:
+      - R1
+      - R5
+      - R9
+    winner: R1
+  - inputs: *a85
+    rules:
+      - R1
+      - R5
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a86
+    rules:
+      - R1
+      - R5
+      - R7
+      - R8
+    winner: R1
+  - inputs: *a87
+    rules:
+      - R1
+      - R5
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a88
+    rules:
+      - R1
+      - R5
+      - R6
+      - R10
+    winner: R1
+  - inputs: *a89
+    rules:
+      - R1
+      - R5
+      - R6
+      - R8
+    winner: R1
+  - inputs: *a90
+    rules:
+      - R1
+      - R5
+      - R6
+      - R9
+    winner: R1
+  - inputs: *a28
+    rules:
+      - R1
+      - R4
+      - R10
+    winner: R1
+  - inputs: *a29
+    rules:
+      - R1
+      - R4
+      - R8
+    winner: R1
+  - inputs: *a30
+    rules:
+      - R1
+      - R4
+      - R9
+    winner: R1
+  - inputs: *a31
+    rules:
+      - R1
+      - R4
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a32
+    rules:
+      - R1
+      - R4
+      - R7
+      - R8
+    winner: R1
+  - inputs: *a33
+    rules:
+      - R1
+      - R4
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a34
+    rules:
+      - R1
+      - R4
+      - R6
+      - R10
+    winner: R1
+  - inputs: *a35
+    rules:
+      - R1
+      - R4
+      - R6
+      - R8
+    winner: R1
+  - inputs: *a36
+    rules:
+      - R1
+      - R4
+      - R6
+      - R9
+    winner: R1
+  - inputs: *a209
+    rules:
+      - R2
+      - R10
+    winner: R2
+  - inputs: *a181
+    rules:
+      - R2
+      - R8
+    winner: R2
+  - inputs: *a195
+    rules:
+      - R2
+      - R9
+    winner: R2
+  - inputs: *a163
+    rules:
+      - R2
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a164
+    rules:
+      - R2
+      - R7
+      - R8
+    winner: R2
+  - inputs: *a165
+    rules:
+      - R2
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a133
+    rules:
+      - R2
+      - R6
+      - R10
+    winner: R2
+  - inputs: *a134
+    rules:
+      - R2
+      - R6
+      - R8
+    winner: R2
+  - inputs: *a135
+    rules:
+      - R2
+      - R6
+      - R9
+    winner: R2
+  - inputs: *a91
+    rules:
+      - R2
+      - R5
+      - R10
+    winner: R2
+  - inputs: *a92
+    rules:
+      - R2
+      - R5
+      - R8
+    winner: R2
+  - inputs: *a93
+    rules:
+      - R2
+      - R5
+      - R9
+    winner: R2
+  - inputs: *a94
+    rules:
+      - R2
+      - R5
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a95
+    rules:
+      - R2
+      - R5
+      - R7
+      - R8
+    winner: R2
+  - inputs: *a96
+    rules:
+      - R2
+      - R5
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a97
+    rules:
+      - R2
+      - R5
+      - R6
+      - R10
+    winner: R2
+  - inputs: *a98
+    rules:
+      - R2
+      - R5
+      - R6
+      - R8
+    winner: R2
+  - inputs: *a99
+    rules:
+      - R2
+      - R5
+      - R6
+      - R9
+    winner: R2
+  - inputs: *a37
+    rules:
+      - R2
+      - R4
+      - R10
+    winner: R2
+  - inputs: *a38
+    rules:
+      - R2
+      - R4
+      - R8
+    winner: R2
+  - inputs: *a39
+    rules:
+      - R2
+      - R4
+      - R9
+    winner: R2
+  - inputs: *a40
+    rules:
+      - R2
+      - R4
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a41
+    rules:
+      - R2
+      - R4
+      - R7
+      - R8
+    winner: R2
+  - inputs: *a42
+    rules:
+      - R2
+      - R4
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a43
+    rules:
+      - R2
+      - R4
+      - R6
+      - R10
+    winner: R2
+  - inputs: *a44
+    rules:
+      - R2
+      - R4
+      - R6
+      - R8
+    winner: R2
+  - inputs: *a45
+    rules:
+      - R2
+      - R4
+      - R6
+      - R9
+    winner: R2
+  - inputs: *a210
+    rules:
+      - R2
+      - R10
+    winner: R2
+  - inputs: *a182
+    rules:
+      - R2
+      - R8
+    winner: R2
+  - inputs: *a196
+    rules:
+      - R2
+      - R9
+    winner: R2
+  - inputs: *a166
+    rules:
+      - R2
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a167
+    rules:
+      - R2
+      - R7
+      - R8
+    winner: R2
+  - inputs: *a168
+    rules:
+      - R2
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a136
+    rules:
+      - R2
+      - R6
+      - R10
+    winner: R2
+  - inputs: *a137
+    rules:
+      - R2
+      - R6
+      - R8
+    winner: R2
+  - inputs: *a138
+    rules:
+      - R2
+      - R6
+      - R9
+    winner: R2
+  - inputs: *a100
+    rules:
+      - R2
+      - R5
+      - R10
+    winner: R2
+  - inputs: *a101
+    rules:
+      - R2
+      - R5
+      - R8
+    winner: R2
+  - inputs: *a102
+    rules:
+      - R2
+      - R5
+      - R9
+    winner: R2
+  - inputs: *a103
+    rules:
+      - R2
+      - R5
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a104
+    rules:
+      - R2
+      - R5
+      - R7
+      - R8
+    winner: R2
+  - inputs: *a105
+    rules:
+      - R2
+      - R5
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a106
+    rules:
+      - R2
+      - R5
+      - R6
+      - R10
+    winner: R2
+  - inputs: *a107
+    rules:
+      - R2
+      - R5
+      - R6
+      - R8
+    winner: R2
+  - inputs: *a108
+    rules:
+      - R2
+      - R5
+      - R6
+      - R9
+    winner: R2
+  - inputs: *a46
+    rules:
+      - R2
+      - R4
+      - R10
+    winner: R2
+  - inputs: *a47
+    rules:
+      - R2
+      - R4
+      - R8
+    winner: R2
+  - inputs: *a48
+    rules:
+      - R2
+      - R4
+      - R9
+    winner: R2
+  - inputs: *a49
+    rules:
+      - R2
+      - R4
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a50
+    rules:
+      - R2
+      - R4
+      - R7
+      - R8
+    winner: R2
+  - inputs: *a51
+    rules:
+      - R2
+      - R4
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a52
+    rules:
+      - R2
+      - R4
+      - R6
+      - R10
+    winner: R2
+  - inputs: *a53
+    rules:
+      - R2
+      - R4
+      - R6
+      - R8
+    winner: R2
+  - inputs: *a54
+    rules:
+      - R2
+      - R4
+      - R6
+      - R9
+    winner: R2
