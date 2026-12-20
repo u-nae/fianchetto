@@ -115,6 +115,13 @@ struct BoardBrowserView: View {
         .sheet(isPresented: Binding(get: { model.checkpointDraft != nil }, set: { if !$0 { model.cancelCheckpoint() } })) {
             CheckpointSheet(model: model)
         }
+        // 위치 선택 창이 떠 있는 동안에는 내려가 있다. 닫는 동작(Esc)은 단계에 맞는 쪽만 듣는다.
+        .sheet(isPresented: Binding(
+            get: { model.isExportSheetPresented },
+            set: { if !$0 { model.cancelExport(); model.finishExport() } }
+        )) {
+            ExportSheet(model: model)
+        }
         .alert(
             notice.map(model.noticeTitle) ?? "",
             isPresented: Binding(get: { notice != nil }, set: { if !$0 { model.dismissLinkNotice() } }),

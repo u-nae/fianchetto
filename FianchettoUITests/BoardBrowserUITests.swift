@@ -463,6 +463,94 @@ final class BoardBrowserUITests: XCTestCase {
         XCTAssertTrue(firstOfCopy.label.hasPrefix("과거 구성에서 만듦, #1, "), firstOfCopy.label)
     }
 
+    // [W24-file-menu-placement] [W24-file-menu-opens-sheet] [W24-sheet-keyboard-accessibility] [W24-success-state-and-reveal]
+    // 파일 메뉴 'Board 내보내기…'는 '보관 해제' 뒤 구분선 다음에 홀로 있는 마지막 항목이고, 누르면 Board 이름을 부제로 한 시트가 열린다.
+    // Esc는 취소, Return은 '위치 선택…'이다. 위치 선택 창은 시트가 내려간 뒤에 뜨고, 폴더를 고르면 완료 단계가 묶음 폴더 이름을 보여 준다.
+    @MainActor
+    func test_W24_exportBoard() throws {
+        // 러너의 임시 폴더(샌드박스 컨테이너) 아래에 받을 폴더를 만든다. 선택 창은 이 폴더를 처음 위치로 연다.
+        let fixtures = FileManager.default.temporaryDirectory.appending(path: "w24-\(UUID().uuidString)")
+        let destination = fixtures.appending(path: "out")
+        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: fixtures) }
+
+        let test = UITestApp(name: "export")
+        test.app.launchEnvironment["FIANCHETTO_UI_TEST_PICK_DIRECTORY"] = destination.path
+        test.launch()
+        defer { test.terminate() }
+        let app = test.app
+        XCTAssertTrue(app.staticTexts["Board가 없습니다"].waitForExistence(timeout: 10))
+        test.activateForKeyboard()
+        app.typeKey("n", modifierFlags: .command)
+        test.type("Plan", into: app.textFields["board-name-field"])
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(app.descendants(matching: .any)["board-row-Plan"].waitForExistence(timeout: 5))
+
+        // 1. 파일 메뉴 자리: '보관 해제' → 구분선 → 'Board 내보내기…'(마지막 항목).
+        let fileMenu = app.menuBars.menuBarItems["파일"]
+        fileMenu.click()
+        let exportItem = fileMenu.menuItems["Board 내보내기…"]
+        XCTAssertTrue(exportItem.waitForExistence(timeout: 5))
+        XCTAssertTrue(exportItem.isEnabled)
+        let titles = fileMenu.menuItems.allElementsBoundByIndex.map(\.title)
+        guard let unarchive = titles.firstIndex(of: "보관 해제"), let export = titles.firstIndex(of: "Board 내보내기…") else {
+            return XCTFail("메뉴 항목이 없다: \(titles)")
+        }
+        XCTAssertLessThan(unarchive, export, "\(titles)")
+        XCTAssertEqual(titles[(unarchive + 1)..<export].filter { !$0.isEmpty }, [], "'보관 해제'와 사이에 다른 항목: \(titles)")
+        XCTAssertEqual(titles[(export + 1)...].filter { !$0.isEmpty }, [], "'Board 내보내기…' 뒤에 다른 항목: \(titles)")
+        if titles.contains("") {
+            XCTAssertEqual(titles[(unarchive + 1)..<export].count, 1, "구분선 하나: \(titles)")
+        }
+
+        // 2. 시트: 제목, 부제(Board 이름), 안내, 켜진 두 버튼. 열린 동안 메뉴 항목은 꺼진다.
+        exportItem.click()
+        let sheetTitle = app.descendants(matching: .any)["export-sheet-title"]
+        XCTAssertTrue(sheetTitle.waitForExistence(timeout: 5))
+        XCTAssertEqual(text(of: sheetTitle), "Board 내보내기")
+        XCTAssertEqual(text(of: app.descendants(matching: .any)["export-sheet-subtitle"]), "Plan")
+        let guide = "구성 이력과 체크포인트를 폴더 하나로 내보냅니다. 기록된 파일 경로가 함께 들어갑니다. 연결한 파일과 폴더의 내용은 들어가지 않습니다."
+        XCTAssertTrue(app.staticTexts[guide].exists)
+        let choose = app.descendants(matching: .any)["export-choose-location"]
+        XCTAssertTrue(choose.isEnabled)
+        XCTAssertTrue(app.descendants(matching: .any)["export-cancel"].isEnabled)
+        fileMenu.click()
+        XCTAssertFalse(fileMenu.menuItems["Board 내보내기…"].isEnabled)
+        app.typeKey(.escape, modifierFlags: [])
+
+        // 3. Esc는 취소: 시트가 닫히고 아무것도 쓰지 않는다.
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(sheetTitle.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.path), [])
+
+        // 4. 다시 열어 Return('위치 선택…'): 시트가 내려가고 위치 선택 창이 뜬다. Return으로 처음 위치의 폴더를 고른다.
+        fileMenu.click()
+        fileMenu.menuItems["Board 내보내기…"].click()
+        XCTAssertTrue(sheetTitle.waitForExistence(timeout: 5))
+        app.typeKey(.return, modifierFlags: [])
+        let panel = app.descendants(matching: .any)["open-panel"]
+        XCTAssertTrue(panel.waitForExistence(timeout: 10))
+        XCTAssertFalse(sheetTitle.exists, "위치 선택 창이 떠 있는 동안 시트는 내려가 있다")
+        app.typeKey(.return, modifierFlags: [])
+
+        // 5. 완료 단계: '내보냈습니다'와 묶음 폴더 이름. 묶음이 고른 폴더 안에 있다.
+        let doneTitle = app.descendants(matching: .any)["export-done-title"]
+        XCTAssertTrue(doneTitle.waitForExistence(timeout: 10))
+        XCTAssertEqual(doneTitle.label, "내보냈습니다")
+        XCTAssertTrue(app.staticTexts["Plan 내보내기"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["export-reveal"].isEnabled)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.path), ["Plan 내보내기"])
+        let bundle = destination.appending(path: "Plan 내보내기")
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: bundle.path).sorted(), ["attachments", "manifest.json"])
+
+        // 6. '완료'로 닫는다.
+        app.descendants(matching: .any)["export-done"].click()
+        XCTAssertTrue(doneTitle.waitForNonExistence(timeout: 5))
+        fileMenu.click()
+        XCTAssertTrue(fileMenu.menuItems["Board 내보내기…"].isEnabled)
+        app.typeKey(.escape, modifierFlags: [])
+    }
+
     // [W22-file-menu-placement] [W22-file-menu-opens-sheet] [W22-toolbar-opens-sheet] [W22-sheet-keyboard-accessibility]
     // [W22-history-row-shape] [W22-select-shows-past-and-panel] [W22-panel-collapse]
     // 파일 메뉴 '체크포인트 저장…'은 '상태 새로고침' 뒤 구분선 다음, '이 구성으로 복원…' 앞에 홀로 있고, 툴바 깃발과 같은 시트를 연다.
