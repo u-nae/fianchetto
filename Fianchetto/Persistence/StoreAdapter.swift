@@ -28,6 +28,8 @@ enum StoreReadError: Error, Equatable, Sendable {
 /// ModelContext를 감싸므로 Task·actor 경계를 넘기지 않는다.
 struct StoreAdapter {
     let context: ModelContext
+    /// revision 하나의 구성 기록을 해석하기 직전에 그 ID로 부른다(ProjectStore의 관찰 지점).
+    var onSnapshotDecode: @Sendable (UUID) -> Void = { _ in }
 
     // MARK: 추가
 
@@ -170,6 +172,7 @@ struct StoreAdapter {
         guard let model = try read(FetchDescriptor<SchemaV1.RevisionModel>(predicate: #Predicate { $0.id == id })).first else {
             throw .notFound(id)
         }
+        onSnapshotDecode(id)
         do {
             return try SnapshotCodec.decode(model.snapshotData)
         } catch {
