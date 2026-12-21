@@ -1,0 +1,71 @@
+schema_version: "1.0"
+run_id: t-w25-5dc659bb
+questions:
+  - question_id: "Q-W25-1"
+    task_id: "W25"
+    blocking: true
+    ambiguity: "PRD §6-I는 가져오기가 새 프로젝트를 만들고 이력을 보존한다고만 하고, 가져온 사실을 이력에 기록으로 남기는지 정하지 않는다. 0005는 revision 원인에 '가져오기'를 두었고 DESIGN.md 16.2에 그 문구와 기호가 있지만, 원본 이력만 그대로 옮기면 그 원인을 가진 revision이 없다."
+    evidence: "docs/PRD.md#i-내보내기가져오기"
+    question: "가져온 Board의 이력 끝에 원인 '가져오기' revision을 하나 더하는가?"
+    options:
+      - id: A
+        label: "더한다"
+        detail: "원본 이력을 순번·시각·원인 그대로 옮긴 뒤 가져온 시각의 '가져오기' revision 하나(구성은 원본의 현재 구성과 같음)를 더해 현재 구성으로 삼는다. 0005의 원인 열거와 W21(새 Board의 시작을 revision으로 남김)에 기대며, revision이 원본보다 하나 많아진다."
+      - id: B
+        label: "더하지 않는다"
+        detail: "이력이 원본과 완전히 같다. 가져온 사실은 Project 출처에만 남고 이력 탭에는 보이지 않으며, 0005의 '가져오기' 원인과 DESIGN.md 16.2의 문구가 쓰이지 않게 된다."
+    recommended_default: A
+    recommendation_rationale: "0005가 원인에 가져오기를 열거했고 화면 문구·기호가 이미 있다. W21도 새 Board의 시작을 revision으로 남긴다. 원본 이력은 어느 쪽이든 그대로 옮기므로 A15의 보존을 해치지 않고, 가져온 시각이 이력에 남는다."
+    answer: "A"
+    answer_source: AskUserQuestion
+  - question_id: "Q-W25-2"
+    task_id: "W25"
+    blocking: true
+    ambiguity: "0039에 따라 가져온 참조에는 접근 정보가 없다. 0012의 '다시 선택…'은 같은 대상이면 기록 없이 접근 정보를 갱신하고 다른 대상이거나 판정 불가면 연결 대상 변경(새 참조와 revision)으로 넘기는데, 접근 정보가 없으면 기존 대상의 식별자를 얻을 수 없어 언제나 판정 불가다. PRD §6-I는 '필요한 로컬 대상을 다시 선택하도록 한다'고만 한다."
+    evidence: "docs/PRD.md#h-연결-오류와-재연결"
+    question: "접근 정보가 없는 참조를 '다시 선택…'으로 연결할 때 revision을 만드는가?"
+    options:
+      - id: A
+        label: "기록 없이 접근 정보만 채움"
+        detail: "고른 대상(종류가 같아야 함)을 그 참조의 접근 정보로 채운다. 확인 창과 새 revision이 없고 같은 참조를 쓰는 과거 구성에서도 함께 열린다. 불변식 8(접근 정보 갱신은 revision을 만들지 않는다)에 기대며, 원래와 다른 파일을 골라도 앱이 알 수 없다는 비용이 있다. 0012의 판정 규칙에 '접근 정보가 없는 참조' 예외를 더한다."
+      - id: B
+        label: "기존 규칙대로 연결 대상 변경"
+        detail: "0012를 그대로 적용해 확인 창을 거쳐 새 참조와 '연결 대상 변경' revision을 만든다. Bishop마다 revision이 하나씩 늘고, 과거 구성의 참조는 계속 열 수 없으며, 보관된 Board와 과거 화면에서는 재연결할 수 없다."
+    recommended_default: A
+    recommendation_rationale: "접근 정보가 없는 참조에는 이 Mac에서 비교할 기존 대상이 없으므로 '교체'가 아니라 처음 채우는 접근 정보다. 불변식 8과 A15('필요한 대상만 재연결')에 맞고, 과거 revision의 참조까지 한 번에 살아난다."
+    answer: "A"
+    answer_source: AskUserQuestion
+  - question_id: "Q-W25-3"
+    task_id: "W25"
+    blocking: true
+    ambiguity: "PRD §6-H의 연결 상태는 정상·권한 필요·대상 없음·볼륨 연결 필요·확인 실패 다섯 가지이고 work item은 가져온 대상을 '재연결 필요 상태로 표시'한다고만 한다. 접근 정보가 없는 참조를 다섯 상태 중 무엇으로 보일지, 새 상태를 둘지 정하지 않는다."
+    evidence: "docs/PRD.md#h-연결-오류와-재연결"
+    question: "접근 정보가 없는 가져온 Bishop의 연결 상태를 무엇으로 표시하는가?"
+    options:
+      - id: A
+        label: "기존 '권한 필요'"
+        detail: "PRD §6-H의 다섯 상태와 DESIGN.md 7장의 기호·문구를 그대로 쓴다. 해결 방법이 같은 '다시 선택…'이다. 권한이 거부된 경우와 화면에서 구분되지 않는다는 비용이 있다."
+      - id: B
+        label: "새 상태 '다시 선택 필요'"
+        detail: "여섯 번째 상태를 더한다. 가져온 항목임이 분명히 보이지만 PRD §6-H의 상태 목록, DESIGN.md 7장(0010), W15의 상태 판정을 넓히고 기호를 새로 정해야 한다."
+    recommended_default: A
+    recommendation_rationale: "사용자가 할 일이 '권한 필요'와 같고(다시 선택), 기준 문서의 상태 목록과 디자인 결정 0010을 바꾸지 않는다. 가져온 직후 완료 시트가 다시 연결해야 한다고 따로 알린다."
+    answer: "A"
+    answer_source: AskUserQuestion
+  - question_id: "Q-W25-4"
+    task_id: "W25"
+    blocking: true
+    ambiguity: "W24는 보관된 Board도 내보내고 묶음의 project에 보관 시각을 담는다(0039). PRD §6-I는 가져오기가 새 프로젝트를 만든다고만 하고 보관 상태를 옮기는지 정하지 않는다. 0005는 보관을 목록 관리 정보로 정했다."
+    evidence: "docs/decisions/0005-provenance-and-archive-fields.md"
+    question: "보관 시각이 있는 묶음을 가져오면 새 Board를 보관 상태로 만드는가?"
+    options:
+      - id: A
+        label: "보관되지 않은 Board"
+        detail: "보관 시각을 옮기지 않는다. 0005(보관은 목록 관리 정보)에 기대며, 가져온 직후 목록에 보이고 재연결·편집을 할 수 있다. 원본의 보관 여부는 새 Board에 남지 않는다."
+      - id: B
+        label: "보관 상태 유지"
+        detail: "원본과 같은 보관 시각으로 만든다. 가져온 Board가 보관된 목록에 들어가 바로 보이지 않고, 0009 때문에 보관을 풀기 전에는 편집할 수 없다."
+    recommended_default: A
+    recommendation_rationale: "보관은 원본 저장소에서의 목록 정리이지 구성의 일부가 아니다(0005, PRD §6-C는 보관을 revision으로도 남기지 않는다). 가져온 사람은 그 Board를 바로 쓰려는 것이고, 완료 시트가 새 Board를 선택해 보여 주는 흐름과도 맞는다."
+    answer: "A"
+    answer_source: AskUserQuestion

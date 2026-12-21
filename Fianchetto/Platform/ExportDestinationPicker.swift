@@ -29,7 +29,7 @@ enum ExportDestinationPicker {
     }
 
     /// 창에 붙은 시트가 없어질 때까지 기다린다. 이미 없으면 바로 돌아온다.
-    private static func waitUntilNoSheet(on window: NSWindow) async {
+    static func waitUntilNoSheet(on window: NSWindow) async {
         guard window.attachedSheet != nil else { return }
         // 알림을 먼저 구독한 뒤 다시 확인한다(둘 다 MainActor라 사이에 끝나는 일을 놓치지 않는다).
         let ended = NotificationCenter.default.notifications(named: NSWindow.didEndSheetNotification, object: window)

@@ -201,6 +201,42 @@ actor ProjectStore {
         }
     }
 
+    /// 가져온 Board(W25): 새 Project, 옮긴 이력과 '가져오기' revision, 참조, 체크포인트와 첨부 레코드를 한 저장 단위로 커밋한다.
+    /// 참조에는 접근 정보가 없다(빈 값, 0040). attachmentFileNames는 첨부 ID마다 첨부 저장 폴더 안의 파일 이름이다.
+    /// 하나라도 넣지 못하면 모두 버리고 storeUnavailable을, 저장이 실패하면 saveFailed를 던진다.
+    func importProject(_ plan: BoardImportPlan, attachmentFileNames: [UUID: String]) throws(ProjectStoreError) {
+        do {
+            try adapter.insert(plan.project)
+            for revision in plan.revisions {
+                try adapter.insertRawRevision(revision, projectID: plan.project.id)
+            }
+            for reference in plan.references {
+                try adapter.insert(ResourceReferenceRecord(
+                    id: reference.id, initialPath: reference.initialPath, kind: reference.kind, bookmarkData: Data(),
+                    lastResolvedPath: reference.lastResolvedPath
+                ))
+            }
+            for checkpoint in plan.checkpoints {
+                var attachments: [AttachmentRecord] = []
+                for attachment in checkpoint.attachments {
+                    guard let fileName = attachmentFileNames[attachment.id] else { throw StoreWriteError.storeUnavailable }
+                    attachments.append(AttachmentRecord(
+                        id: attachment.id, relativePath: fileName, mediaType: attachment.mediaType, byteCount: attachment.byteCount
+                    ))
+                }
+                try adapter.insert(CheckpointRecord(
+                    id: checkpoint.id, revisionID: checkpoint.revisionID, title: checkpoint.title,
+                    progressNote: checkpoint.progressNote, nextSteps: checkpoint.nextSteps, createdAt: checkpoint.createdAt,
+                    attachments: attachments
+                ))
+            }
+        } catch {
+            modelContext.rollback()
+            throw .storeUnavailable
+        }
+        try commit()
+    }
+
     /// Board와 revision을 같은 actor 안에서 읽어 `decide`에 주고, 저장하기로 하면 체크포인트 하나를 한 저장 단위로 커밋한다.
     /// revision을 만들지 않고 currentRevisionID를 옮기지 않는다(PRD §6-G, A10).
     func saveCheckpoint<Skip: Sendable>(
@@ -264,7 +300,9 @@ actor ProjectStore {
         case let .skip(value):
             return .skipped(value)
         case let .append(append):
-            let sequence = latest + 1
+            // 가져온 Board는 순번이 정수 최댓값일 수 있다(0040). 다음 순번을 만들 수 없으면 아무것도 쓰지 않고 저장 실패로 끝낸다.
+            let (sequence, overflow) = latest.addingReportingOverflow(1)
+            guard !overflow else { throw .saveFailed }
             do {
                 try insert(append, projectID: projectID, sequence: sequence)
                 try adapter.updateProject(projectID, currentRevisionID: append.id, archivedAt: project.archivedAt)

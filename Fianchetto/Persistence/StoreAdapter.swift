@@ -62,6 +62,16 @@ struct StoreAdapter {
         ))
     }
 
+    /// 가져온 revision(W25): 구성 기록 바이트와 버전 칸을 다시 만들지 않고 그대로 넣는다. 순번은 검증된 계획이 정한다.
+    func insertRawRevision(_ revision: BoardImportPlan.Revision, projectID: UUID) throws(StoreWriteError) {
+        guard try revisionModel(revision.id) == nil else { throw .duplicateRevision(revision.id) }
+        context.insert(SchemaV1.RevisionModel(
+            id: revision.id, projectID: projectID, sequence: revision.sequence, recordedAt: revision.recordedAt,
+            cause: revision.causeText, restoredFromRevisionID: revision.restoredFromRevisionID, projectName: revision.projectName,
+            snapshotSchemaVersion: revision.snapshotSchemaVersion, snapshotData: revision.snapshotData
+        ))
+    }
+
     func insert(_ reference: ResourceReferenceRecord) throws(StoreWriteError) {
         guard try referenceModel(reference.id) == nil else { throw .duplicateReference(reference.id) }
         context.insert(SchemaV1.ResourceReferenceModel(
@@ -337,26 +347,10 @@ struct StoreAdapter {
         )
     }
 
-    private static func encode(_ cause: RevisionCause) -> (String, UUID?) {
-        switch cause {
-        case .created: ("created", nil)
-        case let .edited(kind): (kind.rawValue, nil)
-        case let .restored(source): ("restored", source)
-        case .duplicated: ("duplicated", nil)
-        case .imported: ("imported", nil)
-        }
-    }
+    private static func encode(_ cause: RevisionCause) -> (String, UUID?) { cause.storedForm }
 
-    /// 복원 출처는 restored에만 있어야 한다(0005). 어긋나거나 모르는 값이면 nil.
     private static func decode(_ cause: String, source: UUID?) -> RevisionCause? {
-        switch (cause, source) {
-        case let ("restored", .some(source)): return .restored(from: source)
-        case (_, .some), ("restored", nil): return nil
-        case ("created", nil): return .created
-        case ("duplicated", nil): return .duplicated
-        case ("imported", nil): return .imported
-        default: return RevisionCause.EditKind(rawValue: cause).map { .edited($0) }
-        }
+        RevisionCause(storedText: cause, source: source)
     }
 
     private static func encode(_ kind: LinkedTarget.Kind) -> String {

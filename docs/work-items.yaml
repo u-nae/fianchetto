@@ -542,11 +542,11 @@ items:
       읽기 전용으로 열어 앱 컨테이너로 복사(0001). staging 후 DB 저장 성공 시 확정, 실패 시 정리해 고아
       파일·부분 체크포인트를 남기지 않는다. PNG/JPEG만 허용(내용 기준 검증). 썸네일은 ImageIO로 크기 제한,
       MainActor 밖. 화면 기록 권한을 요청하지 않는다. 로그에 이미지 내용 금지. PRD §4에 따라 마지막
-      단계에 구현할 수 있다.
+      단계에 구현할 수 있다. 첫 버전에서 보류한다(0041). 다시 넣을 때는 명세 게이트부터 시작한다.
     test_strategy: >-
       임시 디렉토리 서비스 테스트: 첨부 후 원본 삭제해도 조회 가능, 확장자 위장 파일 거부, DB 실패 주입 시
       staging 파일 정리·체크포인트 미생성, 원본 이미지 불변. entitlement·Info.plist에 화면 기록 권한 없음 확인.
-    status: pending
+    status: deferred
     priority: low
     dependencies: [W22]
     source_refs:
@@ -593,7 +593,7 @@ items:
     test_strategy: >-
       Domain 검증·재매핑 단위 테스트(경계: 빈 이력, 첨부 0개, ../ 경로, 미지원 버전, 순환 트리).
       W24 출력으로 왕복 테스트해 이력·체크포인트·첨부·관계 보존. 손상 묶음별로 저장소 레코드 수 불변.
-    status: pending
+    status: done
     priority: medium
     dependencies: [W24, W15]
     source_refs:
@@ -637,7 +637,7 @@ items:
       XCUITest 대표 시나리오로 자동화한다.
     status: pending
     priority: medium
-    dependencies: [W23, W25, W26]
+    dependencies: [W25, W26]
     source_refs:
       - docs/PRD.md#단계-5-실제-개인-사용-검증
       - docs/TECH_STACK.md#검증과-배포

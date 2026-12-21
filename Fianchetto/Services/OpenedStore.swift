@@ -10,4 +10,5 @@ struct OpenedStore: Sendable {
     let opening: TargetOpeningService
     let links: LinkStatusService
     let export: BoardExportService
+    let importing: BoardImportService
 }

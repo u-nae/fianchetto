@@ -736,6 +736,54 @@
       "comment" : "체크포인트 패널 접기 버튼(W22).",
       "extractionState" : "manual"
     },
+    "Board 가져오기…" : {
+      "comment" : "파일 메뉴(W25, 0040).",
+      "extractionState" : "manual"
+    },
+    "Board 가져오기" : {
+      "comment" : "가져오기 시트 제목(W25).",
+      "extractionState" : "manual"
+    },
+    "가져오는 중" : {
+      "comment" : "가져오기 시트 진행 표시(W25).",
+      "extractionState" : "manual"
+    },
+    "가져왔습니다" : {
+      "comment" : "가져오기 시트 완료 제목(W25).",
+      "extractionState" : "manual"
+    },
+    "연결한 파일과 폴더 %lld개는 '다시 선택…'으로 다시 연결해야 열 수 있습니다." : {
+      "comment" : "가져오기 시트 완료의 재연결 안내(W25). 수는 현재 구성의 Bishop 수.",
+      "extractionState" : "manual"
+    },
+    "다른 폴더 선택…" : {
+      "comment" : "가져오기 시트 실패 단계의 기본 버튼(W25).",
+      "extractionState" : "manual"
+    },
+    "고른 폴더는 Fianchetto에서 내보낸 폴더가 아닙니다." : {
+      "comment" : "가져오기 실패 안내(W25).",
+      "extractionState" : "manual"
+    },
+    "이 버전의 Fianchetto에서 열 수 없는 형식입니다." : {
+      "comment" : "가져오기 실패 안내(W25).",
+      "extractionState" : "manual"
+    },
+    "내보낸 내용이 손상되어 가져오지 못했습니다." : {
+      "comment" : "가져오기 실패 안내(W25).",
+      "extractionState" : "manual"
+    },
+    "첨부 이미지가 없거나 손상되어 가져오지 못했습니다." : {
+      "comment" : "가져오기 실패 안내(W25).",
+      "extractionState" : "manual"
+    },
+    "고른 폴더를 읽지 못했습니다. 다시 시도하세요." : {
+      "comment" : "가져오기 실패 안내(W25).",
+      "extractionState" : "manual"
+    },
+    "가져온 내용을 저장하지 못했습니다. 다시 시도하세요." : {
+      "comment" : "가져오기 실패 안내(W25).",
+      "extractionState" : "manual"
+    },
     "Board 내보내기…" : {
       "comment" : "파일 메뉴(W24, 0039).",
       "extractionState" : "manual"

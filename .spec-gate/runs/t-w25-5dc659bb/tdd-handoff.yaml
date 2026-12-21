@@ -1,0 +1,2177 @@
+schema_version: "1.1"
+run_id: t-w25-5dc659bb
+verdict: READY
+source:
+  baseline:
+    - path: docs/PRD.md
+      fingerprint: fcd2f81c4802c8835dd981c4220242357e4a871b778ae5c4b268acd62b805e19
+    - path: docs/TECH_STACK.md
+      fingerprint: a8b02765a94c93c4c2ee7d2f967515dd3fc2bde04149ac52e15778bdb648175b
+  decision_records:
+    path: docs/decisions
+    fingerprint: 21a61c06d1ad96002b23317ebc665cce3d783b2dac93eddfda8a02e29a7c81f5
+  work_items_artifact: docs/work-items.yaml
+  work_items_fingerprint: 93e36f17ea210c21259cd12b70cfceb4b88f6d07684283758e949e193330a592
+  normalized_artifact: .spec-gate/runs/t-w25-5dc659bb/normalized-tasks.yaml
+source_tasks:
+  - task_id: W25
+    title: Board 가져오기
+    route: BOTH
+    acceptance_refs:
+      - A15
+      - A16
+accepted_specifications:
+  - task_id: W25
+    route: BOTH
+    path: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature
+  - task_id: W25
+    route: BOTH
+    path: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml
+  - task_id: W25
+    route: BOTH
+    path: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.vectors.yaml
+test_obligations:
+  - obligation_id: W25-file-menu-placement
+    task_id: W25
+    kind: scenario
+    description: "'Board 가져오기…'는 'Board 내보내기…' 바로 다음(구분선 없음)이고 뒤에 앱 항목이 없으며 단축키가 없다"
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#파일 메뉴 'Board 가져오기…'는 'Board 내보내기…' 바로 다음에 있고 단축키가 없다
+  - obligation_id: W25-entry-enablement
+    task_id: W25
+    kind: scenario
+    description: 메뉴 항목의 켜짐 조건 열아홉 가지(Board 목록이 보이고 시트·확인 창·선택 창이 없으면 Board를 고르지 않아도 켜짐, 그 밖은 꺼짐)
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#'Board 가져오기…'는 Board 목록이 보이고 시트·확인 창·선택 창이 하나도 열려 있지 않을 때 켜진다
+  - obligation_id: W25-menu-opens-chooser
+    task_id: W25
+    kind: scenario
+    description: 메뉴를 고르면 시트 없이 폴더 선택 창(확인 버튼 '가져오기')이 뜨고 아무것도 쓰지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#'Board 가져오기…'를 고르면 시트 없이 폴더 선택 창이 뜬다
+  - obligation_id: W25-chooser-cancel-changes-nothing
+    task_id: W25
+    kind: scenario
+    description: 선택 창을 취소하면 시트·안내 없이 끝나고 저장소·목록·첨부 저장 폴더가 그대로이며 메뉴가 다시 켜진다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#폴더 선택 창에서 취소하면 아무것도 바뀌지 않고 시트도 뜨지 않는다
+  - obligation_id: W25-import-phase-blocks-commands
+    task_id: W25
+    kind: scenario
+    description: 선택 창이 떠 있을 때와 시트의 진행·실패·완료 단계마다 구성 편집·Board 상태 변경·다른 시트 명령과 ⌘N·내보내기가 꺼지고 동작을 직접 호출해도 실행되지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#폴더 선택 창이 떠 있거나 시트가 열려 있는 동안 구성 편집과 다른 시트 명령은 동작하지 않는다
+  - obligation_id: W25-store-closed-during-chooser
+    task_id: W25
+    kind: scenario
+    description: 선택 창이 떠 있는 사이 저장소가 닫히면 서비스를 호출하지 않고 시트를 열지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#폴더 선택 창이 떠 있는 사이 저장소가 닫히면 가져오지 않는다
+  - obligation_id: W25-progress-sheet
+    task_id: W25
+    kind: scenario
+    description: 폴더를 고르면 진행 표시('가져오는 중') 시트가 열리고 끝나기 전에는 버튼이 꺼져 있으며 Esc로 닫히지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#폴더를 고르면 진행 중인 시트가 열리고 끝나기 전에는 닫을 수 없다
+  - obligation_id: W25-success-sheet-selects-board
+    task_id: W25
+    kind: scenario
+    description: 완료 시트는 확인 기호·'가져왔습니다'·Board 이름·재연결 안내(현재 구성의 Bishop 수)·'완료'를 보이고 새 Board가 목록에서 선택되어 현재 구성이 보인다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져오기가 끝나면 시트가 완료를 알리고 새 Board가 선택된다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-done-only-after-save
+    task_id: W25
+    kind: scenario
+    description: 저장이 실패하면 '가져왔습니다'를 보이지 않고 목록과 선택이 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#완료 표시는 저장이 성공한 뒤에만 보인다
+  - obligation_id: W25-success-without-linked-items
+    task_id: W25
+    kind: scenario
+    description: 현재 구성에 Bishop이 없으면 재연결 안내를 보이지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#현재 구성에 Bishop이 없는 Board를 가져오면 재연결 안내를 보이지 않는다
+  - obligation_id: W25-failure-messages
+    task_id: W25
+    kind: scenario
+    description: 결과 여섯 가지마다 정해진 문구를 경고 기호와 함께 보이고 '닫기'·'다른 폴더 선택…'이 켜져 있으며 목록과 선택이 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져오지 못하면 시트가 경고 기호와 이유를 보이고 다른 폴더를 고를 수 있다
+  - obligation_id: W25-failure-retry-other-folder
+    task_id: W25
+    kind: scenario
+    description: 실패 뒤 '다른 폴더 선택…'은 시트를 내리고 선택 창을 띄우며 고르면 진행 표시로 다시 열려 성공하고 Board는 하나만 생긴다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#실패한 뒤 '다른 폴더 선택…'으로 다시 골라 성공할 수 있다
+  - obligation_id: W25-failure-retry-cancel
+    task_id: W25
+    kind: scenario
+    description: 실패 뒤 다시 띄운 선택 창을 취소하면 같은 실패 안내의 시트로 돌아온다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#실패한 뒤 '다른 폴더 선택…'의 선택 창을 취소하면 같은 실패 안내로 돌아온다
+  - obligation_id: W25-failure-sheet-keyboard
+    task_id: W25
+    kind: scenario
+    description: 실패 시트의 Return은 '다른 폴더 선택…', Esc는 '닫기'이고 실패 안내는 기호와 글자가 한 요소로 읽힌다
+    source: ".spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#실패 시트의 키보드와 접근성: Return은 '다른 폴더 선택…', Esc는 '닫기'다"
+  - obligation_id: W25-done-sheet-keyboard
+    task_id: W25
+    kind: scenario
+    description: 완료 시트의 Return과 Esc는 '완료'이고 완료 제목은 기호와 글자가 한 요소로 읽힌다
+    source: ".spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#완료 시트의 키보드와 접근성: Return과 Esc는 모두 '완료'다"
+  - obligation_id: W25-creates-new-board
+    task_id: W25
+    kind: scenario
+    description: 새 Board 하나가 새 Project ID·생성 시각 T·보관 안 됨으로 생기고 기존 Board의 레코드는 값이 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져오면 새 Board 하나가 생기고 기존 Board는 그대로다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-origin-records-source
+    task_id: W25
+    kind: scenario
+    description: 새 Board의 출처는 종류 import, 원본 Project ID, 원본의 현재 revision ID이고 원본 ID를 자기 ID로 쓰는 레코드가 없다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#새 Board의 출처는 원본 Project ID와 원본의 현재 revision ID를 가리킨다
+  - obligation_id: W25-origin-replaces-bundle-origin
+    task_id: W25
+    kind: scenario
+    description: 묶음에 출처가 있어도 새 Board의 출처는 이번 가져오기(묶음의 Project·현재 revision)를 가리킨다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#묶음에 출처가 있어도 새 Board의 출처는 이번 가져오기를 가리킨다
+  - obligation_id: W25-archived-bundle-imports-active
+    task_id: W25
+    kind: scenario
+    description: 보관 시각이 있는 묶음도 보관되지 않은 Board로 가져온다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#보관된 Board를 내보낸 묶음도 보관되지 않은 Board로 가져온다
+  - obligation_id: W25-history-preserved
+    task_id: W25
+    kind: scenario
+    description: 순번 1~5 revision의 기록 시각·원인·당시 이름·구성 기록 버전이 그대로이고 ID는 새것이며 복원 출처는 새 revision ID로 이어진다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#원본 이력은 순번·기록 시각·원인·당시 Board 이름 그대로 새 revision ID로 옮겨진다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-import-revision-appended
+    task_id: W25
+    kind: scenario
+    description: 원본 이력 뒤 순번 6(원인 imported, 기록 시각 T, 구성은 순번 5와 Node ID까지 같음, 구성 기록 버전 2)이 더해져 현재 revision이 되고 이력 탭 문구는 '가져오기'다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#원본 이력 뒤에 원인 '가져오기' 기록 하나가 더해져 현재 구성이 된다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-import-revision-uses-current
+    task_id: W25
+    kind: scenario
+    description: 묶음의 현재 revision이 가장 큰 순번이 아니어도 '가져오기' 기록은 현재 revision의 구성을 쓴다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#묶음의 현재 revision이 가장 큰 순번이 아니어도 '가져오기' 기록은 현재 revision의 구성을 쓴다
+  - obligation_id: W25-version1-records-kept
+    task_id: W25
+    kind: scenario
+    description: 버전 1 구성 기록은 버전 1 그대로 옮기고 새로 더하는 '가져오기' 기록은 칸과 안의 값 모두 버전 2로 쓰며 Node 목록은 같다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#버전 1 구성 기록은 버전 1 그대로 옮겨지고 새로 더하는 '가져오기' 기록은 버전 2로 쓴다
+  - obligation_id: W25-mixed-versions-kept
+    task_id: W25
+    kind: scenario
+    description: 버전 1과 2가 섞인 묶음은 revision마다 제 버전을 유지한다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#버전 1과 버전 2 구성 기록이 섞인 묶음은 revision마다 제 버전을 유지한다
+  - obligation_id: W25-node-identity-across-revisions
+    task_id: W25
+    kind: scenario
+    description: 같은 원본 Node는 모든 revision에서 같은 새 ID를 받고 서로 다른 Node는 다른 ID를 받으며 부모 관계가 새 ID로 이어져 비교에서 같은 항목으로 나온다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#같은 원본 Node는 모든 revision에서 같은 새 ID를 받고 부모 관계가 새 ID로 이어진다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-snapshot-fields-preserved
+    task_id: W25
+    kind: scenario
+    description: 각 revision 구성의 Node 이름·종류·형제 순서·URL·당시 경로·용도가 묶음과 같다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#구성의 이름·종류·순서·URL·당시 경로·용도는 그대로 옮겨진다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-unknown-values-preserved
+    task_id: W25
+    kind: scenario
+    description: 앱이 모르는 용도 값과 Node·구성 기록의 모르는 칸이 가져온 뒤에도 남고 다시 내보내면 그대로 나온다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#앱이 모르는 용도 값과 모르는 칸은 가져온 뒤에도 구성 기록에 남는다
+  - obligation_id: W25-references-recreated-without-access
+    task_id: W25
+    kind: scenario
+    description: 참조는 새 ID 레코드로 만들어지고 종류·최초 경로·마지막 확인 경로가 그대로이며 접근 정보가 없고 Node가 새 참조 ID를 가리킨다(과거에만 쓰인 참조 포함)
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#참조는 새 ID의 레코드로 만들어지고 종류와 경로를 그대로 가지며 접근 정보가 없다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-unused-reference-not-imported
+    task_id: W25
+    kind: scenario
+    description: 어느 revision에서도 쓰이지 않는 참조는 레코드로 만들지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#어느 revision에서도 쓰이지 않는 참조는 가져오지 않는다
+  - obligation_id: W25-checkpoints-preserved
+    task_id: W25
+    kind: scenario
+    description: 체크포인트는 새 ID로 대응하는 새 revision에 연결되고 제목·진행 메모·다음 할 일·저장 시각이 그대로이며 이력 탭 순서가 원본과 같다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#체크포인트는 새 ID로 옮겨지고 대응하는 새 revision에 연결된다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-later-checkpoint-above-import-row
+    task_id: W25
+    kind: scenario
+    description: 가져온 시각보다 늦게 저장된 체크포인트는 저장 시각·연결 revision 그대로이고 이력 탭에서 '가져오기' 행 위에 온다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져온 시각보다 늦게 저장된 체크포인트가 묶음에 있으면 이력 탭에서 그 행은 '가져오기' 행 위에 온다
+  - obligation_id: W25-attachments-copied
+    task_id: W25
+    kind: scenario
+    description: 첨부는 새 ID로 첨부 저장 폴더에 '<새 첨부 ID>.png'로 복사되고 형식·크기·순서·바이트가 같으며 묶음 폴더를 지워도 남는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#첨부 파일은 첨부 저장 폴더로 복사되고 묶음 폴더가 없어져도 남는다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-attachment-order
+    task_id: W25
+    kind: scenario
+    description: 한 체크포인트의 첨부 여러 개는 순서 값 순서로 옮겨지고 형식별 확장자를 쓴다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#한 체크포인트의 첨부 여러 개는 순서 값 순서대로 옮겨진다
+  - obligation_id: W25-minimal-bundle
+    task_id: W25
+    kind: scenario
+    description: revision 하나·참조 0·체크포인트 0인 묶음은 순번 1과 순번 2(imported)의 Board가 된다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#revision 하나뿐이고 참조·체크포인트·첨부가 없는 묶음도 가져온다
+  - obligation_id: W25-no-attachments-folder
+    task_id: W25
+    kind: scenario
+    description: 첨부가 없으면 attachments 폴더가 없어도 가져온다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#첨부가 없는 묶음은 attachments 폴더가 없어도 가져온다
+  - obligation_id: W25-unknown-manifest-keys-ignored
+    task_id: W25
+    kind: scenario
+    description: 형식 버전 1이 정하지 않은 manifest 칸은 무시하고 가져온다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#형식이 정하지 않은 칸이 manifest에 있어도 무시하고 가져온다
+  - obligation_id: W25-roundtrip-from-export
+    task_id: W25
+    kind: scenario
+    description: W24 내보내기 서비스로 만든 묶음을 가져오면 이력·체크포인트·첨부·참조가 ID만 다르고 값과 관계가 원본과 같으며 원본은 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#실제 내보내기로 만든 묶음을 가져오면 이력·체크포인트·첨부·관계가 원본과 같은 모양이다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-same-bundle-twice
+    task_id: W25
+    kind: scenario
+    description: 같은 묶음을 두 번 가져오면 ID가 하나도 겹치지 않는 Board 둘이 생기고 첨부 파일도 둘이다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#같은 묶음을 두 번 가져오면 서로 독립된 Board 두 개가 생긴다
+  - obligation_id: W25-does-not-touch-targets
+    task_id: W25
+    kind: scenario
+    description: 가져오는 동안 연결 대상 접근·접근 정보 만들기·해석 호출이 없고 묶음 폴더와 대상은 바이트·수정 시각이 그대로이며 쓰기는 앱 저장소와 첨부 저장 폴더 안에서만 일어난다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져오기는 연결 대상과 묶음 폴더를 건드리지 않고 경로가 없어도 가져온다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-imported-items-show-access-required
+    task_id: W25
+    kind: scenario
+    description: 가져온 Bishop은 현재·과거 구성에서 자물쇠와 '권한 필요'로 보이고 다른 항목과 기존 Board의 상태는 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져온 Bishop은 '권한 필요'로 보이고 그 밖의 항목은 상태 표시가 없다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-empty-access-status-ignores-disk
+    task_id: W25
+    kind: scenario
+    description: 접근 정보가 없는 참조는 대상이 경로에 실제로 있어도 새로고침 뒤 '권한 필요'다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#접근 정보가 없는 참조의 상태는 대상이 그 경로에 실제로 있어도 '권한 필요'다
+  - obligation_id: W25-reselect-fills-access-without-revision
+    task_id: W25
+    kind: scenario
+    description: 접근 정보가 없는 Bishop의 '다시 선택…'은 확인 창·새 revision 없이 같은 참조에 접근 정보와 마지막 확인 경로를 채우고 최초 경로·당시 경로는 그대로이며 정상으로 보인다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#접근 정보가 없는 Bishop을 '다시 선택…'하면 확인 창과 새 기록 없이 접근 정보가 채워진다
+    acceptance_refs:
+      - A15
+  - obligation_id: W25-open-without-access
+    task_id: W25
+    kind: scenario
+    description: "접근 정보가 없는 Bishop의 열기·Finder에서 보기는 '열지 못했습니다. 상태: 권한 필요'를 보이고 대상에 접근하지 않는다"
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#접근 정보가 없는 Bishop의 열기와 Finder에서 보기는 '권한 필요' 안내를 보이고 대상에 접근하지 않는다
+  - obligation_id: W25-reselect-chooser-cancel
+    task_id: W25
+    kind: scenario
+    description: "'다시 선택…'의 대상 선택 창을 취소하면 참조·revision·안내가 그대로다"
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#'다시 선택…'의 대상 선택 창을 취소하면 아무것도 바뀌지 않는다
+  - obligation_id: W25-change-target-without-access
+    task_id: W25
+    kind: scenario
+    description: 접근 정보가 없는 Bishop의 '연결 대상 변경…'은 판정 불가 확인 창을 거쳐 새 참조와 replaceTarget revision을 만들고 옛 참조는 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#접근 정보가 없는 Bishop의 '연결 대상 변경…'은 기존대로 확인을 거쳐 새 참조와 기록을 만든다
+  - obligation_id: W25-fill-applies-to-past
+    task_id: W25
+    kind: scenario
+    description: 채운 접근 정보는 같은 참조를 쓰는 과거 구성에서도 쓰이고 다른 참조는 여전히 '권한 필요'다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#채운 접근 정보는 같은 참조를 쓰는 과거 구성에서도 쓰인다
+  - obligation_id: W25-fill-from-past-view
+    task_id: W25
+    kind: scenario
+    description: 과거 화면에서도 접근 정보가 없는 참조는 '다시 선택…'으로 채우고 revision·구성 내용은 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#과거 구성에만 남은 참조도 과거 화면의 '다시 선택…'으로 접근 정보를 채운다
+  - obligation_id: W25-fill-on-archived
+    task_id: W25
+    kind: scenario
+    description: 보관한 Board에서도 접근 정보가 없는 참조는 '다시 선택…'으로 채운다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#보관한 Board에서도 접근 정보가 없는 Bishop은 '다시 선택…'으로 채운다
+  - obligation_id: W25-fill-rejects-unusable-target
+    task_id: W25
+    kind: scenario
+    description: 종류가 다른 대상은 '연결 대상을 바꾸지 못했습니다.', 접근 정보를 만들 수 없는 대상은 연결하지 못한 항목 안내를 보이고 채우지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#고른 대상에 연결할 수 없으면 접근 정보를 채우지 않는다
+  - obligation_id: W25-fill-save-failure
+    task_id: W25
+    kind: scenario
+    description: 접근 정보 저장이 실패하면 채우지 않고 '저장하지 못했습니다. 다시 시도하세요.'를 보인다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#접근 정보를 저장하지 못하면 채우지 않고 저장 실패를 알린다
+  - obligation_id: W25-reselect-after-fill-existing-rules
+    task_id: W25
+    kind: scenario
+    description: 접근 정보를 채운 뒤 다른 대상을 다시 선택하면 기존 규칙대로 연결 대상 변경 확인 창이 뜬다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#접근 정보를 채운 뒤의 '다시 선택…'은 기존 규칙을 따른다
+  - obligation_id: W25-reselect-with-access-unchanged
+    task_id: W25
+    kind: scenario
+    description: 접근 정보가 있는 참조의 '다시 선택…'은 이전과 같다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#접근 정보가 있는 참조의 '다시 선택…'은 달라지지 않는다
+  - obligation_id: W25-rejects-not-a-bundle
+    task_id: W25
+    kind: scenario
+    description: manifest.json이 없거나 일반 파일이 아니거나 format이 다르면 rejected_not_a_bundle이고 저장소·첨부 저장 폴더가 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#내보낸 묶음이 아닌 폴더는 가져오지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-rejects-unsupported-version
+    task_id: W25
+    kind: scenario
+    description: formatVersion 2 이상이나 구성 기록 버전 3 이상이면 rejected_unsupported_version이다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#이 앱이 읽지 못하는 새 형식은 가져오지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-rejects-malformed-manifest
+    task_id: W25
+    kind: scenario
+    description: JSON으로 해석되지 않거나 형식 버전 1의 모양을 어긴 manifest는 rejected_damaged_bundle이다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#형식을 어긴 manifest는 가져오지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-rejects-invalid-records
+    task_id: W25
+    kind: scenario
+    description: 현재 revision 포인터·복원 출처·체크포인트 연결·참조(없음·종류 불일치·경로 모양)·ID 중복·순번(0, 중복, 정수 최댓값)·원인·이름·버전이 맞지 않으면 rejected_damaged_bundle이다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#관계나 기록이 맞지 않는 묶음은 가져오지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-rejects-invalid-tree
+    task_id: W25
+    kind: scenario
+    description: 과거든 현재든 구성 규칙(순환, 없는 부모, 연결 폴더 부모, 중복 Node, 형제 순서, 이름, Node 모양, Wing·웹 링크 용도)을 어긴 revision이 있으면 rejected_damaged_bundle이다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#구성 규칙을 어긴 revision이 하나라도 있으면 가져오지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-rejects-attachment-problems
+    task_id: W25
+    kind: scenario
+    description: 첨부 파일 없음·크기 불일치·'attachments/<파일 이름>' 모양이 아닌 경로(다른 표기 포함)·심볼릭 링크·일반 파일 아님·허용하지 않는 형식·확장자 불일치는 rejected_attachment_unavailable이다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져올 수 없는 첨부가 하나라도 있으면 가져오지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-attachment-check-failure
+    task_id: W25
+    kind: scenario
+    description: 첨부 상태 확인 호출이 실패하면 failed_read이고 아무것도 만들지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#첨부 상태를 확인할 수 없으면 가져오지 않고 다시 시도할 수 있게 알린다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-manifest-read-failure
+    task_id: W25
+    kind: scenario
+    description: manifest.json의 존재·종류 확인 호출이나 읽기 호출이 실패하면 failed_read이고 아무것도 만들지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#manifest.json을 확인하거나 읽는 호출이 실패하면 가져오지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-validation-before-write
+    task_id: W25
+    kind: scenario
+    description: 거부된 요청은 첨부 저장 폴더와 저장소에 쓰기 호출을 한 번도 하지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#거부된 요청은 앱 저장소와 첨부 저장 폴더에 쓰기를 시작하지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-save-failure-leaves-nothing
+    task_id: W25
+    kind: scenario
+    description: 저장소 커밋이 실패하면 레코드 수가 그대로이고 첨부 저장 폴더가 비어 있으며 다시 열어도 새 Board가 없다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#저장소 커밋이 실패하면 새 Board가 생기지 않고 복사한 첨부도 남지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-attachment-copy-failure-cleans
+    task_id: W25
+    kind: scenario
+    description: 첨부 복사 중 읽기 실패는 failed_read, 쓰기 실패는 failed_save이고 복사하던 파일이 남지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#첨부를 복사하다 실패하면 새 Board가 생기지 않고 복사하던 파일도 남지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-cleanup-failure-no-board
+    task_id: W25
+    kind: scenario
+    description: 실패 뒤 복사한 첨부를 지우는 것까지 실패해도 새 Board는 없고 남은 파일은 어느 레코드도 가리키지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#실패 뒤 복사한 첨부를 지우는 것까지 실패해도 새 Board는 생기지 않는다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-failure-leaves-existing-data
+    task_id: W25
+    kind: scenario
+    description: 여섯 가지 거부·실패 모두에서 기존 Board의 레코드(접근 정보 포함)·묶음 폴더·연결 대상이 그대로이고 주인 없는 레코드가 생기지 않는다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#어떤 거부나 실패에서도 기존 Board·묶음 폴더·연결 대상은 그대로다
+    acceptance_refs:
+      - A16
+  - obligation_id: W25-save-failure-retry
+    task_id: W25
+    kind: scenario
+    description: 저장 실패 뒤 같은 시트에서 같은 폴더를 다시 골라 성공하면 Board 하나·첨부 파일 하나만 있다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#저장 실패 뒤 같은 시트에서 같은 폴더를 다시 골라 성공할 수 있다
+  - obligation_id: W25-service-boundary-order
+    task_id: W25
+    kind: scenario
+    description: 서비스가 결정표 import_request_outcome의 순서(manifest → 기록 → 첨부 → 저장)대로 결과를 정한다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#서비스는 결정표 import_request_outcome의 순서대로 결과를 정한다
+  - obligation_id: W25-version-before-damage
+    task_id: W25
+    kind: scenario
+    description: 새 형식 번호와 손상이 함께 있으면 rejected_unsupported_version이다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#새 형식 번호와 손상이 함께 있으면 형식 번호를 먼저 알린다
+  - obligation_id: W25-thousand-revisions
+    task_id: W25
+    kind: scenario
+    description: revision 1,000개 묶음을 한 번의 저장 단위로 가져오고 같은 원본 Node는 모든 구성에서 같은 새 ID다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#revision이 1,000개인 묶음도 한 번의 저장 단위로 가져온다
+  - obligation_id: W25-imported-board-editable
+    task_id: W25
+    kind: scenario
+    description: 가져온 Board에서 편집하면 순번 7이 생기고 이전 구성과 다른 Board는 그대로다
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/task-W25.feature#가져온 Board는 다른 Board와 같은 명령을 쓸 수 있다
+  - obligation_id: W25-import_request_outcome-R1
+    task_id: W25
+    kind: decision-rule
+    description: 고른 폴더에 manifest.json 일반 파일이 없으면 rejected_not_a_bundle
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R1
+  - obligation_id: W25-import_request_outcome-R2
+    task_id: W25
+    kind: decision-rule
+    description: manifest.json이 JSON이지만 이 형식의 묶음이 아니면 rejected_not_a_bundle
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R2
+  - obligation_id: W25-import_request_outcome-R3
+    task_id: W25
+    kind: decision-rule
+    description: manifest.json 읽기 호출이 실패하면 failed_read
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R3
+  - obligation_id: W25-import_request_outcome-R4
+    task_id: W25
+    kind: decision-rule
+    description: formatVersion 2 이상 또는 구성 기록 버전 3 이상이면 rejected_unsupported_version
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R4
+  - obligation_id: W25-import_request_outcome-R5
+    task_id: W25
+    kind: decision-rule
+    description: JSON으로 해석되지 않거나 형식 버전 1의 모양을 어기면 rejected_damaged_bundle
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R5
+  - obligation_id: W25-import_request_outcome-R6
+    task_id: W25
+    kind: decision-rule
+    description: 관계나 구성 규칙이 맞지 않으면 rejected_damaged_bundle
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R6
+  - obligation_id: W25-import_request_outcome-R7
+    task_id: W25
+    kind: decision-rule
+    description: 첨부 상태를 확인할 수 없으면 failed_read
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R7
+  - obligation_id: W25-import_request_outcome-R8
+    task_id: W25
+    kind: decision-rule
+    description: 가져올 수 없는 첨부가 있으면 rejected_attachment_unavailable
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R8
+  - obligation_id: W25-import_request_outcome-R9
+    task_id: W25
+    kind: decision-rule
+    description: 복사 중 묶음의 첨부를 읽지 못하면 failed_read
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R9
+  - obligation_id: W25-import_request_outcome-R10
+    task_id: W25
+    kind: decision-rule
+    description: 첨부 저장 폴더에 쓰지 못하면 failed_save
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R10
+  - obligation_id: W25-import_request_outcome-R11
+    task_id: W25
+    kind: decision-rule
+    description: 저장소 커밋이 실패하면 failed_save
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R11
+  - obligation_id: W25-import_request_outcome-R12
+    task_id: W25
+    kind: decision-rule
+    description: 모두 통과하고 커밋되면 imported
+    source: .spec-gate/runs/t-w25-5dc659bb/specs/revision-1/W25.decision.yaml#R12
+acceptance_coverage:
+  A15:
+    - W25-success-sheet-selects-board
+    - W25-creates-new-board
+    - W25-history-preserved
+    - W25-import-revision-appended
+    - W25-node-identity-across-revisions
+    - W25-snapshot-fields-preserved
+    - W25-references-recreated-without-access
+    - W25-checkpoints-preserved
+    - W25-attachments-copied
+    - W25-roundtrip-from-export
+    - W25-does-not-touch-targets
+    - W25-imported-items-show-access-required
+    - W25-reselect-fills-access-without-revision
+  A16:
+    - W25-rejects-not-a-bundle
+    - W25-rejects-unsupported-version
+    - W25-rejects-malformed-manifest
+    - W25-rejects-invalid-records
+    - W25-rejects-invalid-tree
+    - W25-rejects-attachment-problems
+    - W25-attachment-check-failure
+    - W25-manifest-read-failure
+    - W25-validation-before-write
+    - W25-save-failure-leaves-nothing
+    - W25-attachment-copy-failure-cleans
+    - W25-cleanup-failure-no-board
+    - W25-failure-leaves-existing-data
+decision_vectors:
+  - decision_id: import_request_outcome
+    rules:
+      - rule_id: R1
+        obligation_id: W25-import_request_outcome-R1
+        wins:
+          - inputs: &a136
+              manifest: missing
+              records: valid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a112
+              manifest: missing
+              records: valid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a120
+              manifest: missing
+              records: valid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a128
+              manifest: missing
+              records: valid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a89
+              manifest: missing
+              records: valid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a90
+              manifest: missing
+              records: valid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a91
+              manifest: missing
+              records: valid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a92
+              manifest: missing
+              records: valid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a65
+              manifest: missing
+              records: valid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a66
+              manifest: missing
+              records: valid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a67
+              manifest: missing
+              records: valid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a68
+              manifest: missing
+              records: valid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a1
+              manifest: missing
+              records: invalid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a2
+              manifest: missing
+              records: invalid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a3
+              manifest: missing
+              records: invalid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a4
+              manifest: missing
+              records: invalid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a5
+              manifest: missing
+              records: invalid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a6
+              manifest: missing
+              records: invalid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a7
+              manifest: missing
+              records: invalid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a8
+              manifest: missing
+              records: invalid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a9
+              manifest: missing
+              records: invalid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a10
+              manifest: missing
+              records: invalid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a11
+              manifest: missing
+              records: invalid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a12
+              manifest: missing
+              records: invalid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+        shadowed: []
+      - rule_id: R2
+        obligation_id: W25-import_request_outcome-R2
+        wins:
+          - inputs: &a138
+              manifest: not_a_bundle
+              records: valid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a114
+              manifest: not_a_bundle
+              records: valid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a122
+              manifest: not_a_bundle
+              records: valid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a130
+              manifest: not_a_bundle
+              records: valid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a97
+              manifest: not_a_bundle
+              records: valid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a98
+              manifest: not_a_bundle
+              records: valid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a99
+              manifest: not_a_bundle
+              records: valid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a100
+              manifest: not_a_bundle
+              records: valid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a73
+              manifest: not_a_bundle
+              records: valid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a74
+              manifest: not_a_bundle
+              records: valid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a75
+              manifest: not_a_bundle
+              records: valid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a76
+              manifest: not_a_bundle
+              records: valid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a25
+              manifest: not_a_bundle
+              records: invalid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a26
+              manifest: not_a_bundle
+              records: invalid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a27
+              manifest: not_a_bundle
+              records: invalid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a28
+              manifest: not_a_bundle
+              records: invalid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a29
+              manifest: not_a_bundle
+              records: invalid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a30
+              manifest: not_a_bundle
+              records: invalid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a31
+              manifest: not_a_bundle
+              records: invalid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a32
+              manifest: not_a_bundle
+              records: invalid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a33
+              manifest: not_a_bundle
+              records: invalid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a34
+              manifest: not_a_bundle
+              records: invalid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a35
+              manifest: not_a_bundle
+              records: invalid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_not_a_bundle
+          - inputs: &a36
+              manifest: not_a_bundle
+              records: invalid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_not_a_bundle
+        shadowed: []
+      - rule_id: R3
+        obligation_id: W25-import_request_outcome-R3
+        wins:
+          - inputs: &a137
+              manifest: read_failed
+              records: valid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: failed_read
+          - inputs: &a113
+              manifest: read_failed
+              records: valid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a121
+              manifest: read_failed
+              records: valid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a129
+              manifest: read_failed
+              records: valid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a93
+              manifest: read_failed
+              records: valid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: failed_read
+          - inputs: &a94
+              manifest: read_failed
+              records: valid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a95
+              manifest: read_failed
+              records: valid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a96
+              manifest: read_failed
+              records: valid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a69
+              manifest: read_failed
+              records: valid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: failed_read
+          - inputs: &a70
+              manifest: read_failed
+              records: valid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a71
+              manifest: read_failed
+              records: valid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a72
+              manifest: read_failed
+              records: valid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a13
+              manifest: read_failed
+              records: invalid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: failed_read
+          - inputs: &a14
+              manifest: read_failed
+              records: invalid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a15
+              manifest: read_failed
+              records: invalid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a16
+              manifest: read_failed
+              records: invalid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a17
+              manifest: read_failed
+              records: invalid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: failed_read
+          - inputs: &a18
+              manifest: read_failed
+              records: invalid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a19
+              manifest: read_failed
+              records: invalid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a20
+              manifest: read_failed
+              records: invalid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a21
+              manifest: read_failed
+              records: invalid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: failed_read
+          - inputs: &a22
+              manifest: read_failed
+              records: invalid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a23
+              manifest: read_failed
+              records: invalid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a24
+              manifest: read_failed
+              records: invalid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: failed_read
+        shadowed: []
+      - rule_id: R4
+        obligation_id: W25-import_request_outcome-R4
+        wins:
+          - inputs: &a139
+              manifest: unsupported_version
+              records: valid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a115
+              manifest: unsupported_version
+              records: valid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a123
+              manifest: unsupported_version
+              records: valid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a131
+              manifest: unsupported_version
+              records: valid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a101
+              manifest: unsupported_version
+              records: valid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a102
+              manifest: unsupported_version
+              records: valid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a103
+              manifest: unsupported_version
+              records: valid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a104
+              manifest: unsupported_version
+              records: valid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a77
+              manifest: unsupported_version
+              records: valid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a78
+              manifest: unsupported_version
+              records: valid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a79
+              manifest: unsupported_version
+              records: valid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a80
+              manifest: unsupported_version
+              records: valid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a37
+              manifest: unsupported_version
+              records: invalid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a38
+              manifest: unsupported_version
+              records: invalid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a39
+              manifest: unsupported_version
+              records: invalid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a40
+              manifest: unsupported_version
+              records: invalid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a41
+              manifest: unsupported_version
+              records: invalid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a42
+              manifest: unsupported_version
+              records: invalid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a43
+              manifest: unsupported_version
+              records: invalid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a44
+              manifest: unsupported_version
+              records: invalid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a45
+              manifest: unsupported_version
+              records: invalid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a46
+              manifest: unsupported_version
+              records: invalid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a47
+              manifest: unsupported_version
+              records: invalid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_unsupported_version
+          - inputs: &a48
+              manifest: unsupported_version
+              records: invalid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_unsupported_version
+        shadowed: []
+      - rule_id: R5
+        obligation_id: W25-import_request_outcome-R5
+        wins:
+          - inputs: &a140
+              manifest: malformed
+              records: valid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a116
+              manifest: malformed
+              records: valid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a124
+              manifest: malformed
+              records: valid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a132
+              manifest: malformed
+              records: valid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a105
+              manifest: malformed
+              records: valid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a106
+              manifest: malformed
+              records: valid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a107
+              manifest: malformed
+              records: valid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a108
+              manifest: malformed
+              records: valid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a81
+              manifest: malformed
+              records: valid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a82
+              manifest: malformed
+              records: valid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a83
+              manifest: malformed
+              records: valid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a84
+              manifest: malformed
+              records: valid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a49
+              manifest: malformed
+              records: invalid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a50
+              manifest: malformed
+              records: invalid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a51
+              manifest: malformed
+              records: invalid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a52
+              manifest: malformed
+              records: invalid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a53
+              manifest: malformed
+              records: invalid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a54
+              manifest: malformed
+              records: invalid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a55
+              manifest: malformed
+              records: invalid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a56
+              manifest: malformed
+              records: invalid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a57
+              manifest: malformed
+              records: invalid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a58
+              manifest: malformed
+              records: invalid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a59
+              manifest: malformed
+              records: invalid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a60
+              manifest: malformed
+              records: invalid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+        shadowed: []
+      - rule_id: R6
+        obligation_id: W25-import_request_outcome-R6
+        wins:
+          - inputs: &a135
+              manifest: readable
+              records: invalid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a111
+              manifest: readable
+              records: invalid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a119
+              manifest: readable
+              records: invalid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a127
+              manifest: readable
+              records: invalid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a85
+              manifest: readable
+              records: invalid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a86
+              manifest: readable
+              records: invalid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a87
+              manifest: readable
+              records: invalid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a88
+              manifest: readable
+              records: invalid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a61
+              manifest: readable
+              records: invalid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a62
+              manifest: readable
+              records: invalid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a63
+              manifest: readable
+              records: invalid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_damaged_bundle
+          - inputs: &a64
+              manifest: readable
+              records: invalid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: rejected_damaged_bundle
+        shadowed:
+          - inputs: *a1
+            winner: R1
+          - inputs: *a2
+            winner: R1
+          - inputs: *a3
+            winner: R1
+          - inputs: *a4
+            winner: R1
+          - inputs: *a5
+            winner: R1
+          - inputs: *a6
+            winner: R1
+          - inputs: *a7
+            winner: R1
+          - inputs: *a8
+            winner: R1
+          - inputs: *a9
+            winner: R1
+          - inputs: *a10
+            winner: R1
+          - inputs: *a11
+            winner: R1
+          - inputs: *a12
+            winner: R1
+          - inputs: *a13
+            winner: R3
+          - inputs: *a14
+            winner: R3
+          - inputs: *a15
+            winner: R3
+          - inputs: *a16
+            winner: R3
+          - inputs: *a17
+            winner: R3
+          - inputs: *a18
+            winner: R3
+          - inputs: *a19
+            winner: R3
+          - inputs: *a20
+            winner: R3
+          - inputs: *a21
+            winner: R3
+          - inputs: *a22
+            winner: R3
+          - inputs: *a23
+            winner: R3
+          - inputs: *a24
+            winner: R3
+          - inputs: *a25
+            winner: R2
+          - inputs: *a26
+            winner: R2
+          - inputs: *a27
+            winner: R2
+          - inputs: *a28
+            winner: R2
+          - inputs: *a29
+            winner: R2
+          - inputs: *a30
+            winner: R2
+          - inputs: *a31
+            winner: R2
+          - inputs: *a32
+            winner: R2
+          - inputs: *a33
+            winner: R2
+          - inputs: *a34
+            winner: R2
+          - inputs: *a35
+            winner: R2
+          - inputs: *a36
+            winner: R2
+          - inputs: *a37
+            winner: R4
+          - inputs: *a38
+            winner: R4
+          - inputs: *a39
+            winner: R4
+          - inputs: *a40
+            winner: R4
+          - inputs: *a41
+            winner: R4
+          - inputs: *a42
+            winner: R4
+          - inputs: *a43
+            winner: R4
+          - inputs: *a44
+            winner: R4
+          - inputs: *a45
+            winner: R4
+          - inputs: *a46
+            winner: R4
+          - inputs: *a47
+            winner: R4
+          - inputs: *a48
+            winner: R4
+          - inputs: *a49
+            winner: R5
+          - inputs: *a50
+            winner: R5
+          - inputs: *a51
+            winner: R5
+          - inputs: *a52
+            winner: R5
+          - inputs: *a53
+            winner: R5
+          - inputs: *a54
+            winner: R5
+          - inputs: *a55
+            winner: R5
+          - inputs: *a56
+            winner: R5
+          - inputs: *a57
+            winner: R5
+          - inputs: *a58
+            winner: R5
+          - inputs: *a59
+            winner: R5
+          - inputs: *a60
+            winner: R5
+      - rule_id: R7
+        obligation_id: W25-import_request_outcome-R7
+        wins:
+          - inputs: &a134
+              manifest: readable
+              records: valid
+              attachments: check_failed
+              commit: saved
+            expected:
+              outcome: failed_read
+          - inputs: &a110
+              manifest: readable
+              records: valid
+              attachments: check_failed
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a118
+              manifest: readable
+              records: valid
+              attachments: check_failed
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_read
+          - inputs: &a126
+              manifest: readable
+              records: valid
+              attachments: check_failed
+              commit: save_failed
+            expected:
+              outcome: failed_read
+        shadowed:
+          - inputs: *a61
+            winner: R6
+          - inputs: *a62
+            winner: R6
+          - inputs: *a63
+            winner: R6
+          - inputs: *a64
+            winner: R6
+          - inputs: *a65
+            winner: R1
+          - inputs: *a66
+            winner: R1
+          - inputs: *a67
+            winner: R1
+          - inputs: *a68
+            winner: R1
+          - inputs: *a9
+            winner: R1
+          - inputs: *a10
+            winner: R1
+          - inputs: *a11
+            winner: R1
+          - inputs: *a12
+            winner: R1
+          - inputs: *a69
+            winner: R3
+          - inputs: *a70
+            winner: R3
+          - inputs: *a71
+            winner: R3
+          - inputs: *a72
+            winner: R3
+          - inputs: *a21
+            winner: R3
+          - inputs: *a22
+            winner: R3
+          - inputs: *a23
+            winner: R3
+          - inputs: *a24
+            winner: R3
+          - inputs: *a73
+            winner: R2
+          - inputs: *a74
+            winner: R2
+          - inputs: *a75
+            winner: R2
+          - inputs: *a76
+            winner: R2
+          - inputs: *a33
+            winner: R2
+          - inputs: *a34
+            winner: R2
+          - inputs: *a35
+            winner: R2
+          - inputs: *a36
+            winner: R2
+          - inputs: *a77
+            winner: R4
+          - inputs: *a78
+            winner: R4
+          - inputs: *a79
+            winner: R4
+          - inputs: *a80
+            winner: R4
+          - inputs: *a45
+            winner: R4
+          - inputs: *a46
+            winner: R4
+          - inputs: *a47
+            winner: R4
+          - inputs: *a48
+            winner: R4
+          - inputs: *a81
+            winner: R5
+          - inputs: *a82
+            winner: R5
+          - inputs: *a83
+            winner: R5
+          - inputs: *a84
+            winner: R5
+          - inputs: *a57
+            winner: R5
+          - inputs: *a58
+            winner: R5
+          - inputs: *a59
+            winner: R5
+          - inputs: *a60
+            winner: R5
+      - rule_id: R8
+        obligation_id: W25-import_request_outcome-R8
+        wins:
+          - inputs: &a133
+              manifest: readable
+              records: valid
+              attachments: unavailable
+              commit: saved
+            expected:
+              outcome: rejected_attachment_unavailable
+          - inputs: &a109
+              manifest: readable
+              records: valid
+              attachments: unavailable
+              commit: attachment_read_failed
+            expected:
+              outcome: rejected_attachment_unavailable
+          - inputs: &a117
+              manifest: readable
+              records: valid
+              attachments: unavailable
+              commit: attachment_write_failed
+            expected:
+              outcome: rejected_attachment_unavailable
+          - inputs: &a125
+              manifest: readable
+              records: valid
+              attachments: unavailable
+              commit: save_failed
+            expected:
+              outcome: rejected_attachment_unavailable
+        shadowed:
+          - inputs: *a85
+            winner: R6
+          - inputs: *a86
+            winner: R6
+          - inputs: *a87
+            winner: R6
+          - inputs: *a88
+            winner: R6
+          - inputs: *a89
+            winner: R1
+          - inputs: *a90
+            winner: R1
+          - inputs: *a91
+            winner: R1
+          - inputs: *a92
+            winner: R1
+          - inputs: *a5
+            winner: R1
+          - inputs: *a6
+            winner: R1
+          - inputs: *a7
+            winner: R1
+          - inputs: *a8
+            winner: R1
+          - inputs: *a93
+            winner: R3
+          - inputs: *a94
+            winner: R3
+          - inputs: *a95
+            winner: R3
+          - inputs: *a96
+            winner: R3
+          - inputs: *a17
+            winner: R3
+          - inputs: *a18
+            winner: R3
+          - inputs: *a19
+            winner: R3
+          - inputs: *a20
+            winner: R3
+          - inputs: *a97
+            winner: R2
+          - inputs: *a98
+            winner: R2
+          - inputs: *a99
+            winner: R2
+          - inputs: *a100
+            winner: R2
+          - inputs: *a29
+            winner: R2
+          - inputs: *a30
+            winner: R2
+          - inputs: *a31
+            winner: R2
+          - inputs: *a32
+            winner: R2
+          - inputs: *a101
+            winner: R4
+          - inputs: *a102
+            winner: R4
+          - inputs: *a103
+            winner: R4
+          - inputs: *a104
+            winner: R4
+          - inputs: *a41
+            winner: R4
+          - inputs: *a42
+            winner: R4
+          - inputs: *a43
+            winner: R4
+          - inputs: *a44
+            winner: R4
+          - inputs: *a105
+            winner: R5
+          - inputs: *a106
+            winner: R5
+          - inputs: *a107
+            winner: R5
+          - inputs: *a108
+            winner: R5
+          - inputs: *a53
+            winner: R5
+          - inputs: *a54
+            winner: R5
+          - inputs: *a55
+            winner: R5
+          - inputs: *a56
+            winner: R5
+      - rule_id: R9
+        obligation_id: W25-import_request_outcome-R9
+        wins:
+          - inputs:
+              manifest: readable
+              records: valid
+              attachments: available
+              commit: attachment_read_failed
+            expected:
+              outcome: failed_read
+        shadowed:
+          - inputs: *a109
+            winner: R8
+          - inputs: *a110
+            winner: R7
+          - inputs: *a111
+            winner: R6
+          - inputs: *a86
+            winner: R6
+          - inputs: *a62
+            winner: R6
+          - inputs: *a112
+            winner: R1
+          - inputs: *a90
+            winner: R1
+          - inputs: *a66
+            winner: R1
+          - inputs: *a2
+            winner: R1
+          - inputs: *a6
+            winner: R1
+          - inputs: *a10
+            winner: R1
+          - inputs: *a113
+            winner: R3
+          - inputs: *a94
+            winner: R3
+          - inputs: *a70
+            winner: R3
+          - inputs: *a14
+            winner: R3
+          - inputs: *a18
+            winner: R3
+          - inputs: *a22
+            winner: R3
+          - inputs: *a114
+            winner: R2
+          - inputs: *a98
+            winner: R2
+          - inputs: *a74
+            winner: R2
+          - inputs: *a26
+            winner: R2
+          - inputs: *a30
+            winner: R2
+          - inputs: *a34
+            winner: R2
+          - inputs: *a115
+            winner: R4
+          - inputs: *a102
+            winner: R4
+          - inputs: *a78
+            winner: R4
+          - inputs: *a38
+            winner: R4
+          - inputs: *a42
+            winner: R4
+          - inputs: *a46
+            winner: R4
+          - inputs: *a116
+            winner: R5
+          - inputs: *a106
+            winner: R5
+          - inputs: *a82
+            winner: R5
+          - inputs: *a50
+            winner: R5
+          - inputs: *a54
+            winner: R5
+          - inputs: *a58
+            winner: R5
+      - rule_id: R10
+        obligation_id: W25-import_request_outcome-R10
+        wins:
+          - inputs:
+              manifest: readable
+              records: valid
+              attachments: available
+              commit: attachment_write_failed
+            expected:
+              outcome: failed_save
+        shadowed:
+          - inputs: *a117
+            winner: R8
+          - inputs: *a118
+            winner: R7
+          - inputs: *a119
+            winner: R6
+          - inputs: *a87
+            winner: R6
+          - inputs: *a63
+            winner: R6
+          - inputs: *a120
+            winner: R1
+          - inputs: *a91
+            winner: R1
+          - inputs: *a67
+            winner: R1
+          - inputs: *a3
+            winner: R1
+          - inputs: *a7
+            winner: R1
+          - inputs: *a11
+            winner: R1
+          - inputs: *a121
+            winner: R3
+          - inputs: *a95
+            winner: R3
+          - inputs: *a71
+            winner: R3
+          - inputs: *a15
+            winner: R3
+          - inputs: *a19
+            winner: R3
+          - inputs: *a23
+            winner: R3
+          - inputs: *a122
+            winner: R2
+          - inputs: *a99
+            winner: R2
+          - inputs: *a75
+            winner: R2
+          - inputs: *a27
+            winner: R2
+          - inputs: *a31
+            winner: R2
+          - inputs: *a35
+            winner: R2
+          - inputs: *a123
+            winner: R4
+          - inputs: *a103
+            winner: R4
+          - inputs: *a79
+            winner: R4
+          - inputs: *a39
+            winner: R4
+          - inputs: *a43
+            winner: R4
+          - inputs: *a47
+            winner: R4
+          - inputs: *a124
+            winner: R5
+          - inputs: *a107
+            winner: R5
+          - inputs: *a83
+            winner: R5
+          - inputs: *a51
+            winner: R5
+          - inputs: *a55
+            winner: R5
+          - inputs: *a59
+            winner: R5
+      - rule_id: R11
+        obligation_id: W25-import_request_outcome-R11
+        wins:
+          - inputs:
+              manifest: readable
+              records: valid
+              attachments: available
+              commit: save_failed
+            expected:
+              outcome: failed_save
+        shadowed:
+          - inputs: *a125
+            winner: R8
+          - inputs: *a126
+            winner: R7
+          - inputs: *a127
+            winner: R6
+          - inputs: *a88
+            winner: R6
+          - inputs: *a64
+            winner: R6
+          - inputs: *a128
+            winner: R1
+          - inputs: *a92
+            winner: R1
+          - inputs: *a68
+            winner: R1
+          - inputs: *a4
+            winner: R1
+          - inputs: *a8
+            winner: R1
+          - inputs: *a12
+            winner: R1
+          - inputs: *a129
+            winner: R3
+          - inputs: *a96
+            winner: R3
+          - inputs: *a72
+            winner: R3
+          - inputs: *a16
+            winner: R3
+          - inputs: *a20
+            winner: R3
+          - inputs: *a24
+            winner: R3
+          - inputs: *a130
+            winner: R2
+          - inputs: *a100
+            winner: R2
+          - inputs: *a76
+            winner: R2
+          - inputs: *a28
+            winner: R2
+          - inputs: *a32
+            winner: R2
+          - inputs: *a36
+            winner: R2
+          - inputs: *a131
+            winner: R4
+          - inputs: *a104
+            winner: R4
+          - inputs: *a80
+            winner: R4
+          - inputs: *a40
+            winner: R4
+          - inputs: *a44
+            winner: R4
+          - inputs: *a48
+            winner: R4
+          - inputs: *a132
+            winner: R5
+          - inputs: *a108
+            winner: R5
+          - inputs: *a84
+            winner: R5
+          - inputs: *a52
+            winner: R5
+          - inputs: *a56
+            winner: R5
+          - inputs: *a60
+            winner: R5
+      - rule_id: R12
+        obligation_id: W25-import_request_outcome-R12
+        wins:
+          - inputs:
+              manifest: readable
+              records: valid
+              attachments: available
+              commit: saved
+            expected:
+              outcome: imported
+        shadowed:
+          - inputs: *a133
+            winner: R8
+          - inputs: *a134
+            winner: R7
+          - inputs: *a135
+            winner: R6
+          - inputs: *a85
+            winner: R6
+          - inputs: *a61
+            winner: R6
+          - inputs: *a136
+            winner: R1
+          - inputs: *a89
+            winner: R1
+          - inputs: *a65
+            winner: R1
+          - inputs: *a1
+            winner: R1
+          - inputs: *a5
+            winner: R1
+          - inputs: *a9
+            winner: R1
+          - inputs: *a137
+            winner: R3
+          - inputs: *a93
+            winner: R3
+          - inputs: *a69
+            winner: R3
+          - inputs: *a13
+            winner: R3
+          - inputs: *a17
+            winner: R3
+          - inputs: *a21
+            winner: R3
+          - inputs: *a138
+            winner: R2
+          - inputs: *a97
+            winner: R2
+          - inputs: *a73
+            winner: R2
+          - inputs: *a25
+            winner: R2
+          - inputs: *a29
+            winner: R2
+          - inputs: *a33
+            winner: R2
+          - inputs: *a139
+            winner: R4
+          - inputs: *a101
+            winner: R4
+          - inputs: *a77
+            winner: R4
+          - inputs: *a37
+            winner: R4
+          - inputs: *a41
+            winner: R4
+          - inputs: *a45
+            winner: R4
+          - inputs: *a140
+            winner: R5
+          - inputs: *a105
+            winner: R5
+          - inputs: *a81
+            winner: R5
+          - inputs: *a49
+            winner: R5
+          - inputs: *a53
+            winner: R5
+          - inputs: *a57
+            winner: R5
+decision_log: .spec-gate/runs/t-w25-5dc659bb/decision-log.yaml
+critic_report: .spec-gate/runs/t-w25-5dc659bb/critic-pass-2.yaml
+non_blocking_notes:
+  - finding_id: F-W25-12
+    task_id: W25
+    note: 첨부를 최종 이름으로 첨부 저장 폴더에 먼저 복사한 뒤 커밋하므로, 복사와 커밋 사이에 앱이 종료되면(강제 종료, 충돌) 어느 레코드도 가리키지 않는 파일이 남고 이를 치우는 주체가 명세에 없다. 새 Board가 부분 생성되지는 않으므로 A16의 경계는 지켜지지만, PRD §7이 말하는 staging과 TECH_STACK의 고아 파일 정리 규칙에 대해 이 경우를 받아들이는지 미루는지 적혀 있지 않다.
+  - finding_id: F-W25-13
+    task_id: W25
+    note: 손으로 고친 묶음에서 체크포인트 제목이 빈 문자열이거나 공백뿐이면 그대로 가져와, 앱의 저장 경로로는 만들 수 없는 '제목 없는 체크포인트'가 저장소에 생긴다. Node 이름과 Board 이름은 구성 규칙으로 거부하면서 체크포인트 제목만 보지 않는 이유가 기준 문서에 근거하지 않는다. 내보내기가 만든 묶음에서는 나오지 않으므로 수용 기준의 경계를 바꾸지는 않는다.
+  - finding_id: F-W25-14
+    task_id: W25
+    note: 세 곳의 Given·Then이 fixture를 하나로 정하지 못한다. :280은 Background의 T 조건 가운데 어느 부분을 덮어쓰는지 밝히지 않는다 (병합 규칙으로 따져 보면 순번 5 기록 시각이 T보다 이르든 늦든 기대 결과는 같으므로 결과가 틀리지는 않는다). :336·:353은 어느 경로 칸을 실제 폴더로 두는지, :323은 '값이 같다'에서 접근 정보를 빼는지를 읽는 사람이 채워야 한다.
+  - finding_id: F-W25-15
+    task_id: W25
+    note: 이전 패스의 발견 F-W25-1~9를 revision 1의 글에서 하나씩 다시 확인했고 모두 닫혔다. F-W25-1(major)은 더해지는 '가져오기' 기록을 칸과 안의 값 모두 버전 2로 쓰고 옮기는 기록은 제 버전을 유지한다고 정했으며(0021과 일치) 버전 1·섞인 묶음 시나리오와 obligation W25-version1-records-kept, W25-mixed-versions-kept가 생겼다. F-W25-2~9는 요청한 시나리오·예시 행·정의·실제 문구가 들어갔다. 결정표는 선언된 값 안에서 빈 칸이 없고, 읽기로 얻는 입력마다 실패 값(read_failed, check_failed)과 규칙이 있다. 정책 질문 Q-W25-1~4의 답(모두 A)은 questions.yaml·decision-log.yaml과 manifest 사본이 같고 명세가 그 답을 따른다. 과거 화면·보관된 Board에서의 접근 정보 채우기는 PRD §6-H와 0012 결정 2의 글자와 다르지만 Q-W25-2의 A·B 설명에 근거한 예외로 manifest :70에 적혔고 0040과 PRD 갱신 순서도 남겼으므로 새 질문으로 올리지 않는다.
+  - finding_id: F-W25-16
+    task_id: W25
+    note: 형식 버전 1의 필수 칸 목록은 0039에서 읽을 수 있어 구현이 갈리지는 않는다. exportedAt·references 칸이 없는 경우와 어느 revision에서도 쓰이지 않는 참조가 모양을 어긴 경우는 예시가 없으니 Domain 단위 테스트에서 경계로 더하면 좋다. 서비스 경계 Outline과 결정 규칙 obligation의 중복은 W24와 같은 구성이라 수정을 요청하지 않는다.

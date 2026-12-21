@@ -140,7 +140,8 @@ Security-Scoped Bookmark는 파일 백업도, 다른 Mac에서 사용할 수 있
 - 내보내기는 schema version이 있는 JSON과 선택적인 첨부 이미지 묶음. 묶음 형식 버전 1(폴더 안의 `manifest.json`과 `attachments/`)과
   내보내기를 거부하는 경우는 [0039](decisions/0039-export-bundle-format-and-refusals.md)가 기준이다
 - 내보내기에는 경로 정보가 포함될 수 있음을 사용자에게 설명
-- import는 경로를 복구하고 필요한 대상 접근은 사용자에게 다시 요청
+- import는 경로를 복구하고 필요한 대상 접근은 사용자에게 다시 요청. 새 프로젝트로 만들 때의 이력·ID 재매핑·거부 판정과
+  접근 정보가 없는 참조를 채우는 규칙은 [0040](decisions/0040-import-creates-board-and-fills-access.md)이 기준이다
 - 실행 중 DB 파일 복사 대신 앱 데이터 모델 기반 export를 기본 백업 경로로 사용
 - 이미지 첨부와 DB 저장 실패 사이에 고아 파일이 남지 않도록 정리 규칙 마련
 

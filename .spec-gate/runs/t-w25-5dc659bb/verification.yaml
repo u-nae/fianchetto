@@ -1,0 +1,364 @@
+schema_version: "1.0"
+run_id: t-w25-5dc659bb
+task_id: W25
+checked_at: 2026-12-20T16:29:06.263Z
+test_globs:
+  - FianchettoTests/**/*.swift
+  - FianchettoUITests/**/*.swift
+obligations:
+  - obligation_id: W25-file-menu-placement
+    covered: true
+    locations:
+      - FianchettoUITests/BoardBrowserUITests.swift:559
+  - obligation_id: W25-entry-enablement
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:124
+  - obligation_id: W25-menu-opens-chooser
+    covered: true
+    locations:
+      - FianchettoTests/Platform/ImportFileSystemTests.swift:48
+  - obligation_id: W25-chooser-cancel-changes-nothing
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:252
+  - obligation_id: W25-import-phase-blocks-commands
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:339
+  - obligation_id: W25-store-closed-during-chooser
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:398
+  - obligation_id: W25-progress-sheet
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:418
+  - obligation_id: W25-success-sheet-selects-board
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:448
+  - obligation_id: W25-done-only-after-save
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:476
+  - obligation_id: W25-success-without-linked-items
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:489
+  - obligation_id: W25-failure-messages
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:523
+  - obligation_id: W25-failure-retry-other-folder
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:554
+      - FianchettoTests/Features/ImportModelTests.swift:575
+  - obligation_id: W25-failure-retry-cancel
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:592
+  - obligation_id: W25-failure-sheet-keyboard
+    covered: true
+    locations:
+      - FianchettoUITests/BoardBrowserUITests.swift:559
+  - obligation_id: W25-done-sheet-keyboard
+    covered: true
+    locations:
+      - FianchettoUITests/BoardBrowserUITests.swift:559
+  - obligation_id: W25-creates-new-board
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:95
+  - obligation_id: W25-origin-records-source
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:95
+  - obligation_id: W25-origin-replaces-bundle-origin
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:324
+  - obligation_id: W25-archived-bundle-imports-active
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:95
+  - obligation_id: W25-history-preserved
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:845
+      - FianchettoTests/Features/ImportModelTests.swift:858
+      - FianchettoTests/Persistence/ImportStoreTests.swift:120
+  - obligation_id: W25-import-revision-appended
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:120
+  - obligation_id: W25-import-revision-uses-current
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:309
+  - obligation_id: W25-version1-records-kept
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:289
+  - obligation_id: W25-mixed-versions-kept
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:302
+  - obligation_id: W25-node-identity-across-revisions
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:228
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:373
+  - obligation_id: W25-snapshot-fields-preserved
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:248
+  - obligation_id: W25-unknown-values-preserved
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:271
+      - FianchettoTests/Services/BoardImportBundleTests.swift:345
+  - obligation_id: W25-references-recreated-without-access
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:151
+  - obligation_id: W25-unused-reference-not-imported
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:349
+  - obligation_id: W25-checkpoints-preserved
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:151
+  - obligation_id: W25-later-checkpoint-above-import-row
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:827
+  - obligation_id: W25-attachments-copied
+    covered: true
+    locations:
+      - FianchettoTests/Platform/ImportFileSystemTests.swift:33
+      - FianchettoTests/Services/BoardImportBundleTests.swift:138
+  - obligation_id: W25-attachment-order
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:160
+  - obligation_id: W25-minimal-bundle
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:358
+      - FianchettoTests/Services/BoardImportBundleTests.swift:180
+  - obligation_id: W25-no-attachments-folder
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:180
+  - obligation_id: W25-unknown-manifest-keys-ignored
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:336
+  - obligation_id: W25-roundtrip-from-export
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:345
+  - obligation_id: W25-same-bundle-twice
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:201
+  - obligation_id: W25-does-not-touch-targets
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:220
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:212
+  - obligation_id: W25-imported-items-show-access-required
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:630
+  - obligation_id: W25-empty-access-status-ignores-disk
+    covered: true
+    locations:
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:47
+  - obligation_id: W25-reselect-fills-access-without-revision
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:698
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:60
+  - obligation_id: W25-open-without-access
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:658
+  - obligation_id: W25-reselect-chooser-cancel
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:680
+  - obligation_id: W25-change-target-without-access
+    covered: true
+    locations:
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:226
+  - obligation_id: W25-fill-applies-to-past
+    covered: true
+    locations:
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:83
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:96
+  - obligation_id: W25-fill-from-past-view
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:716
+  - obligation_id: W25-fill-on-archived
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:741
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:110
+  - obligation_id: W25-fill-rejects-unusable-target
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:760
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:124
+  - obligation_id: W25-fill-save-failure
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:782
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:143
+  - obligation_id: W25-reselect-after-fill-existing-rules
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:799
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:157
+  - obligation_id: W25-reselect-with-access-unchanged
+    covered: true
+    locations:
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:178
+  - obligation_id: W25-rejects-not-a-bundle
+    covered: true
+    locations:
+      - FianchettoTests/Platform/ImportFileSystemTests.swift:10
+      - FianchettoTests/Services/BoardImportBundleTests.swift:95
+  - obligation_id: W25-rejects-unsupported-version
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:52
+  - obligation_id: W25-rejects-malformed-manifest
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:116
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:93
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:98
+  - obligation_id: W25-rejects-invalid-records
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:178
+  - obligation_id: W25-rejects-invalid-tree
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:220
+  - obligation_id: W25-rejects-attachment-problems
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:395
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:407
+      - FianchettoTests/Services/BoardImportBundleTests.swift:81
+  - obligation_id: W25-attachment-check-failure
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:169
+  - obligation_id: W25-manifest-read-failure
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:155
+  - obligation_id: W25-validation-before-write
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:182
+  - obligation_id: W25-save-failure-leaves-nothing
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:189
+      - FianchettoTests/Persistence/ImportStoreTests.swift:207
+      - FianchettoTests/Services/BoardImportBundleTests.swift:267
+      - FianchettoTests/Services/BoardImportBundleTests.swift:300
+  - obligation_id: W25-attachment-copy-failure-cleans
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:244
+  - obligation_id: W25-cleanup-failure-no-board
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:283
+  - obligation_id: W25-failure-leaves-existing-data
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportBundleTests.swift:317
+  - obligation_id: W25-save-failure-retry
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:611
+  - obligation_id: W25-service-boundary-order
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:138
+  - obligation_id: W25-version-before-damage
+    covered: true
+    locations:
+      - FianchettoTests/Domain/BoardImportPlannerTests.swift:58
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:204
+  - obligation_id: W25-thousand-revisions
+    covered: true
+    locations:
+      - FianchettoTests/Persistence/ImportStoreTests.swift:220
+  - obligation_id: W25-imported-board-editable
+    covered: true
+    locations:
+      - FianchettoTests/Features/ImportModelTests.swift:872
+      - FianchettoTests/Services/EmptyAccessReferenceTests.swift:206
+  - obligation_id: W25-import_request_outcome-R1
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:69
+  - obligation_id: W25-import_request_outcome-R2
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:75
+  - obligation_id: W25-import_request_outcome-R3
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:81
+  - obligation_id: W25-import_request_outcome-R4
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:87
+  - obligation_id: W25-import_request_outcome-R5
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:93
+  - obligation_id: W25-import_request_outcome-R6
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:99
+  - obligation_id: W25-import_request_outcome-R7
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:106
+  - obligation_id: W25-import_request_outcome-R8
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:112
+  - obligation_id: W25-import_request_outcome-R9
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:118
+  - obligation_id: W25-import_request_outcome-R10
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:123
+  - obligation_id: W25-import_request_outcome-R11
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:128
+  - obligation_id: W25-import_request_outcome-R12
+    covered: true
+    locations:
+      - FianchettoTests/Services/BoardImportOutcomeTests.swift:133
+uncovered_count: 0
+test_command: null
+human_confirmed_tests: true
+status_written: done

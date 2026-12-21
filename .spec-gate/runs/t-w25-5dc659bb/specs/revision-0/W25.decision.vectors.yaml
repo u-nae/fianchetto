@@ -1,0 +1,2488 @@
+schema_version: "1.0"
+decision_id: import_request_outcome
+table: .spec-gate/runs/t-w25-5dc659bb/specs/revision-0/W25.decision.yaml
+table_fingerprint: ad1bf552905803cf070cf1c9d5efa7b56cb6ebb98872b6350cb0a40445511068
+cells_total: 144
+rules:
+  - rule_id: R1
+    obligation_id: W25-import_request_outcome-R1
+    wins:
+      - inputs: &a136
+          manifest: missing
+          records: valid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a112
+          manifest: missing
+          records: valid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a120
+          manifest: missing
+          records: valid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a128
+          manifest: missing
+          records: valid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a89
+          manifest: missing
+          records: valid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a90
+          manifest: missing
+          records: valid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a91
+          manifest: missing
+          records: valid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a92
+          manifest: missing
+          records: valid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a65
+          manifest: missing
+          records: valid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a66
+          manifest: missing
+          records: valid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a67
+          manifest: missing
+          records: valid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a68
+          manifest: missing
+          records: valid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a1
+          manifest: missing
+          records: invalid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a2
+          manifest: missing
+          records: invalid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a3
+          manifest: missing
+          records: invalid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a4
+          manifest: missing
+          records: invalid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a5
+          manifest: missing
+          records: invalid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a6
+          manifest: missing
+          records: invalid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a7
+          manifest: missing
+          records: invalid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a8
+          manifest: missing
+          records: invalid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a9
+          manifest: missing
+          records: invalid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a10
+          manifest: missing
+          records: invalid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a11
+          manifest: missing
+          records: invalid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a12
+          manifest: missing
+          records: invalid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+    shadowed: []
+  - rule_id: R2
+    obligation_id: W25-import_request_outcome-R2
+    wins:
+      - inputs: &a138
+          manifest: not_a_bundle
+          records: valid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a114
+          manifest: not_a_bundle
+          records: valid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a122
+          manifest: not_a_bundle
+          records: valid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a130
+          manifest: not_a_bundle
+          records: valid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a97
+          manifest: not_a_bundle
+          records: valid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a98
+          manifest: not_a_bundle
+          records: valid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a99
+          manifest: not_a_bundle
+          records: valid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a100
+          manifest: not_a_bundle
+          records: valid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a73
+          manifest: not_a_bundle
+          records: valid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a74
+          manifest: not_a_bundle
+          records: valid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a75
+          manifest: not_a_bundle
+          records: valid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a76
+          manifest: not_a_bundle
+          records: valid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a25
+          manifest: not_a_bundle
+          records: invalid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a26
+          manifest: not_a_bundle
+          records: invalid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a27
+          manifest: not_a_bundle
+          records: invalid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a28
+          manifest: not_a_bundle
+          records: invalid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a29
+          manifest: not_a_bundle
+          records: invalid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a30
+          manifest: not_a_bundle
+          records: invalid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a31
+          manifest: not_a_bundle
+          records: invalid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a32
+          manifest: not_a_bundle
+          records: invalid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a33
+          manifest: not_a_bundle
+          records: invalid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a34
+          manifest: not_a_bundle
+          records: invalid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a35
+          manifest: not_a_bundle
+          records: invalid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_not_a_bundle
+      - inputs: &a36
+          manifest: not_a_bundle
+          records: invalid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_not_a_bundle
+    shadowed: []
+  - rule_id: R3
+    obligation_id: W25-import_request_outcome-R3
+    wins:
+      - inputs: &a137
+          manifest: read_failed
+          records: valid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: failed_read
+      - inputs: &a113
+          manifest: read_failed
+          records: valid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a121
+          manifest: read_failed
+          records: valid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a129
+          manifest: read_failed
+          records: valid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a93
+          manifest: read_failed
+          records: valid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: failed_read
+      - inputs: &a94
+          manifest: read_failed
+          records: valid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a95
+          manifest: read_failed
+          records: valid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a96
+          manifest: read_failed
+          records: valid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a69
+          manifest: read_failed
+          records: valid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: failed_read
+      - inputs: &a70
+          manifest: read_failed
+          records: valid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a71
+          manifest: read_failed
+          records: valid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a72
+          manifest: read_failed
+          records: valid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a13
+          manifest: read_failed
+          records: invalid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: failed_read
+      - inputs: &a14
+          manifest: read_failed
+          records: invalid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a15
+          manifest: read_failed
+          records: invalid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a16
+          manifest: read_failed
+          records: invalid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a17
+          manifest: read_failed
+          records: invalid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: failed_read
+      - inputs: &a18
+          manifest: read_failed
+          records: invalid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a19
+          manifest: read_failed
+          records: invalid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a20
+          manifest: read_failed
+          records: invalid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a21
+          manifest: read_failed
+          records: invalid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: failed_read
+      - inputs: &a22
+          manifest: read_failed
+          records: invalid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a23
+          manifest: read_failed
+          records: invalid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a24
+          manifest: read_failed
+          records: invalid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: failed_read
+    shadowed: []
+  - rule_id: R4
+    obligation_id: W25-import_request_outcome-R4
+    wins:
+      - inputs: &a139
+          manifest: unsupported_version
+          records: valid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a115
+          manifest: unsupported_version
+          records: valid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a123
+          manifest: unsupported_version
+          records: valid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a131
+          manifest: unsupported_version
+          records: valid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a101
+          manifest: unsupported_version
+          records: valid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a102
+          manifest: unsupported_version
+          records: valid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a103
+          manifest: unsupported_version
+          records: valid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a104
+          manifest: unsupported_version
+          records: valid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a77
+          manifest: unsupported_version
+          records: valid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a78
+          manifest: unsupported_version
+          records: valid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a79
+          manifest: unsupported_version
+          records: valid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a80
+          manifest: unsupported_version
+          records: valid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a37
+          manifest: unsupported_version
+          records: invalid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a38
+          manifest: unsupported_version
+          records: invalid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a39
+          manifest: unsupported_version
+          records: invalid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a40
+          manifest: unsupported_version
+          records: invalid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a41
+          manifest: unsupported_version
+          records: invalid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a42
+          manifest: unsupported_version
+          records: invalid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a43
+          manifest: unsupported_version
+          records: invalid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a44
+          manifest: unsupported_version
+          records: invalid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a45
+          manifest: unsupported_version
+          records: invalid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a46
+          manifest: unsupported_version
+          records: invalid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a47
+          manifest: unsupported_version
+          records: invalid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_unsupported_version
+      - inputs: &a48
+          manifest: unsupported_version
+          records: invalid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_unsupported_version
+    shadowed: []
+  - rule_id: R5
+    obligation_id: W25-import_request_outcome-R5
+    wins:
+      - inputs: &a140
+          manifest: malformed
+          records: valid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a116
+          manifest: malformed
+          records: valid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a124
+          manifest: malformed
+          records: valid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a132
+          manifest: malformed
+          records: valid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a105
+          manifest: malformed
+          records: valid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a106
+          manifest: malformed
+          records: valid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a107
+          manifest: malformed
+          records: valid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a108
+          manifest: malformed
+          records: valid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a81
+          manifest: malformed
+          records: valid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a82
+          manifest: malformed
+          records: valid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a83
+          manifest: malformed
+          records: valid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a84
+          manifest: malformed
+          records: valid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a49
+          manifest: malformed
+          records: invalid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a50
+          manifest: malformed
+          records: invalid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a51
+          manifest: malformed
+          records: invalid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a52
+          manifest: malformed
+          records: invalid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a53
+          manifest: malformed
+          records: invalid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a54
+          manifest: malformed
+          records: invalid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a55
+          manifest: malformed
+          records: invalid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a56
+          manifest: malformed
+          records: invalid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a57
+          manifest: malformed
+          records: invalid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a58
+          manifest: malformed
+          records: invalid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a59
+          manifest: malformed
+          records: invalid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a60
+          manifest: malformed
+          records: invalid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+    shadowed: []
+  - rule_id: R6
+    obligation_id: W25-import_request_outcome-R6
+    wins:
+      - inputs: &a135
+          manifest: readable
+          records: invalid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a111
+          manifest: readable
+          records: invalid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a119
+          manifest: readable
+          records: invalid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a127
+          manifest: readable
+          records: invalid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a85
+          manifest: readable
+          records: invalid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a86
+          manifest: readable
+          records: invalid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a87
+          manifest: readable
+          records: invalid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a88
+          manifest: readable
+          records: invalid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a61
+          manifest: readable
+          records: invalid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a62
+          manifest: readable
+          records: invalid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a63
+          manifest: readable
+          records: invalid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_damaged_bundle
+      - inputs: &a64
+          manifest: readable
+          records: invalid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: rejected_damaged_bundle
+    shadowed:
+      - inputs: *a1
+        winner: R1
+      - inputs: *a2
+        winner: R1
+      - inputs: *a3
+        winner: R1
+      - inputs: *a4
+        winner: R1
+      - inputs: *a5
+        winner: R1
+      - inputs: *a6
+        winner: R1
+      - inputs: *a7
+        winner: R1
+      - inputs: *a8
+        winner: R1
+      - inputs: *a9
+        winner: R1
+      - inputs: *a10
+        winner: R1
+      - inputs: *a11
+        winner: R1
+      - inputs: *a12
+        winner: R1
+      - inputs: *a13
+        winner: R3
+      - inputs: *a14
+        winner: R3
+      - inputs: *a15
+        winner: R3
+      - inputs: *a16
+        winner: R3
+      - inputs: *a17
+        winner: R3
+      - inputs: *a18
+        winner: R3
+      - inputs: *a19
+        winner: R3
+      - inputs: *a20
+        winner: R3
+      - inputs: *a21
+        winner: R3
+      - inputs: *a22
+        winner: R3
+      - inputs: *a23
+        winner: R3
+      - inputs: *a24
+        winner: R3
+      - inputs: *a25
+        winner: R2
+      - inputs: *a26
+        winner: R2
+      - inputs: *a27
+        winner: R2
+      - inputs: *a28
+        winner: R2
+      - inputs: *a29
+        winner: R2
+      - inputs: *a30
+        winner: R2
+      - inputs: *a31
+        winner: R2
+      - inputs: *a32
+        winner: R2
+      - inputs: *a33
+        winner: R2
+      - inputs: *a34
+        winner: R2
+      - inputs: *a35
+        winner: R2
+      - inputs: *a36
+        winner: R2
+      - inputs: *a37
+        winner: R4
+      - inputs: *a38
+        winner: R4
+      - inputs: *a39
+        winner: R4
+      - inputs: *a40
+        winner: R4
+      - inputs: *a41
+        winner: R4
+      - inputs: *a42
+        winner: R4
+      - inputs: *a43
+        winner: R4
+      - inputs: *a44
+        winner: R4
+      - inputs: *a45
+        winner: R4
+      - inputs: *a46
+        winner: R4
+      - inputs: *a47
+        winner: R4
+      - inputs: *a48
+        winner: R4
+      - inputs: *a49
+        winner: R5
+      - inputs: *a50
+        winner: R5
+      - inputs: *a51
+        winner: R5
+      - inputs: *a52
+        winner: R5
+      - inputs: *a53
+        winner: R5
+      - inputs: *a54
+        winner: R5
+      - inputs: *a55
+        winner: R5
+      - inputs: *a56
+        winner: R5
+      - inputs: *a57
+        winner: R5
+      - inputs: *a58
+        winner: R5
+      - inputs: *a59
+        winner: R5
+      - inputs: *a60
+        winner: R5
+  - rule_id: R7
+    obligation_id: W25-import_request_outcome-R7
+    wins:
+      - inputs: &a134
+          manifest: readable
+          records: valid
+          attachments: check_failed
+          commit: saved
+        expected:
+          outcome: failed_read
+      - inputs: &a110
+          manifest: readable
+          records: valid
+          attachments: check_failed
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a118
+          manifest: readable
+          records: valid
+          attachments: check_failed
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_read
+      - inputs: &a126
+          manifest: readable
+          records: valid
+          attachments: check_failed
+          commit: save_failed
+        expected:
+          outcome: failed_read
+    shadowed:
+      - inputs: *a61
+        winner: R6
+      - inputs: *a62
+        winner: R6
+      - inputs: *a63
+        winner: R6
+      - inputs: *a64
+        winner: R6
+      - inputs: *a65
+        winner: R1
+      - inputs: *a66
+        winner: R1
+      - inputs: *a67
+        winner: R1
+      - inputs: *a68
+        winner: R1
+      - inputs: *a9
+        winner: R1
+      - inputs: *a10
+        winner: R1
+      - inputs: *a11
+        winner: R1
+      - inputs: *a12
+        winner: R1
+      - inputs: *a69
+        winner: R3
+      - inputs: *a70
+        winner: R3
+      - inputs: *a71
+        winner: R3
+      - inputs: *a72
+        winner: R3
+      - inputs: *a21
+        winner: R3
+      - inputs: *a22
+        winner: R3
+      - inputs: *a23
+        winner: R3
+      - inputs: *a24
+        winner: R3
+      - inputs: *a73
+        winner: R2
+      - inputs: *a74
+        winner: R2
+      - inputs: *a75
+        winner: R2
+      - inputs: *a76
+        winner: R2
+      - inputs: *a33
+        winner: R2
+      - inputs: *a34
+        winner: R2
+      - inputs: *a35
+        winner: R2
+      - inputs: *a36
+        winner: R2
+      - inputs: *a77
+        winner: R4
+      - inputs: *a78
+        winner: R4
+      - inputs: *a79
+        winner: R4
+      - inputs: *a80
+        winner: R4
+      - inputs: *a45
+        winner: R4
+      - inputs: *a46
+        winner: R4
+      - inputs: *a47
+        winner: R4
+      - inputs: *a48
+        winner: R4
+      - inputs: *a81
+        winner: R5
+      - inputs: *a82
+        winner: R5
+      - inputs: *a83
+        winner: R5
+      - inputs: *a84
+        winner: R5
+      - inputs: *a57
+        winner: R5
+      - inputs: *a58
+        winner: R5
+      - inputs: *a59
+        winner: R5
+      - inputs: *a60
+        winner: R5
+  - rule_id: R8
+    obligation_id: W25-import_request_outcome-R8
+    wins:
+      - inputs: &a133
+          manifest: readable
+          records: valid
+          attachments: unavailable
+          commit: saved
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a109
+          manifest: readable
+          records: valid
+          attachments: unavailable
+          commit: attachment_read_failed
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a117
+          manifest: readable
+          records: valid
+          attachments: unavailable
+          commit: attachment_write_failed
+        expected:
+          outcome: rejected_attachment_unavailable
+      - inputs: &a125
+          manifest: readable
+          records: valid
+          attachments: unavailable
+          commit: save_failed
+        expected:
+          outcome: rejected_attachment_unavailable
+    shadowed:
+      - inputs: *a85
+        winner: R6
+      - inputs: *a86
+        winner: R6
+      - inputs: *a87
+        winner: R6
+      - inputs: *a88
+        winner: R6
+      - inputs: *a89
+        winner: R1
+      - inputs: *a90
+        winner: R1
+      - inputs: *a91
+        winner: R1
+      - inputs: *a92
+        winner: R1
+      - inputs: *a5
+        winner: R1
+      - inputs: *a6
+        winner: R1
+      - inputs: *a7
+        winner: R1
+      - inputs: *a8
+        winner: R1
+      - inputs: *a93
+        winner: R3
+      - inputs: *a94
+        winner: R3
+      - inputs: *a95
+        winner: R3
+      - inputs: *a96
+        winner: R3
+      - inputs: *a17
+        winner: R3
+      - inputs: *a18
+        winner: R3
+      - inputs: *a19
+        winner: R3
+      - inputs: *a20
+        winner: R3
+      - inputs: *a97
+        winner: R2
+      - inputs: *a98
+        winner: R2
+      - inputs: *a99
+        winner: R2
+      - inputs: *a100
+        winner: R2
+      - inputs: *a29
+        winner: R2
+      - inputs: *a30
+        winner: R2
+      - inputs: *a31
+        winner: R2
+      - inputs: *a32
+        winner: R2
+      - inputs: *a101
+        winner: R4
+      - inputs: *a102
+        winner: R4
+      - inputs: *a103
+        winner: R4
+      - inputs: *a104
+        winner: R4
+      - inputs: *a41
+        winner: R4
+      - inputs: *a42
+        winner: R4
+      - inputs: *a43
+        winner: R4
+      - inputs: *a44
+        winner: R4
+      - inputs: *a105
+        winner: R5
+      - inputs: *a106
+        winner: R5
+      - inputs: *a107
+        winner: R5
+      - inputs: *a108
+        winner: R5
+      - inputs: *a53
+        winner: R5
+      - inputs: *a54
+        winner: R5
+      - inputs: *a55
+        winner: R5
+      - inputs: *a56
+        winner: R5
+  - rule_id: R9
+    obligation_id: W25-import_request_outcome-R9
+    wins:
+      - inputs:
+          manifest: readable
+          records: valid
+          attachments: available
+          commit: attachment_read_failed
+        expected:
+          outcome: failed_read
+    shadowed:
+      - inputs: *a109
+        winner: R8
+      - inputs: *a110
+        winner: R7
+      - inputs: *a111
+        winner: R6
+      - inputs: *a86
+        winner: R6
+      - inputs: *a62
+        winner: R6
+      - inputs: *a112
+        winner: R1
+      - inputs: *a90
+        winner: R1
+      - inputs: *a66
+        winner: R1
+      - inputs: *a2
+        winner: R1
+      - inputs: *a6
+        winner: R1
+      - inputs: *a10
+        winner: R1
+      - inputs: *a113
+        winner: R3
+      - inputs: *a94
+        winner: R3
+      - inputs: *a70
+        winner: R3
+      - inputs: *a14
+        winner: R3
+      - inputs: *a18
+        winner: R3
+      - inputs: *a22
+        winner: R3
+      - inputs: *a114
+        winner: R2
+      - inputs: *a98
+        winner: R2
+      - inputs: *a74
+        winner: R2
+      - inputs: *a26
+        winner: R2
+      - inputs: *a30
+        winner: R2
+      - inputs: *a34
+        winner: R2
+      - inputs: *a115
+        winner: R4
+      - inputs: *a102
+        winner: R4
+      - inputs: *a78
+        winner: R4
+      - inputs: *a38
+        winner: R4
+      - inputs: *a42
+        winner: R4
+      - inputs: *a46
+        winner: R4
+      - inputs: *a116
+        winner: R5
+      - inputs: *a106
+        winner: R5
+      - inputs: *a82
+        winner: R5
+      - inputs: *a50
+        winner: R5
+      - inputs: *a54
+        winner: R5
+      - inputs: *a58
+        winner: R5
+  - rule_id: R10
+    obligation_id: W25-import_request_outcome-R10
+    wins:
+      - inputs:
+          manifest: readable
+          records: valid
+          attachments: available
+          commit: attachment_write_failed
+        expected:
+          outcome: failed_save
+    shadowed:
+      - inputs: *a117
+        winner: R8
+      - inputs: *a118
+        winner: R7
+      - inputs: *a119
+        winner: R6
+      - inputs: *a87
+        winner: R6
+      - inputs: *a63
+        winner: R6
+      - inputs: *a120
+        winner: R1
+      - inputs: *a91
+        winner: R1
+      - inputs: *a67
+        winner: R1
+      - inputs: *a3
+        winner: R1
+      - inputs: *a7
+        winner: R1
+      - inputs: *a11
+        winner: R1
+      - inputs: *a121
+        winner: R3
+      - inputs: *a95
+        winner: R3
+      - inputs: *a71
+        winner: R3
+      - inputs: *a15
+        winner: R3
+      - inputs: *a19
+        winner: R3
+      - inputs: *a23
+        winner: R3
+      - inputs: *a122
+        winner: R2
+      - inputs: *a99
+        winner: R2
+      - inputs: *a75
+        winner: R2
+      - inputs: *a27
+        winner: R2
+      - inputs: *a31
+        winner: R2
+      - inputs: *a35
+        winner: R2
+      - inputs: *a123
+        winner: R4
+      - inputs: *a103
+        winner: R4
+      - inputs: *a79
+        winner: R4
+      - inputs: *a39
+        winner: R4
+      - inputs: *a43
+        winner: R4
+      - inputs: *a47
+        winner: R4
+      - inputs: *a124
+        winner: R5
+      - inputs: *a107
+        winner: R5
+      - inputs: *a83
+        winner: R5
+      - inputs: *a51
+        winner: R5
+      - inputs: *a55
+        winner: R5
+      - inputs: *a59
+        winner: R5
+  - rule_id: R11
+    obligation_id: W25-import_request_outcome-R11
+    wins:
+      - inputs:
+          manifest: readable
+          records: valid
+          attachments: available
+          commit: save_failed
+        expected:
+          outcome: failed_save
+    shadowed:
+      - inputs: *a125
+        winner: R8
+      - inputs: *a126
+        winner: R7
+      - inputs: *a127
+        winner: R6
+      - inputs: *a88
+        winner: R6
+      - inputs: *a64
+        winner: R6
+      - inputs: *a128
+        winner: R1
+      - inputs: *a92
+        winner: R1
+      - inputs: *a68
+        winner: R1
+      - inputs: *a4
+        winner: R1
+      - inputs: *a8
+        winner: R1
+      - inputs: *a12
+        winner: R1
+      - inputs: *a129
+        winner: R3
+      - inputs: *a96
+        winner: R3
+      - inputs: *a72
+        winner: R3
+      - inputs: *a16
+        winner: R3
+      - inputs: *a20
+        winner: R3
+      - inputs: *a24
+        winner: R3
+      - inputs: *a130
+        winner: R2
+      - inputs: *a100
+        winner: R2
+      - inputs: *a76
+        winner: R2
+      - inputs: *a28
+        winner: R2
+      - inputs: *a32
+        winner: R2
+      - inputs: *a36
+        winner: R2
+      - inputs: *a131
+        winner: R4
+      - inputs: *a104
+        winner: R4
+      - inputs: *a80
+        winner: R4
+      - inputs: *a40
+        winner: R4
+      - inputs: *a44
+        winner: R4
+      - inputs: *a48
+        winner: R4
+      - inputs: *a132
+        winner: R5
+      - inputs: *a108
+        winner: R5
+      - inputs: *a84
+        winner: R5
+      - inputs: *a52
+        winner: R5
+      - inputs: *a56
+        winner: R5
+      - inputs: *a60
+        winner: R5
+  - rule_id: R12
+    obligation_id: W25-import_request_outcome-R12
+    wins:
+      - inputs:
+          manifest: readable
+          records: valid
+          attachments: available
+          commit: saved
+        expected:
+          outcome: imported
+    shadowed:
+      - inputs: *a133
+        winner: R8
+      - inputs: *a134
+        winner: R7
+      - inputs: *a135
+        winner: R6
+      - inputs: *a85
+        winner: R6
+      - inputs: *a61
+        winner: R6
+      - inputs: *a136
+        winner: R1
+      - inputs: *a89
+        winner: R1
+      - inputs: *a65
+        winner: R1
+      - inputs: *a1
+        winner: R1
+      - inputs: *a5
+        winner: R1
+      - inputs: *a9
+        winner: R1
+      - inputs: *a137
+        winner: R3
+      - inputs: *a93
+        winner: R3
+      - inputs: *a69
+        winner: R3
+      - inputs: *a13
+        winner: R3
+      - inputs: *a17
+        winner: R3
+      - inputs: *a21
+        winner: R3
+      - inputs: *a138
+        winner: R2
+      - inputs: *a97
+        winner: R2
+      - inputs: *a73
+        winner: R2
+      - inputs: *a25
+        winner: R2
+      - inputs: *a29
+        winner: R2
+      - inputs: *a33
+        winner: R2
+      - inputs: *a139
+        winner: R4
+      - inputs: *a101
+        winner: R4
+      - inputs: *a77
+        winner: R4
+      - inputs: *a37
+        winner: R4
+      - inputs: *a41
+        winner: R4
+      - inputs: *a45
+        winner: R4
+      - inputs: *a140
+        winner: R5
+      - inputs: *a105
+        winner: R5
+      - inputs: *a81
+        winner: R5
+      - inputs: *a49
+        winner: R5
+      - inputs: *a53
+        winner: R5
+      - inputs: *a57
+        winner: R5
+gaps: []
+overlaps:
+  - inputs: *a133
+    rules:
+      - R8
+      - R12
+    winner: R8
+  - inputs: *a109
+    rules:
+      - R8
+      - R9
+    winner: R8
+  - inputs: *a117
+    rules:
+      - R8
+      - R10
+    winner: R8
+  - inputs: *a125
+    rules:
+      - R8
+      - R11
+    winner: R8
+  - inputs: *a134
+    rules:
+      - R7
+      - R12
+    winner: R7
+  - inputs: *a110
+    rules:
+      - R7
+      - R9
+    winner: R7
+  - inputs: *a118
+    rules:
+      - R7
+      - R10
+    winner: R7
+  - inputs: *a126
+    rules:
+      - R7
+      - R11
+    winner: R7
+  - inputs: *a135
+    rules:
+      - R6
+      - R12
+    winner: R6
+  - inputs: *a111
+    rules:
+      - R6
+      - R9
+    winner: R6
+  - inputs: *a119
+    rules:
+      - R6
+      - R10
+    winner: R6
+  - inputs: *a127
+    rules:
+      - R6
+      - R11
+    winner: R6
+  - inputs: *a85
+    rules:
+      - R6
+      - R8
+      - R12
+    winner: R6
+  - inputs: *a86
+    rules:
+      - R6
+      - R8
+      - R9
+    winner: R6
+  - inputs: *a87
+    rules:
+      - R6
+      - R8
+      - R10
+    winner: R6
+  - inputs: *a88
+    rules:
+      - R6
+      - R8
+      - R11
+    winner: R6
+  - inputs: *a61
+    rules:
+      - R6
+      - R7
+      - R12
+    winner: R6
+  - inputs: *a62
+    rules:
+      - R6
+      - R7
+      - R9
+    winner: R6
+  - inputs: *a63
+    rules:
+      - R6
+      - R7
+      - R10
+    winner: R6
+  - inputs: *a64
+    rules:
+      - R6
+      - R7
+      - R11
+    winner: R6
+  - inputs: *a136
+    rules:
+      - R1
+      - R12
+    winner: R1
+  - inputs: *a112
+    rules:
+      - R1
+      - R9
+    winner: R1
+  - inputs: *a120
+    rules:
+      - R1
+      - R10
+    winner: R1
+  - inputs: *a128
+    rules:
+      - R1
+      - R11
+    winner: R1
+  - inputs: *a89
+    rules:
+      - R1
+      - R8
+      - R12
+    winner: R1
+  - inputs: *a90
+    rules:
+      - R1
+      - R8
+      - R9
+    winner: R1
+  - inputs: *a91
+    rules:
+      - R1
+      - R8
+      - R10
+    winner: R1
+  - inputs: *a92
+    rules:
+      - R1
+      - R8
+      - R11
+    winner: R1
+  - inputs: *a65
+    rules:
+      - R1
+      - R7
+      - R12
+    winner: R1
+  - inputs: *a66
+    rules:
+      - R1
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a67
+    rules:
+      - R1
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a68
+    rules:
+      - R1
+      - R7
+      - R11
+    winner: R1
+  - inputs: *a1
+    rules:
+      - R1
+      - R6
+      - R12
+    winner: R1
+  - inputs: *a2
+    rules:
+      - R1
+      - R6
+      - R9
+    winner: R1
+  - inputs: *a3
+    rules:
+      - R1
+      - R6
+      - R10
+    winner: R1
+  - inputs: *a4
+    rules:
+      - R1
+      - R6
+      - R11
+    winner: R1
+  - inputs: *a5
+    rules:
+      - R1
+      - R6
+      - R8
+      - R12
+    winner: R1
+  - inputs: *a6
+    rules:
+      - R1
+      - R6
+      - R8
+      - R9
+    winner: R1
+  - inputs: *a7
+    rules:
+      - R1
+      - R6
+      - R8
+      - R10
+    winner: R1
+  - inputs: *a8
+    rules:
+      - R1
+      - R6
+      - R8
+      - R11
+    winner: R1
+  - inputs: *a9
+    rules:
+      - R1
+      - R6
+      - R7
+      - R12
+    winner: R1
+  - inputs: *a10
+    rules:
+      - R1
+      - R6
+      - R7
+      - R9
+    winner: R1
+  - inputs: *a11
+    rules:
+      - R1
+      - R6
+      - R7
+      - R10
+    winner: R1
+  - inputs: *a12
+    rules:
+      - R1
+      - R6
+      - R7
+      - R11
+    winner: R1
+  - inputs: *a137
+    rules:
+      - R3
+      - R12
+    winner: R3
+  - inputs: *a113
+    rules:
+      - R3
+      - R9
+    winner: R3
+  - inputs: *a121
+    rules:
+      - R3
+      - R10
+    winner: R3
+  - inputs: *a129
+    rules:
+      - R3
+      - R11
+    winner: R3
+  - inputs: *a93
+    rules:
+      - R3
+      - R8
+      - R12
+    winner: R3
+  - inputs: *a94
+    rules:
+      - R3
+      - R8
+      - R9
+    winner: R3
+  - inputs: *a95
+    rules:
+      - R3
+      - R8
+      - R10
+    winner: R3
+  - inputs: *a96
+    rules:
+      - R3
+      - R8
+      - R11
+    winner: R3
+  - inputs: *a69
+    rules:
+      - R3
+      - R7
+      - R12
+    winner: R3
+  - inputs: *a70
+    rules:
+      - R3
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a71
+    rules:
+      - R3
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a72
+    rules:
+      - R3
+      - R7
+      - R11
+    winner: R3
+  - inputs: *a13
+    rules:
+      - R3
+      - R6
+      - R12
+    winner: R3
+  - inputs: *a14
+    rules:
+      - R3
+      - R6
+      - R9
+    winner: R3
+  - inputs: *a15
+    rules:
+      - R3
+      - R6
+      - R10
+    winner: R3
+  - inputs: *a16
+    rules:
+      - R3
+      - R6
+      - R11
+    winner: R3
+  - inputs: *a17
+    rules:
+      - R3
+      - R6
+      - R8
+      - R12
+    winner: R3
+  - inputs: *a18
+    rules:
+      - R3
+      - R6
+      - R8
+      - R9
+    winner: R3
+  - inputs: *a19
+    rules:
+      - R3
+      - R6
+      - R8
+      - R10
+    winner: R3
+  - inputs: *a20
+    rules:
+      - R3
+      - R6
+      - R8
+      - R11
+    winner: R3
+  - inputs: *a21
+    rules:
+      - R3
+      - R6
+      - R7
+      - R12
+    winner: R3
+  - inputs: *a22
+    rules:
+      - R3
+      - R6
+      - R7
+      - R9
+    winner: R3
+  - inputs: *a23
+    rules:
+      - R3
+      - R6
+      - R7
+      - R10
+    winner: R3
+  - inputs: *a24
+    rules:
+      - R3
+      - R6
+      - R7
+      - R11
+    winner: R3
+  - inputs: *a138
+    rules:
+      - R2
+      - R12
+    winner: R2
+  - inputs: *a114
+    rules:
+      - R2
+      - R9
+    winner: R2
+  - inputs: *a122
+    rules:
+      - R2
+      - R10
+    winner: R2
+  - inputs: *a130
+    rules:
+      - R2
+      - R11
+    winner: R2
+  - inputs: *a97
+    rules:
+      - R2
+      - R8
+      - R12
+    winner: R2
+  - inputs: *a98
+    rules:
+      - R2
+      - R8
+      - R9
+    winner: R2
+  - inputs: *a99
+    rules:
+      - R2
+      - R8
+      - R10
+    winner: R2
+  - inputs: *a100
+    rules:
+      - R2
+      - R8
+      - R11
+    winner: R2
+  - inputs: *a73
+    rules:
+      - R2
+      - R7
+      - R12
+    winner: R2
+  - inputs: *a74
+    rules:
+      - R2
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a75
+    rules:
+      - R2
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a76
+    rules:
+      - R2
+      - R7
+      - R11
+    winner: R2
+  - inputs: *a25
+    rules:
+      - R2
+      - R6
+      - R12
+    winner: R2
+  - inputs: *a26
+    rules:
+      - R2
+      - R6
+      - R9
+    winner: R2
+  - inputs: *a27
+    rules:
+      - R2
+      - R6
+      - R10
+    winner: R2
+  - inputs: *a28
+    rules:
+      - R2
+      - R6
+      - R11
+    winner: R2
+  - inputs: *a29
+    rules:
+      - R2
+      - R6
+      - R8
+      - R12
+    winner: R2
+  - inputs: *a30
+    rules:
+      - R2
+      - R6
+      - R8
+      - R9
+    winner: R2
+  - inputs: *a31
+    rules:
+      - R2
+      - R6
+      - R8
+      - R10
+    winner: R2
+  - inputs: *a32
+    rules:
+      - R2
+      - R6
+      - R8
+      - R11
+    winner: R2
+  - inputs: *a33
+    rules:
+      - R2
+      - R6
+      - R7
+      - R12
+    winner: R2
+  - inputs: *a34
+    rules:
+      - R2
+      - R6
+      - R7
+      - R9
+    winner: R2
+  - inputs: *a35
+    rules:
+      - R2
+      - R6
+      - R7
+      - R10
+    winner: R2
+  - inputs: *a36
+    rules:
+      - R2
+      - R6
+      - R7
+      - R11
+    winner: R2
+  - inputs: *a139
+    rules:
+      - R4
+      - R12
+    winner: R4
+  - inputs: *a115
+    rules:
+      - R4
+      - R9
+    winner: R4
+  - inputs: *a123
+    rules:
+      - R4
+      - R10
+    winner: R4
+  - inputs: *a131
+    rules:
+      - R4
+      - R11
+    winner: R4
+  - inputs: *a101
+    rules:
+      - R4
+      - R8
+      - R12
+    winner: R4
+  - inputs: *a102
+    rules:
+      - R4
+      - R8
+      - R9
+    winner: R4
+  - inputs: *a103
+    rules:
+      - R4
+      - R8
+      - R10
+    winner: R4
+  - inputs: *a104
+    rules:
+      - R4
+      - R8
+      - R11
+    winner: R4
+  - inputs: *a77
+    rules:
+      - R4
+      - R7
+      - R12
+    winner: R4
+  - inputs: *a78
+    rules:
+      - R4
+      - R7
+      - R9
+    winner: R4
+  - inputs: *a79
+    rules:
+      - R4
+      - R7
+      - R10
+    winner: R4
+  - inputs: *a80
+    rules:
+      - R4
+      - R7
+      - R11
+    winner: R4
+  - inputs: *a37
+    rules:
+      - R4
+      - R6
+      - R12
+    winner: R4
+  - inputs: *a38
+    rules:
+      - R4
+      - R6
+      - R9
+    winner: R4
+  - inputs: *a39
+    rules:
+      - R4
+      - R6
+      - R10
+    winner: R4
+  - inputs: *a40
+    rules:
+      - R4
+      - R6
+      - R11
+    winner: R4
+  - inputs: *a41
+    rules:
+      - R4
+      - R6
+      - R8
+      - R12
+    winner: R4
+  - inputs: *a42
+    rules:
+      - R4
+      - R6
+      - R8
+      - R9
+    winner: R4
+  - inputs: *a43
+    rules:
+      - R4
+      - R6
+      - R8
+      - R10
+    winner: R4
+  - inputs: *a44
+    rules:
+      - R4
+      - R6
+      - R8
+      - R11
+    winner: R4
+  - inputs: *a45
+    rules:
+      - R4
+      - R6
+      - R7
+      - R12
+    winner: R4
+  - inputs: *a46
+    rules:
+      - R4
+      - R6
+      - R7
+      - R9
+    winner: R4
+  - inputs: *a47
+    rules:
+      - R4
+      - R6
+      - R7
+      - R10
+    winner: R4
+  - inputs: *a48
+    rules:
+      - R4
+      - R6
+      - R7
+      - R11
+    winner: R4
+  - inputs: *a140
+    rules:
+      - R5
+      - R12
+    winner: R5
+  - inputs: *a116
+    rules:
+      - R5
+      - R9
+    winner: R5
+  - inputs: *a124
+    rules:
+      - R5
+      - R10
+    winner: R5
+  - inputs: *a132
+    rules:
+      - R5
+      - R11
+    winner: R5
+  - inputs: *a105
+    rules:
+      - R5
+      - R8
+      - R12
+    winner: R5
+  - inputs: *a106
+    rules:
+      - R5
+      - R8
+      - R9
+    winner: R5
+  - inputs: *a107
+    rules:
+      - R5
+      - R8
+      - R10
+    winner: R5
+  - inputs: *a108
+    rules:
+      - R5
+      - R8
+      - R11
+    winner: R5
+  - inputs: *a81
+    rules:
+      - R5
+      - R7
+      - R12
+    winner: R5
+  - inputs: *a82
+    rules:
+      - R5
+      - R7
+      - R9
+    winner: R5
+  - inputs: *a83
+    rules:
+      - R5
+      - R7
+      - R10
+    winner: R5
+  - inputs: *a84
+    rules:
+      - R5
+      - R7
+      - R11
+    winner: R5
+  - inputs: *a49
+    rules:
+      - R5
+      - R6
+      - R12
+    winner: R5
+  - inputs: *a50
+    rules:
+      - R5
+      - R6
+      - R9
+    winner: R5
+  - inputs: *a51
+    rules:
+      - R5
+      - R6
+      - R10
+    winner: R5
+  - inputs: *a52
+    rules:
+      - R5
+      - R6
+      - R11
+    winner: R5
+  - inputs: *a53
+    rules:
+      - R5
+      - R6
+      - R8
+      - R12
+    winner: R5
+  - inputs: *a54
+    rules:
+      - R5
+      - R6
+      - R8
+      - R9
+    winner: R5
+  - inputs: *a55
+    rules:
+      - R5
+      - R6
+      - R8
+      - R10
+    winner: R5
+  - inputs: *a56
+    rules:
+      - R5
+      - R6
+      - R8
+      - R11
+    winner: R5
+  - inputs: *a57
+    rules:
+      - R5
+      - R6
+      - R7
+      - R12
+    winner: R5
+  - inputs: *a58
+    rules:
+      - R5
+      - R6
+      - R7
+      - R9
+    winner: R5
+  - inputs: *a59
+    rules:
+      - R5
+      - R6
+      - R7
+      - R10
+    winner: R5
+  - inputs: *a60
+    rules:
+      - R5
+      - R6
+      - R7
+      - R11
+    winner: R5
