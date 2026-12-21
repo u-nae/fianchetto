@@ -1,0 +1,19 @@
+schema_version: "1.0"
+run_id: t-w26-cc250b95
+decisions:
+  - question_id: Q-W26-1
+    task_id: W26
+    question: "W26의 성능 수치를 어느 환경에서 재서 기준으로 삼는가?"
+    recommended_default: A
+    answer: "A: 개발 기기 실기"
+    followed_recommendation: true
+    answer_source: AskUserQuestion
+    answered_at: 2026-12-21T05:10:00.000Z
+  - question_id: Q-W26-2
+    task_id: W26
+    question: "과거 구성 표시 시간과 비교 시간을 어디까지 재는가?"
+    recommended_default: A
+    answer: "A: 자동 측정 + 화면 확인 한 번"
+    followed_recommendation: true
+    answer_source: AskUserQuestion
+    answered_at: 2026-12-21T05:10:00.000Z

@@ -1,0 +1,229 @@
+schema_version: "1.1"
+run_id: t-w26-cc250b95
+verdict: READY
+source:
+  baseline:
+    - path: docs/PRD.md
+      fingerprint: 3b4b38e9fc73d0d5df8a87e8d4923245a8868d87ce84779a5df5ba76b112fede
+    - path: docs/TECH_STACK.md
+      fingerprint: d7b5c5c3155edb3b9226173aaa2c74d155626a4f75e0abbf552a60b9414a1997
+  decision_records:
+    path: docs/decisions
+    fingerprint: 5610f5d90f3a165bf605fce2ebb05c01b31ac0c7691325cf6b5e7f4a858c6e6f
+  work_items_artifact: docs/work-items.yaml
+  work_items_fingerprint: dc4da9a76d409c1d9b259efa43f3ae0795efb721236f40624e42e34d85d40102
+  normalized_artifact: .spec-gate/runs/t-w26-cc250b95/normalized-tasks.yaml
+source_tasks:
+  - task_id: W26
+    title: 성능 측정 데이터와 Release 측정
+    route: GHERKIN
+    acceptance_refs:
+      - A17
+accepted_specifications:
+  - task_id: W26
+    route: GHERKIN
+    path: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature
+test_obligations:
+  - obligation_id: W26-data-scale
+    task_id: W26
+    kind: scenario
+    description: 프로젝트 10개, 선택 프로젝트 Node 500개(가상 그룹 50개), revision 1,000개(순번 1..1,000), 현재 revision은 순번 1,000
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#검증 데이터는 프로젝트 10개이고 선택 프로젝트는 Node 500개(가상 그룹 50개)와 revision 1,000개를 가진다
+  - obligation_id: W26-data-deterministic
+    task_id: W26
+    kind: scenario
+    description: 같은 시드면 ID·순번·기록 시각·원인·구성 내용이 모두 같다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#같은 시드로 두 번 만들면 모든 기록이 같다
+  - obligation_id: W26-data-seed-varies
+    task_id: W26
+    kind: scenario
+    description: 다른 시드는 같은 규모에 다른 내용을 만든다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#다른 시드로 만들면 규모는 같고 내용이 다르다
+  - obligation_id: W26-data-valid-trees
+    task_id: W26
+    kind: scenario
+    description: 모든 revision이 트리 검증을 통과하고 이름 변경·이동·대상 교체 revision은 앞 revision과 Node ID 집합이 같다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#검증 데이터의 모든 revision은 구성 규칙을 지킨다
+  - obligation_id: W26-data-history-kinds
+    task_id: W26
+    kind: scenario
+    description: 순번 1은 빈 구성의 created, 이후 revision은 앞과 다르며 추가·이름 변경·이동·제거·대상 교체·복원이 모두 있다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#검증 데이터의 이력은 앱의 편집 종류로 이루어진다
+  - obligation_id: W26-data-shape-for-checks
+    task_id: W26
+    kind: scenario
+    description: 기록 시각은 순번 순이고 서로 다른 분, 순번 600에 체크포인트, 순번 200·400·800·1,000의 구성이 서로 다름, 첨부 없음
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#검증 데이터는 뒤 측정과 확인이 기대는 모양을 가진다
+  - obligation_id: W26-data-stays-in-folder
+    task_id: W26
+    kind: scenario
+    description: 생성물은 주어진 폴더 안에만 있고 참조는 접근 정보 없이 /fianchetto-sample 아래 경로이며 이름·메모는 시드에서 만든 값이다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#검증 데이터는 주어진 저장 폴더 밖을 읽거나 쓰지 않는다
+  - obligation_id: W26-data-opens-in-app-store
+    task_id: W26
+    kind: scenario
+    description: 앱의 저장소 열기로 열리고 프로젝트 10개가 나온다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#검증 데이터는 앱이 여는 저장소 형식 그대로다
+  - obligation_id: W26-history-open-bounded
+    task_id: W26
+    kind: scenario
+    description: revision 1,000개에서 이력 목록 열기는 묶음 크기 이하의 행을 더하고 디코딩이 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#이력 목록을 열면 한 묶음만 더하고 어떤 revision도 디코딩하지 않는다
+    acceptance_refs: &a1
+      - A17
+  - obligation_id: W26-history-more-bounded
+    task_id: W26
+    kind: scenario
+    description: 다음 묶음도 묶음 크기 이하의 행을 더하고 디코딩이 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#이력 목록의 다음 묶음을 읽어도 어떤 revision도 디코딩하지 않는다
+    acceptance_refs: *a1
+  - obligation_id: W26-decode-only-touched
+    task_id: W26
+    kind: scenario
+    description: 아홉 동작마다 디코딩된 revision이 선택 프로젝트와 다른 프로젝트 각각의 정해진 대상에만 속한다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#revision이 1,000개여도 한 동작이 디코딩하는 revision은 그 동작이 다루는 구성뿐이다
+    acceptance_refs: *a1
+  - obligation_id: W26-launch-decodes-last-opened-only
+    task_id: W26
+    kind: scenario
+    description: 시작 때 디코딩은 마지막으로 연 프로젝트의 현재 revision뿐이고 기록이 없으면 디코딩이 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#앱을 시작해 Board 목록이 보일 때 디코딩되는 것은 마지막으로 연 프로젝트의 현재 revision뿐이다
+    acceptance_refs: *a1
+  - obligation_id: W26-measure-opens-sample-store-only
+    task_id: W26
+    kind: scenario
+    description: 측정이 연 저장소는 검증 데이터 폴더의 것뿐이고 앱의 기본 저장 위치를 열지 않는다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#측정은 검증 데이터를 만든 저장 폴더의 저장소만 연다
+  - obligation_id: W26-measure-refuses-installed-bundle
+    task_id: W26
+    kind: scenario
+    description: 번들 식별자가 io.github.u-nae.Fianchetto이면 저장소를 열기 전에 실패하고 아무것도 읽거나 쓰지 않는다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#설치된 Release 앱과 같은 번들 식별자로는 측정하지 않는다
+  - obligation_id: W26-test-host-opens-no-store
+    task_id: W26
+    kind: scenario
+    description: Debug와 Release 모두에서 테스트를 품고 시작한 앱은 기본 저장소를 열지 않는다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#테스트 실행을 품고 시작한 앱은 빌드 구성과 관계없이 기본 저장 위치의 저장소를 열지 않는다
+  - obligation_id: W26-measure-opt-in
+    task_id: W26
+    kind: scenario
+    description: 측정 요청이 없으면 측정이 돌지 않고 기록도 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#측정은 요청했을 때만 실행되고 평소 검증에는 포함되지 않는다
+  - obligation_id: W26-measure-requested-must-record-all
+    task_id: W26
+    kind: scenario
+    description: 요청한 실행에서 자동 측정 항목 일곱 개 가운데 빠진 것이 있으면 실패한다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#측정을 요청했는데 정해진 항목이 모두 기록되지 않으면 실패한다
+  - obligation_id: W26-measure-no-threshold
+    task_id: W26
+    kind: scenario
+    description: 시간 기준으로 실패하지 않고 기록에 합격 기준·목표가 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#측정은 시간이 길어도 실패하지 않고 값을 기록한다
+  - obligation_id: W26-measure-operation-failure
+    task_id: W26
+    kind: scenario
+    description: 동작이 오류로 끝나면 측정이 실패하고 값을 기록하지 않는다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#측정하는 동작이 실패하면 값 대신 실패를 알린다
+  - obligation_id: W26-measure-timings
+    task_id: W26
+    kind: scenario
+    description: 과거 구성 표시·비교·Board 열기·이력 첫 묶음을 대상마다 5회 이상 재서 중앙값·최댓값·횟수를 밀리초로 기록한다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#자동 측정은 대상마다 반복해서 재고 중앙값·최댓값·반복 횟수를 기록한다
+  - obligation_id: W26-measure-save-latency
+    task_id: W26
+    kind: scenario
+    description: 저장 지연은 사본에서 5회 이상 재고 첫 편집 전 revision 수 1,000을 기록하며 다른 측정의 저장소는 1,000개 그대로다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#revision 저장 지연은 검증 데이터의 사본에서 재고 잴 때의 revision 수를 함께 기록한다
+  - obligation_id: W26-measure-sizes
+    task_id: W26
+    kind: scenario
+    description: DB 크기는 저장소와 보조 파일의 합, 첨부 크기는 첨부 폴더 바이트(없으면 0과 '첨부 없음')
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#저장 크기는 저장소 파일과 첨부 저장 폴더의 바이트 수로 기록한다
+  - obligation_id: W26-measure-conditions
+    task_id: W26
+    kind: scenario
+    description: 데이터 규모·시드·빌드 구성·번들 식별자·OS 버전·기기 모델·시각이 남고 검증 데이터의 내용은 나오지 않는다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#측정 기록에는 측정 조건이 함께 남는다
+  - obligation_id: W26-measure-debug-not-baseline
+    task_id: W26
+    kind: scenario
+    description: Debug 빌드의 기록에는 '기준 아님' 표시가 있다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#Release가 아닌 빌드에서 잰 값은 기준으로 쓰지 않는다고 표시한다
+  - obligation_id: W26-baseline-incomplete-rejected
+    task_id: W26
+    kind: scenario
+    description: 수치 항목이나 화면 확인 조작이 미측정·미수행이거나 없으면 상태가 미완료이고 검사가 실패한다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#미측정이나 미수행이 남은 측정 결과는 미완료이고 기준 측정 결과로 받지 않는다
+  - obligation_id: W26-baseline-metrics-complete
+    task_id: W26
+    kind: scenario
+    description: 커밋된 기준 측정 결과는 완료 상태이고 여덟 수치가 모두 값과 단위를 가지며 추정값·목표가 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#저장소에 커밋된 기준 측정 결과는 정해진 수치를 모두 값으로 가진 완료 상태다
+    acceptance_refs: *a1
+  - obligation_id: W26-baseline-release-and-scale
+    task_id: W26
+    kind: scenario
+    description: 빌드 구성 Release, 설치 앱과 다른 번들 식별자, 기준 규모, 시드·OS·기기·날짜·도구가 있다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#기준 측정 결과는 Release 빌드와 기준 규모의 검증 데이터로 잰 것이다
+    acceptance_refs: *a1
+  - obligation_id: W26-baseline-environment-label
+    task_id: W26
+    kind: scenario
+    description: 측정 환경이 개발 기기 실기이고 최소 OS 수치가 아님을 밝힌다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#기준 측정 결과는 개발 기기에서 잰 수치이고 최소 OS 수치로 표시하지 않는다
+  - obligation_id: W26-baseline-screen-check
+    task_id: W26
+    kind: scenario
+    description: 여덟 조작이 모두 수행되어 있고 조작마다 가장 긴 주 스레드 무응답 시간, 다섯 조작에는 구간 시간이 값으로 있다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#기준 측정 결과에는 화면 확인 조작이 모두 수행되어 있다
+    acceptance_refs: *a1
+  - obligation_id: W26-baseline-no-sample-content
+    task_id: W26
+    kind: scenario
+    description: 검증 데이터의 이름·경로·메모와 /Users/ 경로가 결과에 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#기준 측정 결과에는 검증 데이터의 내용이 나오지 않는다
+  - obligation_id: W26-offline-no-network-entitlement
+    task_id: W26
+    kind: scenario
+    description: 실행 중인 앱에 네트워크 client·server 권한이 없다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#앱에는 네트워크로 나가거나 들어오는 연결의 권한이 없다
+    acceptance_refs: *a1
+  - obligation_id: W26-offline-view-compare-restore
+    task_id: W26
+    kind: scenario
+    description: 네트워크 권한 없이 과거 구성 조회·비교·복원이 되고 복원은 순번 1,001 restored를 만든다
+    source: .spec-gate/runs/t-w26-cc250b95/specs/revision-1/task-W26.feature#네트워크 권한 없이 기준 규모의 데이터에서 조회·비교·복원이 된다
+    acceptance_refs: *a1
+acceptance_coverage:
+  A17:
+    - W26-history-open-bounded
+    - W26-history-more-bounded
+    - W26-decode-only-touched
+    - W26-launch-decodes-last-opened-only
+    - W26-baseline-metrics-complete
+    - W26-baseline-release-and-scale
+    - W26-baseline-screen-check
+    - W26-offline-no-network-entitlement
+    - W26-offline-view-compare-restore
+decision_vectors: []
+decision_log: .spec-gate/runs/t-w26-cc250b95/decision-log.yaml
+critic_report: .spec-gate/runs/t-w26-cc250b95/critic-pass-2.yaml
+non_blocking_notes:
+  - finding_id: F-W26-11
+    task_id: W26
+    note: Background 는 파일의 모든 시나리오 앞에 놓인다. 그래서 '설치된 Release 앱과 같은 번들 식별자로는 측정하지 않는다'는 검증 데이터를 이미 만든 상태에서 '검증 데이터를 만들지 않고'를 요구하게 되어 글자 그대로는 서로 어긋난다. 테스트를 쓰는 사람이 생성기를 먼저 돌린 뒤 거부를 확인하면 '저장소를 열기 전에 실패한다'가 가려진다. 테스트 호스트 시나리오와 커밋된 기준 측정 결과 시나리오들도 검증 데이터가 필요 없다.
+  - finding_id: F-W26-12
+    task_id: W26
+    note: 상한이 앱 자신의 상수라서 위쪽으로 막는 것이 없다. 묶음 크기를 1,000 이상으로 바꾸면 revision 1,000개를 한 번에 읽어도 통과하고, 반대로 행이 0개여도 통과한다. A17 로 표시한 obligation 인데 '필요한 양만 로드'가 깨졌을 때 실패한다고 보장하지 못한다. 디코딩 없음 조건은 그대로 유효하다.
+  - finding_id: F-W26-13
+    task_id: W26
+    note: Instruments 의 무응답 계측은 도구가 정한 길이 이상만 보고한다. 어떤 조작에서 도구가 아무것도 보고하지 않으면 무엇을 값으로 적는지 정해져 있지 않다. 0 으로 적으면 실제로는 '도구의 감지 기준 미만'인 것을 0밀리초로 읽히게 하고, 값을 비우면 미완료 규칙에 걸려 W26 이 끝나지 않는다.
+  - finding_id: F-W26-14
+    task_id: W26
+    note: 평소 테스트는 Debug 로 컴파일되므로 Release 행은 빌드 구성을 실행 시점 값으로 주입할 때만 관찰된다. 그 전제가 assumptions 에만 있어, 보호를 컴파일 조건 안에 그대로 둔 채 Debug 에서 두 행을 같은 코드로 통과시키는 테스트가 obligation 을 채운 것으로 읽힐 수 있다. 번들 식별자 거부(W26-measure-refuses-installed-bundle)가 두 번째 방어선이라 실데이터 위험은 크지 않지만, 이 obligation 이 잡으려는 회귀(Release 호스트 앱이 기본 저장소를 여는 것)를 놓칠 수 있다.
+  - finding_id: F-W26-15
+    task_id: W26
+    note: 자동 측정 값은 테스트 가능 설정을 켜고 번들 식별자를 바꾼 Release 구성에서 나온다. 설치해서 쓰는 Release 앱과 최적화 수준은 같지만 빌드 설정이 하나 다르다. 측정 기록과 기준 측정 결과는 'Release'라고만 적으므로 이후 변경과 비교하거나 정량 목표를 정할 때 같은 조건인지 알 수 없다.
+  - finding_id: F-W26-16
+    task_id: W26
+    note: "이전 패스의 발견을 새 fingerprint 에서 다시 확인했다. F-W26-1: 측정이 여는 저장소, 설치 앱 번들 식별자 거부, 테스트 호스트의 기본 저장소 미개방이 시나리오와 obligation 세 개로 올라왔고 현재 코드의 공백(보호가 DEBUG 에만 있음)과 맞는다. 닫힘. F-W26-2: 표가 선택 프로젝트와 다른 프로젝트로 나뉘었고 아홉 행을 코드와 대조했다. 과거 구성 고르기·체크포인트·날짜 조회는 그 revision 만, 비교는 고른 두 구성만(현재 쪽은 화면 상태에서 가져온다), 복원과 이름 변경은 저장 때 현재 revision 과 복원 대상을 읽고, 새 프로젝트 만들기는 원본 revision 을 읽은 뒤 새 Board 를 골라 그 첫 revision 을 읽는다. 모두 표의 대상 안이다. 닫힘. F-W26-3: 미완료 거부와 완료 조건이 들어갔다. 닫힘. F-W26-4: 서로 다른 분, 순번 600 체크포인트, 순번 200·400·800·1,000 의 구성 차이가 생성기 시나리오에 있다. 닫힘. F-W26-5: 세는 대상이 목록에 더해진 revision 행으로 정해졌다. 닫힘(남은 것은 F-W26-12). F-W26-6: 앱 시작 행이 생겼고 start() 가 Board 목록을 목록 정보로만 만들고 마지막 Board 의 현재 revision 만 읽는 것과 일치한다. 목록 정보를 넓게 읽는 두 동작은 근거와 함께 허용 동작으로 적혔다. 닫힘. F-W26-7: 시작·유휴의 뜻, 대상별 기록, 사본 측정이 시나리오에 있다. 닫힘. F-W26-8: 항목 누락 실패 시나리오가 있다. 닫힘. F-W26-9: 네 곳이 값과 모양으로 바뀌었다. 닫힘(남은 것은 F-W26-13). 그 밖에: Q-W26-1, Q-W26-2 의 답은 명세에 반영돼 있고 매니페스트 사본은 questions.yaml 과 같다. 결정표는 없고 GHERKIN 경로가 맞다. A17 의 두 절(수치 보고, 네트워크 없이 조회·비교·복원)은 각각 실패할 수 있는 obligation 으로 이어진다. entitlement 는 세 개뿐이고 네트워크 권한이 없다. 0023, 0029, 0031, 0033, 0038, 0040, 0041 과 어긋나는 곳은 찾지 못했다. 오프라인 시나리오(256-265)는 한 시나리오에 When 이 세 번 나오지만 형식 문제라 고칠 것을 요청하지 않는다."
