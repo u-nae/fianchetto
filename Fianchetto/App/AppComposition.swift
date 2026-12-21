@@ -10,14 +10,25 @@ enum AppComposition {
         case app(storeURL: URL?, lastBoard: any LastBoardRecord)
     }
 
-    static func launchMode(environment: [String: String] = ProcessInfo.processInfo.environment) -> LaunchMode {
-        #if DEBUG
+    /// Debug 구성으로 빌드했는지. UI 테스트용 저장소 분기는 Debug에서만 켠다.
+    #if DEBUG
+    static let isDebugBuild = true
+    #else
+    static let isDebugBuild = false
+    #endif
+
+    static func launchMode(
+        environment: [String: String] = ProcessInfo.processInfo.environment,
+        isDebugBuild: Bool = AppComposition.isDebugBuild
+    ) -> LaunchMode {
+        // 테스트 실행을 품은 앱은 어느 빌드 구성에서도 저장소를 열지 않는다. Release 구성의 테스트 호스트가
+        // 실사용 저장 위치를 여는 일을 막는다(W26).
         if environment["XCTestConfigurationFilePath"] != nil {
             return .unitTestHost
         }
         // UI 테스트 전용 저장소와 마지막 Board 기록. 실사용 데이터와 설정을 건드리지 않는다.
         // 이름은 외부 입력이므로 허용 문자만 받는다. 첫 실행(RESET)에서는 이전 테스트가 남긴 폴더를 모두 지운다.
-        if let id = environment["FIANCHETTO_UI_TEST_ID"], isSafeTestID(id),
+        if isDebugBuild, let id = environment["FIANCHETTO_UI_TEST_ID"], isSafeTestID(id),
            let support = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: false) {
             let root = support.appending(path: "FianchettoUITests")
             if environment["FIANCHETTO_UI_TEST_RESET"] == "1" {
@@ -35,7 +46,6 @@ enum AppComposition {
                 lastBoard: FileLastBoard(url: directory.appending(path: "lastBoard"))
             )
         }
-        #endif
         return .app(storeURL: try? StoreOpener.defaultStoreURL(), lastBoard: UserDefaultsLastBoard(defaults: .standard))
     }
 
