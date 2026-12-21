@@ -1,4 +1,5 @@
 import Foundation
+import Security
 import Testing
 @testable import Fianchetto
 
@@ -19,6 +20,20 @@ struct PerformanceMeasurementTests {
         return String(decoding: buffer.prefix { $0 != 0 }, as: UTF8.self)
     }
 
+    /// 이 프로세스가 hardened runtime으로 실행 중인지(서명 상태의 runtime 표시).
+    private static var hardenedRuntimeEnabled: Bool {
+        var code: SecCode?
+        guard SecCodeCopySelf([], &code) == errSecSuccess, let code else { return false }
+        var staticCode: SecStaticCode?
+        guard SecCodeCopyStaticCode(code, [], &staticCode) == errSecSuccess, let staticCode else { return false }
+        var information: CFDictionary?
+        let flags = SecCSFlags(rawValue: kSecCSDynamicInformation)
+        guard SecCodeCopySigningInformation(staticCode, flags, &information) == errSecSuccess,
+              let values = information as? [String: Any],
+              let status = values[kSecCodeInfoFlags as String] as? UInt32 else { return false }
+        return status & SecCodeSignatureFlags.runtime.rawValue != 0
+    }
+
     @Test("[W26-measure-opt-in] 요청한 실행은 자동 측정 항목을 모두 기록한다")
     func measure() async throws {
         let live = LiveMeasurement(seed: SampleData.defaultSeed)
@@ -30,6 +45,7 @@ struct PerformanceMeasurementTests {
             isDebugBuild: AppComposition.isDebugBuild,
             // 테스트가 앱 내부 타입을 쓰므로 이 실행은 언제나 testability를 켠 빌드다.
             testabilityEnabled: true,
+            hardenedRuntimeEnabled: Self.hardenedRuntimeEnabled,
             iterations: 10, seed: SampleData.defaultSeed, output: Self.output, now: Date(),
             osVersion: "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)",
             deviceModel: Self.deviceModel,
@@ -40,5 +56,9 @@ struct PerformanceMeasurementTests {
         let written = try #require(record)
         #expect(written.missingAutomaticItems.isEmpty)
         #expect(FileManager.default.fileExists(atPath: Self.output.appending(path: MeasurementRun.recordFileName).path))
+
+        // 앱 수준 측정이 같은 검증 데이터로 앱을 열 수 있도록 선택 프로젝트의 ID를 남긴다(구성 내용은 아니다).
+        let selected = try #require(SampleData.plans(seed: SampleData.defaultSeed).first).project.id
+        try Data(selected.uuidString.utf8).write(to: Self.output.appending(path: "selected-project-id.txt"), options: .atomic)
     }
 }

@@ -466,7 +466,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "io.github.u-nae.Fianchetto";
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.u-nae.Fianchetto$(FIANCHETTO_BUNDLE_SUFFIX)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};

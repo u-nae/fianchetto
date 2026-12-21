@@ -20,6 +20,7 @@ struct BoardBrowserView: View {
         let replacement = model.replacement
         let inspectorPresented = model.isInspectorPresented
         let sidebarVisible = model.isSidebarVisible
+        let screenMarks = model.screenMarks
         Group {
             switch model.phase {
             case .loading:
@@ -82,6 +83,10 @@ struct BoardBrowserView: View {
             }
         }
         .frame(minWidth: 820, minHeight: 480)
+        // 화면 표시 지점(W26): 보이는 것이 바뀌면 그 화면이 그려진 뒤에 고정 이름의 표시를 낸다.
+        .onChange(of: screenMarks, initial: true) { old, new in
+            AppSignpost.emitAfterUpdate(ScreenMarks.events(from: old == new ? ScreenMarks() : old, to: new))
+        }
         .sheet(isPresented: Binding(get: { isCreating }, set: { if !$0 { model.cancelCreate() } })) {
             CreateBoardSheet(model: model)
         }

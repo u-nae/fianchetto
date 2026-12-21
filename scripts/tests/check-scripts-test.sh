@@ -163,5 +163,46 @@ expect "테스트 이름이 붙은 다른 런타임 경고는 실패한다" nonz
   "$(log runtime "<unknown>:0: warning: -[FianchettoUITests.LaunchTests test_W01] : Main thread checker: UI API called on a background thread")"
 expect "로그 파일이 없으면 실패한다" nonzero "$SCRIPTS/check-warnings.sh" "$workdir/no-such.log"
 
+# measure.sh(W26): 설치된 앱과 그 저장 위치를 다루지 않고, 측정 전용 번들 식별자를 확인한 뒤에만 실행한다.
+measure="$SCRIPTS/measure.sh"
+expect "측정 스크립트에 설치된 앱 경로가 없다" nonzero grep -q '/Applications/Fianchetto' "$measure"
+expect "측정 스크립트에 설치된 앱의 저장 위치가 없다" nonzero grep -Eq 'Containers/io\.github\.u-nae\.Fianchetto(/|"|$)' "$measure"
+expect "측정 스크립트는 이름으로 프로세스를 끝내지 않는다" nonzero grep -Eq 'pkill|killall' "$measure"
+expect "측정 스크립트는 번들 식별자를 확인한다" 0 grep -q 'require_perf_bundle "\$APP"' "$measure"
+expect "측정용 앱도 번들 식별자를 확인한다" 0 grep -q 'require_perf_bundle "\$PERF_APP"' "$measure"
+expect "측정 전용 번들 식별자는 설치된 앱의 것과 다르다" 0 grep -q '^BUNDLE_ID="io.github.u-nae.Fianchetto.perf"$' "$measure"
+expect "모르는 하위 명령은 실패한다" nonzero "$measure" nothing
+
+# measure_report.py screen: 표시 지점이 모두 있으면 통과하고, 하나라도 없으면 실패한다.
+events() { # events <이름> <빼는 표시 이름>
+  python3 - "$workdir/$1.json" "$2" <<'PY'
+import json, sys
+names = ["BoardListShown", "BoardOpenRequested", "CurrentConfigurationShown", "IconViewShown", "HistoryShown",
+         "PastConfigurationRequested", "PastConfigurationShown", "ComparisonRequested", "ComparisonShown",
+         "RestoreRequested", "CurrentConfigurationShown"]
+signposts = [{"name": name, "ns": (index + 2) * 1_000_000_000} for index, name in enumerate(names) if name != sys.argv[2]]
+hangs = [{"startNs": 4_100_000_000, "durationNs": 600_000_000}]
+json.dump({"processStartNs": 1_000_000_000, "signposts": signposts, "hangs": hangs}, open(sys.argv[1], "w"))
+PY
+  echo "$workdir/$1.json"
+}
+report="$SCRIPTS/measure_report.py"
+expect "조작이 모두 있으면 화면 확인이 통과한다" 0 python3 "$report" screen --events "$(events complete none)" --floor-ms 250 --out "$workdir/screen.json"
+expect "조작마다 무응답 시간이 값으로 있다" 0 python3 -c "
+import json
+steps = json.load(open('$workdir/screen.json'))['steps']
+assert len(steps) == 8 and all(s['performed'] and s['longestUnresponsiveMs'] is not None for s in steps)
+assert [('intervalMs' in s) for s in steps] == [True, True, False, False, False, True, True, True]
+assert steps[2]['longestUnresponsiveMs'] == 600.0 and steps[2]['belowDetectionFloor'] is False
+assert steps[0]['longestUnresponsiveMs'] == 250.0 and steps[0]['belowDetectionFloor'] is True
+assert steps[1]['intervalMs'] == 1000.0
+"
+expect "조작 하나가 빠지면 화면 확인이 실패한다" nonzero python3 "$report" screen --events "$(events partial ComparisonShown)" --floor-ms 250 --out "$workdir/partial.json"
+expect "빠진 조작은 미수행으로 남는다" 0 python3 -c "
+import json
+steps = json.load(open('$workdir/partial.json'))['steps']
+assert [s['performed'] for s in steps] == [True, True, True, True, True, True, False, False]
+"
+
 echo "check-scripts-test: $passed passed, $failed failed"
 ((failed == 0))

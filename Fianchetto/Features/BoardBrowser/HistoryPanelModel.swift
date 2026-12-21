@@ -209,6 +209,7 @@ final class HistoryPanelModel {
     func select(_ selection: Selection) async {
         // 행을 고르는 것은 '이 구성을 본다'는 뜻이라, 비교 중이면 먼저 비교를 닫는다(W19, 0027).
         selectionRequested?()
+        if selection != .current { AppSignpost.emit(.pastConfigurationRequested) }
         switch selection {
         case .current:
             guard selectedRevisionID != nil else { return }

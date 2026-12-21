@@ -22,6 +22,8 @@ struct MeasurementRecord: Codable, Equatable, Sendable {
         var bundleIdentifier: String
         /// 테스트가 앱 내부에 접근하도록 켠 빌드 설정(ENABLE_TESTABILITY).
         var testabilityEnabled: Bool
+        /// 프로세스가 hardened runtime으로 실행됐는지. ad-hoc 서명으로 테스트 번들을 싣는 자동 측정에서는 꺼져 있다.
+        var hardenedRuntimeEnabled: Bool
         var osVersion: String
         var deviceModel: String
         var measuredAt: Date

@@ -43,7 +43,7 @@ enum MeasurementRun {
     /// 요청이 없으면 아무것도 하지 않고 nil. 있으면 output의 이전 기록을 지우고 측정한 뒤 record.json을 쓴다.
     static func run(
         environment: [String: String], bundleIdentifier: String, isDebugBuild: Bool, testabilityEnabled: Bool,
-        iterations: Int, seed: UInt64, output: URL, now: Date, osVersion: String, deviceModel: String,
+        hardenedRuntimeEnabled: Bool, iterations: Int, seed: UInt64, output: URL, now: Date, osVersion: String, deviceModel: String,
         elapsed: @Sendable (@Sendable () async throws -> Void) async throws -> Duration,
         operations: MeasurementOperations
     ) async throws -> MeasurementRecord? {
@@ -61,6 +61,7 @@ enum MeasurementRun {
             scale: SampleData.Scale(), seed: seed,
             buildConfiguration: isDebugBuild ? "Debug" : "Release", notBaseline: isDebugBuild,
             bundleIdentifier: bundleIdentifier, testabilityEnabled: testabilityEnabled,
+            hardenedRuntimeEnabled: hardenedRuntimeEnabled,
             osVersion: osVersion, deviceModel: deviceModel, measuredAt: now
         ))
 

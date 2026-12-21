@@ -71,7 +71,7 @@ struct MeasurementRunTests {
     ) async throws -> MeasurementRecord? {
         try await MeasurementRun.run(
             environment: environment, bundleIdentifier: bundleIdentifier, isDebugBuild: isDebugBuild, testabilityEnabled: true,
-            iterations: 5, seed: 26, output: output, now: Self.measuredAt, osVersion: "27.0", deviceModel: "Mac16,1",
+            hardenedRuntimeEnabled: false, iterations: 5, seed: 26, output: output, now: Self.measuredAt, osVersion: "27.0", deviceModel: "Mac16,1",
             elapsed: { try await elapsed.measure($0) }, operations: operations
         )
     }
@@ -82,7 +82,7 @@ struct MeasurementRunTests {
         let clock = ContinuousClock()
         let record = try await MeasurementRun.run(
             environment: Self.requested, bundleIdentifier: Self.perfBundle, isDebugBuild: true, testabilityEnabled: true,
-            iterations: 5, seed: SampleData.defaultSeed, output: output, now: Self.measuredAt, osVersion: "27.0", deviceModel: "Mac16,1",
+            hardenedRuntimeEnabled: false, iterations: 5, seed: SampleData.defaultSeed, output: output, now: Self.measuredAt, osVersion: "27.0", deviceModel: "Mac16,1",
             elapsed: { body in try await clock.measure { try await body() } }, operations: live.operations
         )
         return try #require(record)
@@ -271,6 +271,7 @@ struct MeasurementRunTests {
         #expect(record.conditions.deviceModel == "Mac16,1")
         #expect(record.conditions.measuredAt == Self.measuredAt)
         #expect(record.conditions.testabilityEnabled)
+        #expect(!record.conditions.hardenedRuntimeEnabled)
 
         let text = try String(contentsOf: recordFile(output), encoding: .utf8)
         #expect(SampleContent.leaks(in: text, seed: SampleData.defaultSeed).isEmpty)
