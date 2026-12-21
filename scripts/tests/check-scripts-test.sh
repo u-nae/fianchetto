@@ -173,35 +173,95 @@ expect "측정용 앱도 번들 식별자를 확인한다" 0 grep -q 'require_pe
 expect "측정 전용 번들 식별자는 설치된 앱의 것과 다르다" 0 grep -q '^BUNDLE_ID="io.github.u-nae.Fianchetto.perf"$' "$measure"
 expect "모르는 하위 명령은 실패한다" nonzero "$measure" nothing
 
+# 이전 실행의 결과가 새 결과와 섞이지 않는다.
+expect "앱 수준 측정은 이전 결과를 먼저 지운다" 0 grep -q 'rm -f "\$OUT/app.json"' "$measure"
+expect "화면 확인은 이전 결과를 먼저 지운다" 0 grep -q 'rm -f "\$OUT/screen.json" "\$OUT/screen-events.json"' "$measure"
+
 # measure_report.py screen: 표시 지점이 모두 있으면 통과하고, 하나라도 없으면 실패한다.
-events() { # events <이름> <빼는 표시 이름>
-  python3 - "$workdir/$1.json" "$2" <<'PY'
+events() { # events <이름> <빼는 표시 이름> [더하는 표시 JSON] [무응답 JSON]
+  python3 - "$workdir/$1.json" "$2" "${3:-[]}" "${4:-[[4.1, 0.6]]}" <<'PY'
 import json, sys
-names = ["BoardListShown", "BoardOpenRequested", "CurrentConfigurationShown", "IconViewShown", "HistoryShown",
-         "PastConfigurationRequested", "PastConfigurationShown", "ComparisonRequested", "ComparisonShown",
-         "RestoreRequested", "CurrentConfigurationShown"]
+names = ["BoardListShown", "BoardOpenRequested", "CurrentConfigurationShown", "IconViewRequested", "IconViewShown",
+         "HistoryRequested", "HistoryShown", "PastConfigurationRequested", "PastConfigurationShown",
+         "ComparisonRequested", "ComparisonShown", "RestoreRequested", "CurrentConfigurationShown"]
 signposts = [{"name": name, "ns": (index + 2) * 1_000_000_000} for index, name in enumerate(names) if name != sys.argv[2]]
-hangs = [{"startNs": 4_100_000_000, "durationNs": 600_000_000}]
+signposts += [{"name": name, "ns": int(at * 1e9)} for name, at in json.loads(sys.argv[3])]
+signposts.sort(key=lambda signpost: signpost["ns"])
+hangs = [{"startNs": int(start * 1e9), "durationNs": int(length * 1e9)} for start, length in json.loads(sys.argv[4])]
 json.dump({"processStartNs": 1_000_000_000, "signposts": signposts, "hangs": hangs}, open(sys.argv[1], "w"))
 PY
   echo "$workdir/$1.json"
 }
 report="$SCRIPTS/measure_report.py"
-expect "조작이 모두 있으면 화면 확인이 통과한다" 0 python3 "$report" screen --events "$(events complete none)" --floor-ms 250 --out "$workdir/screen.json"
+screen() { python3 "$report" screen --events "$1" --floor-ms 250 --date 2026-12-22 --out "$2"; }
+expect "조작이 모두 있으면 화면 확인이 통과한다" 0 screen "$(events complete none)" "$workdir/screen.json"
 expect "조작마다 무응답 시간이 값으로 있다" 0 python3 -c "
 import json
-steps = json.load(open('$workdir/screen.json'))['steps']
+result = json.load(open('$workdir/screen.json'))
+steps = result['steps']
+assert result['measuredOn'] == '2026-12-22'
 assert len(steps) == 8 and all(s['performed'] and s['longestUnresponsiveMs'] is not None for s in steps)
 assert [('intervalMs' in s) for s in steps] == [True, True, False, False, False, True, True, True]
 assert steps[2]['longestUnresponsiveMs'] == 600.0 and steps[2]['belowDetectionFloor'] is False
 assert steps[0]['longestUnresponsiveMs'] == 250.0 and steps[0]['belowDetectionFloor'] is True
 assert steps[1]['intervalMs'] == 1000.0
 "
-expect "조작 하나가 빠지면 화면 확인이 실패한다" nonzero python3 "$report" screen --events "$(events partial ComparisonShown)" --floor-ms 250 --out "$workdir/partial.json"
+expect "조작 하나가 빠지면 화면 확인이 실패한다" nonzero screen "$(events partial ComparisonShown)" "$workdir/partial.json"
 expect "빠진 조작은 미수행으로 남는다" 0 python3 -c "
 import json
 steps = json.load(open('$workdir/partial.json'))['steps']
 assert [s['performed'] for s in steps] == [True, True, True, True, True, True, False, False]
+"
+# 같은 표시가 이어서 나오면(표시 뒤에 긴 화면 갱신이 이어진 경우) 마지막 것이 그 화면이 보인 때다.
+expect "이어서 나온 표시는 마지막 것을 쓴다" 0 screen \
+  "$(events burst none '[["CurrentConfigurationShown", 4.8], ["BoardListShown", 2.4]]' '[[4.1, 0.6], [2.05, 0.3]]')" "$workdir/burst.json"
+expect "긴 화면 갱신은 그 화면을 여는 조작에 든다" 0 python3 -c "
+import json
+steps = json.load(open('$workdir/burst.json'))['steps']
+assert steps[0]['intervalMs'] == 1400.0 and steps[0]['longestUnresponsiveMs'] == 300.0
+assert steps[1]['intervalMs'] == 1800.0 and steps[1]['longestUnresponsiveMs'] == 600.0
+assert steps[2]['belowDetectionFloor'] is True
+"
+# 보기 전환, 이력 열기, 복원 시트 열기의 무응답은 그 조작에 든다. 조작 사이의 무응답은 따로 남는다.
+expect "요청 지점으로 구간을 나눈다" 0 screen "$(events regions none '[]' '[[5.2, 0.3], [7.2, 0.4], [13.1, 0.5], [12.4, 0.35]]')" "$workdir/regions.json"
+expect "이력 열기와 복원 준비의 무응답이 제 조작에 든다" 0 python3 -c "
+import json
+result = json.load(open('$workdir/regions.json'))
+steps = result['steps']
+assert steps[2]['belowDetectionFloor'] is True
+assert steps[3]['longestUnresponsiveMs'] == 300.0
+assert steps[4]['longestUnresponsiveMs'] == 400.0
+assert steps[7]['longestUnresponsiveMs'] == 500.0 and steps[7]['intervalMs'] == 1000.0
+assert result['outsideStepsMs'] == [350.0]
+"
+
+# measure_report.py merge: 측정한 날은 세 결과 가운데 가장 늦은 날이다.
+python3 - "$workdir" <<'PY'
+import json, sys
+root = sys.argv[1]
+timing = lambda subject: {"subject": subject, "medianMs": 1.0, "maxMs": 2.0, "count": 10}
+json.dump({
+    "timings": {name: [timing("대상")] for name in ["revision 저장 지연", "과거 구성 표시 시간", "비교 시간"]},
+    "attachmentBytes": 0, "attachmentNote": "첨부 없음", "databaseBytes": 10, "conditions": {"seed": 26},
+}, open(f"{root}/m-record.json", "w"))
+json.dump({
+    "appBuild": {"buildConfiguration": "Release", "bundleIdentifier": "x.perf"}, "measuredOn": "2026-12-21",
+    "startupMs": {"median": 1.0, "max": 2.0, "count": 5}, "idleCpuPercent": {"mean": 0.5, "count": 60}, "idleMemoryMB": 66.0,
+}, open(f"{root}/m-app.json", "w"))
+PY
+merge() {
+  python3 "$report" merge --record "$workdir/m-record.json" --app "$workdir/m-app.json" --screen "$workdir/screen.json" \
+    --os 27.0.1 --model Mac1,1 --record-date "$1" --out "$workdir/m-baseline.json" --swift "$workdir/M.swift"
+}
+expect "결과 세 개를 합친다" 0 merge 2026-12-20
+expect "측정한 날은 가장 늦은 측정일이다" 0 python3 -c "
+import json
+assert json.load(open('$workdir/m-baseline.json'))['measuredOn'] == '2026-12-22'
+"
+expect "기록이 더 늦으면 그 날이 측정한 날이다" 0 merge 2026-12-23
+expect "가장 늦은 날을 쓴다" 0 python3 -c "
+import json
+assert json.load(open('$workdir/m-baseline.json'))['measuredOn'] == '2026-12-23'
 "
 
 echo "check-scripts-test: $passed passed, $failed failed"

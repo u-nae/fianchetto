@@ -113,6 +113,8 @@ record_trace() { # record_trace <기록 파일> <제한 시간> <계측기...>
 }
 
 measure_app() {
+  # 중간에 실패해도 이전 실행의 결과가 남아 새 결과와 합쳐지지 않게 먼저 지운다.
+  rm -f "$OUT/app.json"
   prepare_perf_app yes
   : >"$LOGS/xctrace.log"
   local events=() run
@@ -136,13 +138,14 @@ measure_app() {
   stop_perf_app
 
   python3 "$ROOT/scripts/measure_report.py" app --events "${events[@]}" --cpu "$OUT/idle-cpu.txt" \
-    --footprint "$OUT/idle-footprint.txt" --bundle-id "$BUNDLE_ID" --out "$OUT/app.json"
+    --footprint "$OUT/idle-footprint.txt" --bundle-id "$BUNDLE_ID" --date "$(date +%Y-%m-%d)" --out "$OUT/app.json"
   echo "OK: 앱 수준 측정 -> $OUT/app.json"
 }
 
 FLOOR_MS=250
 
 measure_screen() {
+  rm -f "$OUT/screen.json" "$OUT/screen-events.json"
   prepare_perf_app no
   : >"$LOGS/xctrace.log"
   cat <<'GUIDE'
@@ -161,7 +164,7 @@ GUIDE
   record_trace "$OUT/screen.trace" 20m os_signpost Hangs
   stop_perf_app
   python3 "$ROOT/scripts/measure_trace.py" "$OUT/screen.trace" >"$OUT/screen-events.json"
-  python3 "$ROOT/scripts/measure_report.py" screen --events "$OUT/screen-events.json" --floor-ms "$FLOOR_MS" --out "$OUT/screen.json" \
+  python3 "$ROOT/scripts/measure_report.py" screen --events "$OUT/screen-events.json" --floor-ms "$FLOOR_MS" --date "$(date +%Y-%m-%d)" --out "$OUT/screen.json" \
     || fail "화면 확인에 빠진 조작이 있다 ($OUT/screen.json). 다시 실행한다"
   echo "OK: 화면 확인 -> $OUT/screen.json"
 }
@@ -172,7 +175,7 @@ measure_merge() {
     [[ -f "$OUT/$file.json" ]] || fail "$OUT/$file.json이 없다"
   done
   python3 "$ROOT/scripts/measure_report.py" merge --record "$OUT/record.json" --app "$OUT/app.json" --screen "$OUT/screen.json" \
-    --os "$(sw_vers -productVersion)" --model "$(sysctl -n hw.model)" --date "$(date +%Y-%m-%d)" \
+    --os "$(sw_vers -productVersion)" --model "$(sysctl -n hw.model)" --record-date "$(date -r "$OUT/record.json" +%Y-%m-%d)" \
     --out "$OUT/baseline.json" --swift "$ROOT/FianchettoTests/Performance/BaselineMeasurement.swift"
   echo "OK: 기준 측정 결과 -> $OUT/baseline.json, FianchettoTests/Performance/BaselineMeasurement.swift"
 }

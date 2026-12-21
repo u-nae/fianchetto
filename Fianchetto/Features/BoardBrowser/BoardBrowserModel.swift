@@ -397,6 +397,7 @@ final class BoardBrowserModel {
     }
 
     private func openHistoryTab() async {
+        AppSignpost.emit(.historyRequested)
         inspectorTab = .history
         collapseSidebar(for: .history)
         await history.open()
@@ -1221,6 +1222,7 @@ final class BoardBrowserModel {
     }
 
     private func setViewMode(_ mode: ViewMode) {
+        if mode == .icons, viewMode != .icons { AppSignpost.emit(.iconViewRequested) }
         viewMode = mode
         if let boardID = selectedBoardID { dependencies.lastBoard.setViewMode(mode.rawValue, for: boardID) }
     }
@@ -1661,6 +1663,8 @@ final class BoardBrowserModel {
     func beginRestore() {
         guard canRestoreShown, let summary = history.selectedSummary, let target = history.selectedSnapshot,
               case let .loaded(snapshot) = current else { return }
+        // 복원 조작은 시트를 여는 데서 시작한다(미리보기를 만드는 시간이 든다).
+        AppSignpost.emit(.restoreRequested)
         restorePreview = RestorePreview.make(
             target: summary, targetSnapshot: target, current: snapshot,
             wording: ChangeWording(purposeText: purposeText), dateTimeText: history.dateTimeText
@@ -1676,7 +1680,6 @@ final class BoardBrowserModel {
         guard canConfirmRestore, let preview = restorePreview, let boardID = selectedBoardID,
               let service = openedStore?.service else { return }
         restorePreview?.isSaving = true
-        AppSignpost.emit(.restoreRequested)
         let outcome: ConfigurationCommitOutcome
         do {
             outcome = try await service.restore(preview.revisionID, in: boardID)

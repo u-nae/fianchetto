@@ -37,6 +37,7 @@ struct ScreenMarksTests {
         #expect(AppSignpost.Event.allCases.map(\.rawValue) == [
             "BoardListShown", "CurrentConfigurationShown", "IconViewShown", "HistoryShown", "PastConfigurationShown", "ComparisonShown",
             "BoardOpenRequested", "PastConfigurationRequested", "ComparisonRequested", "RestoreRequested",
+            "IconViewRequested", "HistoryRequested",
         ])
         #expect(Set(AppSignpost.Event.allCases.map(\.rawValue)).count == AppSignpost.Event.allCases.count)
     }

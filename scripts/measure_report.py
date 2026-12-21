@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """측정 결과를 정리한다(W26, 0042). 값을 옮기고 합칠 뿐이며 합격 기준이나 목표 수치는 두지 않는다.
 
-  measure_report.py app    --events <e.json>... --cpu <top 출력> --footprint <footprint 출력> --bundle-id <id> --out <app.json>
-  measure_report.py screen --events <e.json> --floor-ms <n> --out <screen.json>
+  measure_report.py app    --events <e.json>... --cpu <top 출력> --footprint <footprint 출력> --bundle-id <id> --date <yyyy-MM-dd> --out <app.json>
+  measure_report.py screen --events <e.json> --floor-ms <n> --date <yyyy-MM-dd> --out <screen.json>
   measure_report.py merge  --record <record.json> --app <app.json> --screen <screen.json> --os <버전> --model <기기>
-                           --date <yyyy-MM-dd> --out <baseline.json> --swift <BaselineMeasurement.swift>
+                           --record-date <yyyy-MM-dd> --out <baseline.json> --swift <BaselineMeasurement.swift>
 """
 import argparse
 import json
@@ -43,14 +43,24 @@ def first(signposts, name, after):
     return None
 
 
+def shown(signposts, name, after):
+    """after 이후 그 화면이 보인 때. 앱은 표시를 낸 뒤 긴 화면 갱신이 이어지면 같은 이름으로 다시 내므로,
+    다음 조작이 시작되기 전까지 이어서 나온 것 가운데 마지막을 쓴다."""
+    begin = first(signposts, name, after)
+    if begin is None:
+        return None
+    until = min((s["ns"] for s in signposts if s["name"].endswith("Requested") and s["ns"] > begin), default=None)
+    return max(s["ns"] for s in signposts if s["name"] == name and s["ns"] >= begin and (until is None or s["ns"] < until))
+
+
 def report_app(args):
     startups = []
     for path in args.events:
         events = load(path)
-        shown = first(events["signposts"], "CurrentConfigurationShown", 0)
-        if events["processStartNs"] is None or shown is None:
+        visible = shown(events["signposts"], "CurrentConfigurationShown", 0)
+        if events["processStartNs"] is None or visible is None:
             sys.exit(f"FAIL: 시작 시간을 구할 수 없다 ({path})")
-        startups.append((shown - events["processStartNs"]) / 1e6)
+        startups.append((visible - events["processStartNs"]) / 1e6)
 
     # top의 첫 표본은 프로세스 시작부터의 누적이라 버린다.
     with open(args.cpu, encoding="utf-8") as file:
@@ -70,6 +80,7 @@ def report_app(args):
         "startupMs": {"median": statistics.median(startups), "max": max(startups), "count": len(startups)},
         "idleCpuPercent": {"mean": statistics.fmean(samples[:60]), "count": 60},
         "idleMemoryMB": round(megabytes, 1),
+        "measuredOn": args.date,
     })
 
 
@@ -78,28 +89,29 @@ def report_screen(args):
     signposts, hangs, floor = events["signposts"], events["hangs"], float(args.floor_ms)
     start = events["processStartNs"]
 
-    marks = {}
-    def mark(key, name, after_key):
-        after = marks.get(after_key)
-        marks[key] = first(signposts, name, after) if after is not None else None
+    marks = {"launch": start}
 
-    marks["launch"] = start
-    mark("boards", "BoardListShown", "launch")
+    def mark(key, name, after_key, find=first):
+        after = marks.get(after_key)
+        marks[key] = find(signposts, name, after) if after is not None else None
+
+    # 구간은 조작을 시작한 지점에서 자른다. 보기 전환, 이력 열기, 복원 시트 열기의 시간이 제 조작에 들게 한다.
+    mark("boards", "BoardListShown", "launch", shown)
     mark("openRequested", "BoardOpenRequested", "boards")
-    mark("current", "CurrentConfigurationShown", "openRequested")
-    mark("icons", "IconViewShown", "current")
-    mark("history", "HistoryShown", "icons")
-    mark("pastRequested", "PastConfigurationRequested", "history")
-    mark("past", "PastConfigurationShown", "pastRequested")
+    mark("current", "CurrentConfigurationShown", "openRequested", shown)
+    mark("iconsRequested", "IconViewRequested", "current")
+    mark("historyRequested", "HistoryRequested", "iconsRequested")
+    mark("pastRequested", "PastConfigurationRequested", "historyRequested")
+    mark("past", "PastConfigurationShown", "pastRequested", shown)
     mark("compareRequested", "ComparisonRequested", "past")
-    mark("comparison", "ComparisonShown", "compareRequested")
+    mark("comparison", "ComparisonShown", "compareRequested", shown)
     mark("restoreRequested", "RestoreRequested", "comparison")
-    mark("restored", "CurrentConfigurationShown", "restoreRequested")
+    mark("restored", "CurrentConfigurationShown", "restoreRequested", shown)
 
     regions = [
-        ("launch", "boards"), ("openRequested", "current"), ("current", "icons"), ("icons", "history"),
-        ("history", "pastRequested"), ("pastRequested", "past"), ("compareRequested", "comparison"),
-        ("restoreRequested", "restored"),
+        ("launch", "boards"), ("openRequested", "current"), ("current", "iconsRequested"),
+        ("iconsRequested", "historyRequested"), ("historyRequested", "pastRequested"), ("pastRequested", "past"),
+        ("compareRequested", "comparison"), ("restoreRequested", "restored"),
     ]
     steps = []
     for (name, records_interval), (begin_key, end_key) in zip(STEPS, regions):
@@ -129,7 +141,7 @@ def report_screen(args):
         round(hang["durationNs"] / 1e6, 1) for hang in hangs
         if not any(hang["startNs"] < end and hang["startNs"] + hang["durationNs"] > begin for begin, end in spans)
     ]
-    save(args.out, {"floorMs": floor, "steps": steps, "outsideStepsMs": outside})
+    save(args.out, {"floorMs": floor, "steps": steps, "outsideStepsMs": outside, "measuredOn": args.date})
     missing = [step["name"] for step in steps if not step["performed"]]
     if missing:
         print("미수행: " + ", ".join(missing))
@@ -170,7 +182,8 @@ def report_merge(args):
         },
         "tools": ["xcodebuild test (측정 실행기)", "xctrace (Time Profiler, os_signpost, Hangs)", "top", "footprint"],
         "unresponsiveDetectionFloorMs": screen["floorMs"],
-        "measuredOn": args.date,
+        # 세 측정 가운데 가장 늦은 날.
+        "measuredOn": max(args.record_date, app["measuredOn"], screen["measuredOn"]),
         "metrics": metrics,
         "screenCheck": screen["steps"],
         "unresponsiveOutsideStepsMs": screen.get("outsideStepsMs", []),
@@ -197,13 +210,15 @@ def main():
     app.add_argument("--cpu", required=True)
     app.add_argument("--footprint", required=True)
     app.add_argument("--bundle-id", required=True)
+    app.add_argument("--date", required=True)
     app.add_argument("--out", required=True)
     screen = commands.add_parser("screen")
     screen.add_argument("--events", required=True)
     screen.add_argument("--floor-ms", required=True)
+    screen.add_argument("--date", required=True)
     screen.add_argument("--out", required=True)
     merge = commands.add_parser("merge")
-    for name in ["record", "app", "screen", "os", "model", "date", "out", "swift"]:
+    for name in ["record", "app", "screen", "os", "model", "record-date", "out", "swift"]:
         merge.add_argument(f"--{name}", required=True)
     args = parser.parse_args()
     {"app": report_app, "screen": report_screen, "merge": report_merge}[args.command](args)
