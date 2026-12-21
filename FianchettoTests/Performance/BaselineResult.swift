@@ -84,6 +84,8 @@ struct BaselineResult: Codable, Equatable, Sendable {
     var measuredOn: String
     var metrics: [Metric]
     var screenCheck: [ScreenStep]
+    /// 화면 확인 중 어느 조작 구간에도 걸치지 않은 주 스레드 무응답(조작 사이의 동작)의 길이.
+    var unresponsiveOutsideStepsMs: [Double]?
 
     /// 빠졌거나 값이 없는 수치 항목과 화면 확인 조작의 이름.
     var missing: [String] {

@@ -123,7 +123,13 @@ def report_screen(args):
         if records_interval:
             step["intervalMs"] = round((end - begin) / 1e6, 1)
         steps.append(step)
-    save(args.out, {"floorMs": floor, "steps": steps})
+    # 어느 조작 구간에도 걸치지 않은 무응답(조작 사이의 동작)은 따로 남긴다. 숨기지 않는다.
+    spans = [(marks[b], marks[e]) for b, e in regions if marks.get(b) is not None and marks.get(e) is not None]
+    outside = [
+        round(hang["durationNs"] / 1e6, 1) for hang in hangs
+        if not any(hang["startNs"] < end and hang["startNs"] + hang["durationNs"] > begin for begin, end in spans)
+    ]
+    save(args.out, {"floorMs": floor, "steps": steps, "outsideStepsMs": outside})
     missing = [step["name"] for step in steps if not step["performed"]]
     if missing:
         print("미수행: " + ", ".join(missing))
@@ -167,6 +173,7 @@ def report_merge(args):
         "measuredOn": args.date,
         "metrics": metrics,
         "screenCheck": screen["steps"],
+        "unresponsiveOutsideStepsMs": screen.get("outsideStepsMs", []),
     }
     save(args.out, baseline)
     text = json.dumps(baseline, ensure_ascii=False, indent=2, sort_keys=True)
