@@ -1,3 +1,5 @@
+// 미리보기 지원 코드는 Debug 빌드에만 있다. Release 구성으로 테스트 target을 빌드할 때(측정, W26)는 이 파일을 뺀다.
+#if DEBUG
 import Foundation
 import Testing
 @testable import Fianchetto
@@ -24,3 +26,4 @@ struct BoardBrowserPreviewSupportTests {
         #expect(long.tree.first?.children?.first?.children?.first?.children?.isEmpty == false)
     }
 }
+#endif

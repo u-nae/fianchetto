@@ -220,7 +220,8 @@ open Fianchetto.xcodeproj        # Xcode에서 scheme "Fianchetto" 선택 후 �
 | F12 | Board 내보내기·가져오기 | 구현됨(W24 내보내기, W25 가져오기) |
 
 작업 항목에는 아이콘 보기(W28)와 Bishop 용도 아이콘(W29)이 더해졌습니다. 마지막으로 Release 성능 측정(W26)과
-실사용·최소 OS(macOS 26) 호환성 검증(W27)을 합니다. 작업 항목 전체는 [docs/work-items.yaml](docs/work-items.yaml)에 있습니다.
+실사용·최소 OS(macOS 26) 호환성 검증(W27)을 합니다. 성능 측정 결과와 다시 재는 방법은
+[docs/performance-baseline.md](docs/performance-baseline.md)에 있습니다(개발 기기 수치이며 목표 수치는 두지 않습니다). 작업 항목 전체는 [docs/work-items.yaml](docs/work-items.yaml)에 있습니다.
 
 ---
 

@@ -1,0 +1,145 @@
+schema_version: "1.0"
+run_id: t-w26-cc250b95
+task_id: W26
+checked_at: 2026-12-24T06:55:56.742Z
+test_globs:
+  - FianchettoTests/**/*.swift
+  - FianchettoUITests/**/*.swift
+obligations:
+  - obligation_id: W26-data-scale
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:18
+  - obligation_id: W26-data-deterministic
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:38
+  - obligation_id: W26-data-seed-varies
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:53
+  - obligation_id: W26-data-valid-trees
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:64
+  - obligation_id: W26-data-history-kinds
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:83
+  - obligation_id: W26-data-shape-for-checks
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:104
+  - obligation_id: W26-data-stays-in-folder
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:119
+  - obligation_id: W26-data-opens-in-app-store
+    covered: true
+    locations:
+      - FianchettoTests/Performance/SampleDataTests.swift:147
+  - obligation_id: W26-history-open-bounded
+    covered: true
+    locations:
+      - FianchettoTests/Performance/DecodeScopeTests.swift:13
+  - obligation_id: W26-history-more-bounded
+    covered: true
+    locations:
+      - FianchettoTests/Performance/DecodeScopeTests.swift:30
+  - obligation_id: W26-decode-only-touched
+    covered: true
+    locations:
+      - FianchettoTests/Performance/DecodeScopeTests.swift:46
+  - obligation_id: W26-launch-decodes-last-opened-only
+    covered: true
+    locations:
+      - FianchettoTests/Performance/DecodeScopeTests.swift:143
+  - obligation_id: W26-measure-opens-sample-store-only
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:281
+  - obligation_id: W26-measure-refuses-installed-bundle
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:105
+  - obligation_id: W26-test-host-opens-no-store
+    covered: true
+    locations:
+      - FianchettoTests/AppFoundationTests.swift:34
+  - obligation_id: W26-measure-opt-in
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:93
+      - FianchettoTests/Performance/PerformanceMeasurementTests.swift:37
+  - obligation_id: W26-measure-requested-must-record-all
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:154
+  - obligation_id: W26-measure-no-threshold
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:118
+  - obligation_id: W26-measure-operation-failure
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:139
+  - obligation_id: W26-measure-timings
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:167
+      - FianchettoTests/Performance/MeasurementRunTests.swift:205
+  - obligation_id: W26-measure-save-latency
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:222
+  - obligation_id: W26-measure-sizes
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:184
+      - FianchettoTests/Performance/MeasurementRunTests.swift:240
+  - obligation_id: W26-measure-conditions
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:259
+  - obligation_id: W26-measure-debug-not-baseline
+    covered: true
+    locations:
+      - FianchettoTests/Performance/MeasurementRunTests.swift:194
+  - obligation_id: W26-baseline-incomplete-rejected
+    covered: true
+    locations:
+      - FianchettoTests/Performance/BaselineResultTests.swift:47
+      - FianchettoTests/Performance/BaselineResultTests.swift:77
+      - FianchettoTests/Performance/BaselineResultTests.swift:97
+  - obligation_id: W26-baseline-metrics-complete
+    covered: true
+    locations:
+      - FianchettoTests/Performance/BaselineMeasurementTests.swift:17
+  - obligation_id: W26-baseline-release-and-scale
+    covered: true
+    locations:
+      - FianchettoTests/Performance/BaselineMeasurementTests.swift:41
+  - obligation_id: W26-baseline-environment-label
+    covered: true
+    locations:
+      - FianchettoTests/Performance/BaselineMeasurementTests.swift:60
+  - obligation_id: W26-baseline-screen-check
+    covered: true
+    locations:
+      - FianchettoTests/Performance/BaselineMeasurementTests.swift:69
+  - obligation_id: W26-baseline-no-sample-content
+    covered: true
+    locations:
+      - FianchettoTests/Performance/BaselineMeasurementTests.swift:87
+  - obligation_id: W26-offline-no-network-entitlement
+    covered: true
+    locations:
+      - FianchettoTests/Performance/OfflineTests.swift:21
+  - obligation_id: W26-offline-view-compare-restore
+    covered: true
+    locations:
+      - FianchettoTests/Performance/OfflineTests.swift:26
+uncovered_count: 0
+test_command: null
+human_confirmed_tests: true
+status_written: done

@@ -101,18 +101,24 @@ actor ProjectStore {
     /// 내보내기 원본을 읽는 단계 직전에 부르는 실패 지점(테스트 주입용).
     private var beforeExportRead: @Sendable (ExportReadStage) throws -> Void = { _ in }
 
+    /// 화면이나 저장 판단에 쓰려고 revision 하나의 구성 기록을 해석하기 직전에 그 ID로 부르는 관찰 지점.
+    /// 한 동작이 어떤 revision을 해석하는지 테스트가 확인하는 데 쓴다(W26). 앱은 주지 않는다.
+    private var onSnapshotDecode: @Sendable (UUID) -> Void = { _ in }
+
     init(
         container: ModelContainer,
         beforeSave: @escaping @Sendable () throws -> Void = {},
-        beforeExportRead: @escaping @Sendable (ExportReadStage) throws -> Void = { _ in }
+        beforeExportRead: @escaping @Sendable (ExportReadStage) throws -> Void = { _ in },
+        onSnapshotDecode: @escaping @Sendable (UUID) -> Void = { _ in }
     ) {
         modelContainer = container
         modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(container))
         self.beforeSave = beforeSave
         self.beforeExportRead = beforeExportRead
+        self.onSnapshotDecode = onSnapshotDecode
     }
 
-    private var adapter: StoreAdapter { StoreAdapter(context: modelContext) }
+    private var adapter: StoreAdapter { StoreAdapter(context: modelContext, onSnapshotDecode: onSnapshotDecode) }
 
     // MARK: 내보내기(W24)
 

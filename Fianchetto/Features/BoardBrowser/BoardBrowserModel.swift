@@ -239,6 +239,8 @@ final class BoardBrowserModel {
     private(set) var archivedBoards: [ProjectListing] = []
     private(set) var selectedBoardID: UUID?
     private(set) var current: CurrentConfiguration = .none
+    /// 현재 구성을 읽거나 바꿔 화면에 올린 횟수(화면 표시 지점용, W26).
+    private(set) var currentGeneration = 0
     var selectedNodeID: UUID?
     var creation: Creation?
     var duplication: Duplication?
@@ -395,6 +397,7 @@ final class BoardBrowserModel {
     }
 
     private func openHistoryTab() async {
+        AppSignpost.emit(.historyRequested)
         inspectorTab = .history
         collapseSidebar(for: .history)
         await history.open()
@@ -505,6 +508,7 @@ final class BoardBrowserModel {
     // MARK: 목록과 선택
 
     func select(_ boardID: UUID) async {
+        AppSignpost.emit(.boardOpenRequested)
         dependencies.lastBoard.lastBoardID = boardID
         await loadCurrent(of: boardID)
     }
@@ -1218,6 +1222,7 @@ final class BoardBrowserModel {
     }
 
     private func setViewMode(_ mode: ViewMode) {
+        if mode == .icons, viewMode != .icons { AppSignpost.emit(.iconViewRequested) }
         viewMode = mode
         if let boardID = selectedBoardID { dependencies.lastBoard.setViewMode(mode.rawValue, for: boardID) }
     }
@@ -1486,6 +1491,18 @@ final class BoardBrowserModel {
     /// 이력 탭에서 revision을 골라 그 구성을 보고 있다. 가운데 영역·선택·인스펙터가 그 구성을 보이고 편집은 모두 꺼진다.
     var isViewingPast: Bool { history.selectedSnapshot != nil }
 
+    /// 화면 표시 지점(W26): 무엇이 보이는지를 값 몇 개로 줄인 것. 구성 내용은 담지 않는다.
+    var screenMarks: ScreenMarks {
+        ScreenMarks(
+            boardCount: activeBoards.count + archivedBoards.count,
+            currentGeneration: currentGeneration,
+            showsIcons: viewMode == .icons,
+            historyRowCount: history.rows.count,
+            pastRevisionID: isViewingPast ? history.selectedRevisionID : nil,
+            isComparing: isComparing
+        )
+    }
+
     /// 화면에 보이는 구성: 과거 모드면 고른 revision, 아니면 현재 구성.
     var shownSnapshot: ConfigurationSnapshot? {
         if case let .loaded(snapshot) = shown { snapshot } else { nil }
@@ -1545,6 +1562,7 @@ final class BoardBrowserModel {
     }
 
     private func openComparison(before: ComparisonTarget, after: ComparisonTarget) async {
+        AppSignpost.emit(.comparisonRequested)
         let boardID = selectedBoardID
         comparison.remember(history.rows.map(\.summary))
         guard await comparison.open(before: before, after: after) else { return }
@@ -1645,6 +1663,8 @@ final class BoardBrowserModel {
     func beginRestore() {
         guard canRestoreShown, let summary = history.selectedSummary, let target = history.selectedSnapshot,
               case let .loaded(snapshot) = current else { return }
+        // 복원 조작은 시트를 여는 데서 시작한다(미리보기를 만드는 시간이 든다).
+        AppSignpost.emit(.restoreRequested)
         restorePreview = RestorePreview.make(
             target: summary, targetSnapshot: target, current: snapshot,
             wording: ChangeWording(purposeText: purposeText), dateTimeText: history.dateTimeText
@@ -2257,6 +2277,7 @@ final class BoardBrowserModel {
         guard let store = openedStore?.store else { return }
         do {
             current = .loaded(try await store.currentSnapshot(projectID: boardID))
+            currentGeneration += 1
         } catch {
             current = .unreadable
         }
@@ -2266,6 +2287,7 @@ final class BoardBrowserModel {
     /// 저장에 성공한 구성을 현재 구성으로 삼고, 이력 탭이 열려 있었으면 새 revision을 목록 맨 위에 더한다.
     private func adopt(_ snapshot: ConfigurationSnapshot) async {
         current = .loaded(snapshot)
+        currentGeneration += 1
         await history.loadNewer()
     }
 }
