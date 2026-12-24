@@ -615,7 +615,7 @@ items:
     test_strategy: >-
       데이터 생성기는 결정적 출력 단위 테스트. 측정은 Release 빌드 Instruments 수동 수행 후 결과 문서화.
       모든 revision을 디코딩하지 않는지 디코딩 횟수 계측 테스트.
-    status: in-progress
+    status: done
     priority: medium
     dependencies: [W19, W20]
     source_refs:
