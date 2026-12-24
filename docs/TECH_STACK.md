@@ -156,7 +156,7 @@ Security-Scoped Bookmark는 파일 백업도, 다른 Mac에서 사용할 수 있
 - 파일 시스템 I/O는 MainActor를 막지 않도록 분리
 - SwiftData 모델을 임의의 Task 사이에 공유하지 않고 actor/context 경계를 지킴
 - 디버그 빌드가 아닌 Release 빌드로 유휴 CPU·메모리·큰 구성의 반응 측정
-- 성능 목표 수치는 최초 프로토타입 측정 후 확정
+- 성능 목표 수치는 최초 프로토타입 측정 후 확정. 기준 측정은 개발 기기 실기에서 Release 빌드로 한 번 수행했고 목표 수치는 아직 두지 않는다 — [0042](decisions/0042-performance-measurement-on-dev-device.md). 측정 결과와 다시 재는 방법은 [performance-baseline.md](performance-baseline.md)에 있다
 
 SwiftData를 선택한 이유는 Apple 기본 도구만으로 작은 로컬 앱을 시작하기 쉽기 때문이다. DB 크기나 조회 비용이 실제 병목이면 SQLite 직접 사용 또는 GRDB를 별도 결정서로 재평가한다. SwiftData store의 내부 형식을 외부 데이터 계약으로 사용하지 않는다.
 
