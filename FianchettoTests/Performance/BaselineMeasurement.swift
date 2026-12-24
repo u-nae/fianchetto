@@ -12,7 +12,7 @@ enum BaselineMeasurement {
     "bundleIdentifier": "io.github.u-nae.Fianchetto.perf",
     "deviceModel": "MacBookPro18,3",
     "hardenedRuntimeEnabled": false,
-    "measuredAt": "2026-12-21T15:01:50Z",
+    "measuredAt": "2026-12-21T16:21:15Z",
     "notBaseline": false,
     "osVersion": "27.0.1",
     "scale": {
@@ -30,17 +30,17 @@ enum BaselineMeasurement {
     "notMinimumOS": true,
     "osVersion": "27.0.1"
   },
-  "measuredOn": "2026-12-22",
+  "measuredOn": "2026-12-24",
   "metrics": [
     {
       "name": "시작 시간",
       "values": [
         {
           "count": 5,
-          "maxValue": 2459.5,
+          "maxValue": 1567.7,
           "note": "Time Profiler로 기록하는 동안 잰 값",
           "unit": "ms",
-          "value": 1949.7
+          "value": 1138.3
         }
       ]
     },
@@ -50,7 +50,7 @@ enum BaselineMeasurement {
         {
           "count": 60,
           "unit": "%",
-          "value": 0.88
+          "value": 0.02
         }
       ]
     },
@@ -59,7 +59,7 @@ enum BaselineMeasurement {
       "values": [
         {
           "unit": "MB",
-          "value": 66.0
+          "value": 74.0
         }
       ]
     },
@@ -68,10 +68,10 @@ enum BaselineMeasurement {
       "values": [
         {
           "count": 10,
-          "maxValue": 28.75,
+          "maxValue": 29.46,
           "subject": "항목 이름 변경",
           "unit": "ms",
-          "value": 23.01
+          "value": 22.84
         }
       ]
     },
@@ -80,24 +80,24 @@ enum BaselineMeasurement {
       "values": [
         {
           "count": 10,
-          "maxValue": 0.62,
+          "maxValue": 0.6,
           "subject": "순번 1",
           "unit": "ms",
           "value": 0.36
         },
         {
           "count": 10,
-          "maxValue": 1.92,
+          "maxValue": 2.22,
           "subject": "순번 500",
           "unit": "ms",
-          "value": 1.63
+          "value": 1.82
         },
         {
           "count": 10,
-          "maxValue": 2.98,
+          "maxValue": 3.16,
           "subject": "순번 999",
           "unit": "ms",
-          "value": 2.73
+          "value": 2.94
         }
       ]
     },
@@ -106,17 +106,17 @@ enum BaselineMeasurement {
       "values": [
         {
           "count": 10,
-          "maxValue": 193.19,
+          "maxValue": 216.22,
           "subject": "순번 1과 현재",
           "unit": "ms",
-          "value": 170.98
+          "value": 178.21
         },
         {
           "count": 10,
-          "maxValue": 194.1,
+          "maxValue": 183.0,
           "subject": "순번 999와 현재",
           "unit": "ms",
-          "value": 179.03
+          "value": 171.08
         }
       ]
     },
@@ -125,7 +125,7 @@ enum BaselineMeasurement {
       "values": [
         {
           "unit": "bytes",
-          "value": 61898296
+          "value": 61140992
         }
       ]
     },
@@ -143,54 +143,54 @@ enum BaselineMeasurement {
   "screenCheck": [
     {
       "belowDetectionFloor": false,
-      "intervalMs": 1320.9,
-      "longestUnresponsiveMs": 451.3,
+      "intervalMs": 2368.2,
+      "longestUnresponsiveMs": 468.8,
       "name": "앱을 실행해 Board 목록이 보일 때까지",
       "performed": true
     },
     {
-      "belowDetectionFloor": true,
-      "intervalMs": 199.3,
-      "longestUnresponsiveMs": 250.0,
+      "belowDetectionFloor": false,
+      "intervalMs": 1163.1,
+      "longestUnresponsiveMs": 472.0,
       "name": "선택 프로젝트를 열어 현재 구성이 보일 때까지",
       "performed": true
     },
     {
       "belowDetectionFloor": false,
-      "longestUnresponsiveMs": 277.5,
+      "longestUnresponsiveMs": 297.9,
       "name": "500개 구성의 트리를 모두 펼치고 끝까지 스크롤",
       "performed": true
     },
     {
       "belowDetectionFloor": false,
-      "longestUnresponsiveMs": 256.2,
+      "longestUnresponsiveMs": 472.6,
       "name": "아이콘 보기로 바꿔 끝까지 스크롤",
       "performed": true
     },
     {
-      "belowDetectionFloor": true,
-      "longestUnresponsiveMs": 250.0,
+      "belowDetectionFloor": false,
+      "longestUnresponsiveMs": 1200.3,
       "name": "이력 목록을 열고 끝까지 스크롤",
       "performed": true
     },
     {
-      "belowDetectionFloor": true,
-      "intervalMs": 235.3,
-      "longestUnresponsiveMs": 250.0,
+      "belowDetectionFloor": false,
+      "intervalMs": 757.7,
+      "longestUnresponsiveMs": 330.9,
       "name": "과거 구성 하나를 골라 보일 때까지",
       "performed": true
     },
     {
-      "belowDetectionFloor": true,
-      "intervalMs": 603.9,
-      "longestUnresponsiveMs": 250.0,
+      "belowDetectionFloor": false,
+      "intervalMs": 635.4,
+      "longestUnresponsiveMs": 271.8,
       "name": "과거 구성과 현재의 비교가 보일 때까지",
       "performed": true
     },
     {
-      "belowDetectionFloor": true,
-      "intervalMs": 731.1,
-      "longestUnresponsiveMs": 250.0,
+      "belowDetectionFloor": false,
+      "intervalMs": 2788.8,
+      "longestUnresponsiveMs": 982.4,
       "name": "과거 구성으로 복원해 현재 구성이 보일 때까지",
       "performed": true
     }
@@ -202,9 +202,7 @@ enum BaselineMeasurement {
     "footprint"
   ],
   "unresponsiveDetectionFloorMs": 250.0,
-  "unresponsiveOutsideStepsMs": [
-    897.7
-  ]
+  "unresponsiveOutsideStepsMs": []
 }
 """#
 }
